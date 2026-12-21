@@ -1,0 +1,18 @@
+# Prepare a Replit app for Coolify
+
+This skill tells Replit Agent how to prepare your app for another host without breaking the **Run** button you already use. It does not publish to GitHub, move your live data, or deploy the app. Try it on one app first.
+
+1. Open your app in the Replit editor. If the app already serves people, leave the live version running and work on a branch or copy. Back up the database and uploaded files separately; a copy of the code is not a data backup.
+2. Open [the skill file](coolify-ready/SKILL.md) and copy its raw text, starting with the first `---`. In your Replit project's **Files** tool, create `.agents/skills/coolify-ready/SKILL.md` (create the folders if needed) and paste the text there. This path starts in the project's top folder, beside files such as `replit.md`. Don't replace your existing `replit.md`.
+3. Paste one of the prompts below into **Agent** chat inside that app. If Agent doesn't find the skill, ask it to open `.agents/skills/coolify-ready/SKILL.md` and confirm it read it before editing. If you can't add the file, paste the skill text into Agent chat with the prompt instead; this applies to that conversation only.
+4. Review the choices Agent raises before approving changes to logins, stored data, or hosting. When Agent finishes, open `DEPLOY_NOTES.md`. It tells you what to create and enter in Coolify, what still needs moving, and what Agent could actually check. Save it with the app code, not with your secret values.
+
+**Existing app**
+
+> Use the `coolify-ready` skill to prepare this existing app. First tell me what it relies on and whether anything needs my decision before you make changes. Keep it working in Replit and don't change the live app.
+
+**New app** (after opening its project in the Replit editor)
+
+> Use the `coolify-ready` skill while building this new app. Make it work with Replit Run and on Coolify. Ask before choosing a service that costs money or changes how people sign in or where their data is kept. Don't publish or deploy it yet.
+
+For several projects, the source file in this repository is `replit-skill/coolify-ready/SKILL.md`. In Replit, you can import a public GitHub URL using [Agent Skills](https://docs.replit.com/features/agent/skills), or open **Workspace Settings → Customization → Skills → Create skill** and upload the `coolify-ready` folder if your plan and permissions allow it ([Agent customization](https://docs.replit.com/features/agent/agent-customization)). Replit also reads [top-level `replit.md`](https://docs.replit.com/features/project-setup/replit-dot-md) as project context; the skill folder is the format for this reusable workflow. You don't need GitHub or ChatGPT to install it by copying the file.
