@@ -176,7 +176,9 @@ keeps its own separate copy, under **Environment Variables**.
 
 A reusable set of instructions you add to your Replit workspace. The Agent
 loads it when a task needs it. This project provides one for making apps
-Coolify-ready, in the `replit-skill/` folder.
+Coolify-ready, called **coolify-ready**, at
+`replit-skill/coolify-ready/SKILL.md`. Inside a Repl, Replit loads skills
+automatically from `.agents/skills/<name>/SKILL.md`.
 
 ### Two-factor authentication (2FA)
 

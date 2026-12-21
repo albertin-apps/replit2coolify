@@ -60,10 +60,13 @@ Replit and Coolify.
 
 - Start a **new** Agent chat. Skills and instruction files are picked up at the
   start of a conversation.
-- Mention the instructions directly: *"Follow the Coolify instructions in
-  COOLIFY-INSTRUCTIONS.md"* (or *"in the replit-skill skill"*).
-- Check the file or skill is really there
-  ([step 3](03-make-app-coolify-ready.md)).
+- Mention it directly: *"Use the coolify-ready skill."*
+- Check the skill is really there ([step 3](03-make-app-coolify-ready.md)):
+  either switched on under **Settings → Customization → Skills** *(labels may
+  differ)*, or saved in the Repl at exactly
+  `.agents/skills/coolify-ready/SKILL.md`. A small spelling difference in
+  that path (missing dot, `skill` instead of `skills`) means Replit won't find
+  it.
 
 ### The Agent wants to deploy on Replit
 
