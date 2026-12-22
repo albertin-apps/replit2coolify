@@ -1,5 +1,7 @@
 # replit2coolify
 
+**English** · [Deutsch](README.de.md)
+
 A kit for moving apps built on **Replit** to a self-hosted **Coolify** server, and for
 continuing to build new ones the same way. It's written for **someone who isn't a software
 engineer** working with an admin who runs the server.
@@ -7,19 +9,38 @@ engineer** working with an admin who runs the server.
 Coolify is an open-source, self-hostable alternative to platforms like Heroku/Netlify/Vercel.
 It turns a GitHub repository into a running website with HTTPS.
 
+## Start here: get GitHub ready first
+
+For the recommended automated workflow, complete this handoff before starting the
+Replit or Coolify setup:
+
+1. **Builder:** [create or verify your personal GitHub account](docs/builder/01-create-github-account.md),
+   secure it with two-factor authentication, and send the admin your GitHub username.
+2. **Admin:** [create or reuse a dedicated GitHub organization](docs/admin/00-github-organization.md)
+   and invite the builder as a member. Confirm they can create private repositories
+   there, or create the private repository for them and grant write access.
+3. **Together:** the builder accepts the invitation and checks that the organization
+   appears under **Your organizations**. Agree on the exact GitHub owner and who
+   creates each repository. If the admin has already created it, confirm the builder
+   can open it with the intended account and has write access.
+
+An organization is a prerequisite for **this recommended path**, not for deployment in
+general. If you choose a personal repository, agree on its owner and how Coolify will
+get access before proceeding. See [personal-repository alternatives](docs/alternatives.md#personal-repository-options).
+
 ## Who this is for
 
 | You are… | You'll… | Start here |
 |---|---|---|
-| **The builder**: you make apps on Replit (no coding background needed) | create a GitHub account, connect Replit to GitHub, let the Replit Agent make each app "Coolify-ready", and push changes | [Builder guide](docs/builder/README.md) |
-| **The admin**: you run the Coolify server | install Coolify, set up domains and HTTPS, connect Coolify to GitHub, and decide how new apps get added | [Admin guide](docs/admin/README.md) |
+| **The builder**: you make apps on Replit (no coding background needed) | set up your GitHub account and join the organization, connect Replit to GitHub, let the Replit Agent prepare each app, and push changes | [Builder guide](docs/builder/README.md) |
+| **The admin**: you run the Coolify server | set up the GitHub organization and access, install Coolify, configure domains and HTTPS, and connect Coolify to GitHub | [Admin guide](docs/admin/README.md) |
 
 ## How it works
 
 ```mermaid
 flowchart LR
     R["Replit<br/>(build the app)"] -->|push code| G["GitHub<br/>(stores the code)"]
-    G -->|"automatic on every push"| C["Coolify<br/>(your server)"]
+    G -->|"push triggers deploy when enabled"| C["Coolify<br/>(your server)"]
     C --> W["Live website<br/>myapp.apps.example.com"]
 ```
 
@@ -27,8 +48,8 @@ flowchart LR
    so it runs outside Replit (port, environment variables, no hard-coded secrets).
 2. **GitHub:** the app's code is pushed to a GitHub repository. This is the backup, the
    history, and what Coolify watches.
-3. **Coolify:** the app is added once in Coolify. After that, **every push to GitHub
-   redeploys it automatically**.
+3. **Coolify:** someone adds each app once and verifies the first deployment. After
+   that, pushes to the configured branch redeploy it when auto-deploy is enabled.
 
 ## What's in the kit
 
@@ -42,14 +63,14 @@ flowchart LR
 
 ## Quickstart
 
-1. **Admin:** follow the [admin guide](docs/admin/README.md) (server, domain, GitHub App).
-   Recommended: a shared GitHub organization so new repos show up in Coolify automatically.
-2. **Builder:** follow the [builder guide](docs/builder/README.md) to create a GitHub
-   account and connect Replit.
-3. **Builder:** install the [Replit skill](replit-skill/README.md) and ask the Agent to
+1. **Builder and admin:** finish the [GitHub handoff](#start-here-get-github-ready-first) above.
+2. **Admin:** follow the rest of the [admin guide](docs/admin/README.md) to set up
+   the server and domain, install the GitHub App, and test repository access.
+3. **Builder:** [connect Replit to the agreed GitHub owner](docs/builder/02-connect-replit-to-github.md),
+   install the [Replit skill](replit-skill/README.md), and ask the Agent to
    prepare an app, then push it to GitHub.
-4. **Admin or builder:** add the repo in Coolify and deploy. Pushes after that redeploy
-   on their own.
+4. **Admin or builder:** add the app in Coolify, verify the first deployment, and
+   enable or confirm auto-deploy for the configured branch.
 5. Stuck? Use the [ChatGPT coach](chatgpt/README.md) or the builder guide's
    troubleshooting section.
 
@@ -76,3 +97,8 @@ links to the official documentation.
 
 This project is licensed under the GNU General Public License v3.0 only (GPL-3.0-only).
 See [`LICENSE`](LICENSE).
+
+## Maintaining both languages
+
+English is authoritative. Follow the [translation maintenance rule](docs/translations.md)
+when revising the guides.

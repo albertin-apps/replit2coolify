@@ -1,43 +1,37 @@
 # 3. GitHub App and repository access
 
+[Deutsch](../de/admin/03-github-app.md) · [Admin checklist](README.md)
+
 Coolify reads the builder's code from GitHub. The best way to connect them is a
 **GitHub App**. One integration gives Coolify:
 
 - access to private repositories,
 - a picker for repositories when creating an app,
-- **automatic deployments on every push** (via a webhook GitHub sends to Coolify),
+- **automatic deployments when enabled**, on pushes to the configured branch
+  (via a webhook GitHub sends to Coolify),
 - optional preview deployments for pull requests (not needed for this kit).
 
 Official reference: <https://coolify.io/docs/applications/sources/github/app>
 
-## Decide where the builder's repositories live
+## Choose repository access for the GitHub App
 
-Pick one of these **before** creating the GitHub App, because it decides where you install
-the app.
+Use the repository owner you agreed on in [step 0](00-github-organization.md).
+That determines where you install the GitHub App.
 
-| Option | How it works | Per-new-app effort | Good for |
+| Option | How it works | GitHub App access for each new repo | Good for |
 |---|---|---|---|
-| **1. Shared GitHub organization (recommended)** | Create a free GitHub organization, for example `family-apps`. The builder is an org member and creates/pushes repos there. Install the GitHub App on the org with **All repositories**. | **None.** New repos appear in Coolify automatically. | Builders who will keep making new apps |
+| **1. Shared GitHub organization (recommended)** | Install the GitHub App on the dedicated organization (for example `family-apps`) with **All repositories**. | **None.** New repos appear in Coolify's repository picker automatically. | Builders who will keep making new apps |
 | 2. Builder's personal account, all repos | The builder installs the GitHub App on their own account with **All repositories**. | None, but Coolify can read *every* repo they own, including unrelated ones | Builders with no other GitHub use |
-| 3. Builder's personal account, selected repos | Install with **Only select repositories** and add each new repo by hand. | The builder (or you, with their login) must tick each new repo in GitHub settings | Tight least-privilege setups |
+| 3. Builder's personal account, selected repos | Install with **Only select repositories** and add each new repo by hand. | The builder must tick each new repo in their GitHub settings | Tight least-privilege setups |
 
 **Why the organization is recommended:** the builder doesn't have to visit GitHub settings
 for each new app. It also keeps their personal account separate from the server, and you
 (as an org owner) can help fix things without borrowing their password.
 
-### Setting up the shared organization
-
-1. On GitHub: **Your profile picture → Your organizations → New organization → Free plan.**
-   Pick a name, for example `family-apps`.
-2. Invite the builder (by GitHub username or email) as a **Member**. Owner rights for the
-   builder aren't needed.
-3. Under **Organization settings → Member privileges**, make sure members can
-   **create repositories** (private ones at least).
-4. Tell the builder (and the Replit skill / builder docs) to choose the organization as the
-   **owner** when Replit creates the GitHub repository.
-   ⚠️ Verify: Replit's GitHub connection must be authorized for the organization. Depending
-   on the org's OAuth app policy, an org owner may need to approve Replit's access under
-   **Organization settings → Third-party access**.
+**Visibility isn't deployment.** A visible repository still needs an application
+resource created in Coolify and a first deploy (see [step 4](04-builder-access.md)).
+After that, a push redeploys the application if it goes to the configured branch,
+auto-deploy is enabled, and GitHub's webhook reaches Coolify.
 
 ## Create the GitHub App from Coolify
 
@@ -49,9 +43,10 @@ for each new app. It also keeps their personal account separate from the server,
 3. Choose the **automated** installation, select **Register now**, and confirm on GitHub.
    GitHub sends you back to Coolify, which stores the App ID, client credentials, webhook
    secret and private key.
-4. Select **Install Repositories on GitHub** and choose the account or organization:
-   - **All repositories** for options 1 and 2,
-   - **Only select repositories** for option 3.
+4. For the organization, select **Install Repositories on GitHub**, choose the
+   organization and select **All repositories** (option 1). For a personal
+   account, have the builder approve the installation as described below
+   (options 2 and 3).
 5. Back in Coolify, the source should list the installation.
 
 The default permissions are read-only on repository contents, metadata and email. Coolify
@@ -81,7 +76,7 @@ GitHub login. You can do it together on a call.
    account. Coolify adds one source per installation. When adding the app, pick the source
    that matches the repo's owner.
 4. **Option 3 only:** each future repo must be added in the builder's
-   **GitHub → Settings → Applications → Installed GitHub Apps → <your app> → Configure**,
+   **GitHub → Settings → Applications → Installed GitHub Apps** → `<your app>` → **Configure**,
    or it won't appear in Coolify. This is the recurring chore the shared organization
    avoids.
 
@@ -105,7 +100,7 @@ installed on several accounts or orgs; Coolify adds a source per installation.
 
 1. In Coolify create a **Project** (for example `Family apps`).
 2. **+ New → Private Repository (with GitHub App)**, pick a test repo, deploy.
-3. Push a small change to that repo on GitHub and confirm Coolify starts a new deployment
-   by itself.
+3. Confirm **Auto deploy** is enabled. Push a small change to the configured branch
+   and confirm Coolify starts a new deployment by itself.
 
 Next: [Builder access](04-builder-access.md)

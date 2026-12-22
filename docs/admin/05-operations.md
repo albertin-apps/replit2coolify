@@ -1,5 +1,7 @@
 # 5. Operations: limits, backups, updates
 
+[Deutsch](../de/admin/05-operations.md) · [Admin checklist](README.md)
+
 A non-engineer will produce many small apps, and some will misbehave. Some light guardrails
 keep the server healthy.
 

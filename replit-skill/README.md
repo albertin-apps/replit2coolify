@@ -1,6 +1,11 @@
 # Prepare a Replit app for Coolify
 
+**English** · [Deutsch](README.de.md)
+
 This skill tells Replit Agent how to prepare your app for another host without breaking the **Run** button you already use. It does not publish to GitHub, move your live data, or deploy the app. Try it on one app first.
+
+If you're following the kit's recommended automated workflow for the first time, finish
+the [GitHub handoff](../README.md#start-here-get-github-ready-first) before starting in Replit.
 
 1. Open your app in the Replit editor. If the app already serves people, leave the live version running and work on a branch or copy. Back up the database and uploaded files separately; a copy of the code is not a data backup.
 2. Open [the skill file](coolify-ready/SKILL.md) and copy its raw text, starting with the first `---`. In your Replit project's **Files** tool, create `.agents/skills/coolify-ready/SKILL.md` (create the folders if needed) and paste the text there. This path starts in the project's top folder, beside files such as `replit.md`. Don't replace your existing `replit.md`.

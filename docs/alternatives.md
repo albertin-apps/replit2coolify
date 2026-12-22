@@ -1,5 +1,7 @@
 # Alternatives: ways to run the Replit → GitHub → Coolify workflow
 
+**English** · [Deutsch](de/alternatives.md)
+
 This page compares the ways to get apps from Replit onto a self-hosted Coolify server,
 written with a **non-engineer builder** in mind. The kit's recommended setup combines
 several of them; they aren't mutually exclusive.
@@ -72,8 +74,10 @@ changes.
 ## 3. Coolify auto-deploy with a shared GitHub organization (zero per-app permissions)
 
 **What it is:** the admin installs Coolify's GitHub App on a free GitHub **organization**
-with **All repositories**. The builder creates every new repo in that org. Coolify can see
-new repos immediately, and every push redeploys automatically.
+dedicated to these apps, with **All repositories**. First the admin and builder complete
+the [GitHub setup handoff](admin/00-github-organization.md). New repos under that owner
+become available to Coolify without granting access to each one. Someone still adds each
+app in Coolify once; pushes to the configured branch redeploy it when auto-deploy is enabled.
 Details: [admin step 3](admin/03-github-app.md).
 
 | Pros | Cons |
@@ -83,6 +87,26 @@ Details: [admin step 3](admin/03-github-app.md).
 | The admin can help with repos without borrowing the builder's login | Org OAuth policies may require approving Replit's access once |
 
 **Verdict:** strongly recommended. It removes the most confusing recurring step.
+
+### Personal repository options
+
+A GitHub organization isn't required for Coolify deployments. If you choose to use the
+builder's personal GitHub account, confirm the intended owner and access method before
+connecting Replit. Keep private code private.
+
+Use [builder step 1](builder/01-create-github-account.md) to verify and secure
+the account, but skip the organization invitation. When
+[connecting Replit](builder/02-connect-replit-to-github.md), use the agreed
+personal username as **Owner** instead. Keep the same repo, branch, and pre-push checks.
+
+| Access method | What changes |
+|---|---|
+| GitHub App, **Only select repositories** | The personal account owner approves each private repo. This limits access and supports webhook auto-deploy once the app is configured. |
+| GitHub App, **All repositories** | No per-repo approval, but the app can read unrelated repos too. Use only if that broader access is acceptable. |
+| Read-only deploy key | The admin can set up per-repo read access without a GitHub App. The key alone doesn't configure push-triggered deploys. |
+
+See [GitHub App and repository access](admin/03-github-app.md) and Coolify's
+[deploy key guide](https://coolify.io/docs/applications/sources/deploy-keys).
 
 ---
 
@@ -126,8 +150,8 @@ bottleneck.
 It's tempting to go straight from Replit to the server: download a ZIP, upload files, or
 let some tool SSH into the server. For this audience it's a bad trade:
 
-- **Auto-deploy depends on GitHub.** Coolify redeploys when GitHub tells it about a push.
-  Without a Git host, every change means a manual redeploy.
+- **This kit's auto-deploy uses GitHub.** Coolify can redeploy when GitHub tells it about
+  a push. Without a Git host, this push-to-deploy workflow doesn't apply.
 - **GitHub is the backup and history.** If the server dies, the code is safe and Coolify
   can rebuild every app from GitHub. If something breaks, you can go back to an earlier
   version.

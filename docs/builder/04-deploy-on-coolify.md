@@ -1,10 +1,13 @@
 # Step 4: Deploy the app on Coolify
 
+[Deutsch](../de/builder/04-deploy-on-coolify.md) · [← Back to the overview](README.md)
+
 **Time needed:** about 15–30 minutes per app, including waiting for the first
 build. **Who does this:** you, **or the admin may do it for you.** If the admin
 prefers to do it, send them:
 
-- the **GitHub repository name** (for example `your-username/recipe-finder`),
+- the full **GitHub repository name** (for example `your-org/recipe-finder`)
+  and the **target branch**,
 - the **build pack** (Dockerfile or Docker Compose) and **port** from
   [step 3](03-make-app-coolify-ready.md#keep-the-agents-summary),
 - the **names** of the environment variables, and pass the secret values to
@@ -12,9 +15,8 @@ prefers to do it, send them:
   like to receive them), and
 - the **web address** you'd like, if you have one in mind.
 
-Then skip to [step 5](05-updates-and-new-apps.md).
-
-[← Back to the overview](README.md)
+Once the admin confirms the app is running and Auto Deploy works, continue
+to [step 5](05-updates-and-new-apps.md).
 
 ---
 
@@ -28,8 +30,9 @@ So far your code is in GitHub. Now you tell Coolify:
 4. **which secrets** it needs, and
 5. **which web address** visitors should use.
 
-You only do this once per app. After that, every push from Replit triggers a
-new deployment automatically.
+You or the admin must add and configure each app in Coolify. A GitHub push
+doesn't create a Coolify resource. After setup, with **Auto Deploy** enabled,
+pushes to the configured branch trigger new deployments automatically.
 
 > **About button names.** Coolify is updated often. The labels below come
 > from Coolify's documentation and recent tutorials; if yours differ slightly,
@@ -43,12 +46,12 @@ new deployment automatically.
 - [ ] Your app is on GitHub and was made Coolify-ready (steps 2 and 3).
 - [ ] You have the Coolify address from the admin, for example
       `https://coolify.example.com`, and your login.
-- [ ] The admin has confirmed that Coolify is **allowed to see your
-      repository**. This is easiest if your apps live in the admin's GitHub
-      **organization** (see [step 1, section 6](01-create-github-account.md#6-accept-the-admins-invitation-only-if-you-get-one)).
-      If your apps are in your **personal** account, the admin will tell you
-      what's needed. It usually means approving Coolify's GitHub connection
-      for your account once.
+- [ ] The admin has confirmed that the server, project and **Coolify GitHub
+      App** are ready, and that this GitHub App can read the agreed
+      `owner/repo` in the organization you joined
+      ([step 1, section 6](01-create-github-account.md#6-join-the-admins-github-organization)).
+      Replit's GitHub authorization doesn't provide this access. For personal
+      repositories, see [Alternatives](../alternatives.md).
 
 ---
 
@@ -84,7 +87,7 @@ In Coolify, a **project** is just a folder that groups related apps.
 4. **Repository:** pick your app's repository from the list.
    - **If it isn't listed,** Coolify hasn't been given access to it. See
      [Troubleshooting](troubleshooting.md#my-repository-isnt-listed-in-coolify).
-5. **Branch:** `main`.
+5. **Branch:** the agreed branch you pushed to in step 2 (usually `main`).
 6. **Build Pack:** Coolify suggests **Nixpacks** by default. Change it to
    what the Agent told you:
    - **Dockerfile** if the app has a file called `Dockerfile`, or
@@ -166,25 +169,26 @@ green), and the deployment is marked **Finished** or **Success**.
 
 1. Open the deployment's log and scroll to the **bottom**. The real problem is
    usually in the last 20–30 lines.
-2. Copy those lines.
+2. Copy those lines after removing secrets or other private details.
 3. Paste them into the Replit Agent with:
    > My app failed to deploy on Coolify. Here is the end of the deployment
    > log. What's wrong and how do we fix it?
-4. Let the Agent fix it, **push** the change from Replit, and Coolify tries
-   again automatically (or click **Redeploy**).
+4. Let the Agent fix it. Check the changes, repository and branch, then
+   **push** from Replit. Coolify tries again if Auto Deploy is enabled;
+   otherwise click **Redeploy**.
 
 See also [Troubleshooting](troubleshooting.md#deploying-on-coolify).
 
 ## 7. Check automatic deployments are on
 
-So that every push from Replit updates the live app automatically:
+So that pushes to the configured branch update the live app automatically:
 
 1. Open **Advanced** (in some versions **Advanced → Deployment**).
 2. Make sure **Auto Deploy** is **on** *(in newer versions you may instead see
    an "Auto deploy" choice; pick* **Deploy on push (webhooks)***)*.
 
-This works out of the box for repositories connected through the GitHub App.
-If it isn't there, ask the admin.
+With the GitHub App connected, confirm a push to the configured branch appears
+in **Deployments**. If it doesn't or the setting isn't there, ask the admin.
 
 ---
 

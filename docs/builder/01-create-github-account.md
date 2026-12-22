@@ -1,8 +1,8 @@
-# Step 1: Create your GitHub account
+# Step 1: Verify your GitHub account and join the admin's organization
+
+[Deutsch](../de/builder/01-create-github-account.md) · [← Back to the overview](README.md)
 
 **Time needed:** about 15–20 minutes. **You do this:** once, ever.
-
-[← Back to the overview](README.md)
 
 ---
 
@@ -18,14 +18,22 @@ In our setup GitHub is the **go-between** for Replit and Coolify:
 - Coolify **collects** the code from GitHub and runs it.
 
 Coolify can't reach into Replit directly, so GitHub is the shared meeting
-point. You'll need your own account so that the apps belong to **you**.
+point. You sign in with **your own account**, but the **admin's organization**
+owns the repositories in the recommended workflow. A verified account and
+membership in that organization are prerequisites for this setup. The admin
+starts with [GitHub organization setup](../admin/00-github-organization.md),
+before setting up Coolify. A personal repository is a separate choice; see
+[Alternatives](../alternatives.md) instead of substituting it here.
 
 GitHub's **Free** plan is all you need. It includes unlimited **private**
 repositories (a repository is one app's folder in the filing cabinet).
 
 ---
 
-## 1. Sign up
+## 1. Create your account (if you don't already have one)
+
+If you already have the GitHub account you intend to use with Replit, sign in
+to it and continue to section 2.
 
 1. Open <https://github.com/signup> in your web browser.
 2. Enter your **email address**. Use one you check regularly, because GitHub
@@ -47,7 +55,11 @@ repositories (a repository is one app's folder in the filing cabinet).
 **What you'll see next:** a page asking for a code that GitHub has emailed to
 you.
 
-## 2. Verify your email address
+## 2. Verify your GitHub account email
+
+Already have an account? Open your profile picture → **Settings → Emails**.
+If your email address is already verified, skip to section 4. Otherwise, use
+GitHub's verification option there and check your inbox.
 
 1. Open your email inbox and look for a message from GitHub.
 2. Copy the code from that email into the GitHub page (or click the link in the
@@ -127,42 +139,57 @@ This is optional; the authenticator app on its own is enough.
 ## 5. Recommended settings
 
 - **Keep repositories private.** When Replit creates a repository for your app
-  (next step), choose **Private**. Private means only you, and people you
-  invite, can see the code. Your app's *website* can still be public; private
-  only hides the source code. That's safer, because code can accidentally
-  include passwords or keys.
+  (next step), choose **Private**. Only people and integrations granted access
+  can see the code. Your app's *website* can still be public; private only
+  hides the source code. Never put passwords or keys in the repository.
 - **Add a profile picture and name** (optional). This helps the admin
   recognise you when you're invited to things.
 
 ---
 
-## 6. Accept the admin's invitation (only if you get one)
+## 6. Join the admin's GitHub organization
 
-The admin may invite you to a **GitHub organization**. An organization is a
-shared team space on GitHub, a bit like a shared folder. If your apps live
-there, the admin's Coolify server can already see them, and the admin can help
-if something goes wrong.
+A **GitHub organization** is a shared team space, a bit like a shared folder.
+The admin owns the organization and invites you as a **member**, not an
+owner. Later the admin grants the Coolify GitHub App access to the relevant
+repositories; joining by itself doesn't give Coolify access.
 
-1. Look for an email from GitHub with a subject like
+1. Make sure GitHub is signed in to the intended account. Give the admin
+   that exact username.
+2. Look for an email from GitHub with a subject like
    *"… invited you to join …"*. You may also see a notice at the top of the
    GitHub website.
-2. Click **View invitation** (or **Join**) and then **Join** the organization
+3. Click **View invitation** (or **Join**) and then **Join** the organization
    *(labels may differ)*.
+4. Open your profile picture → **Your organizations** and confirm the exact
+   organization is listed for this account.
 
-**If you don't get an invitation:** that's fine. Your apps will live in your
-own account. In step 4 the admin (or you) will give Coolify permission to see
-the repositories it needs.
+**If you don't get an invitation:** stop and ask the admin to issue it to
+the intended account. Don't fall back to a personal repository by accident.
 
 **If the invitation has expired:** ask the admin to send a new one.
 
 ---
 
+## 7. Check readiness before opening Replit
+
+Agree on the exact GitHub **Owner** (the organization's name), repository
+name and target branch with the admin. Decide who creates the private
+repository: the admin confirms either that you can create it in the
+organization, or that they will create or assign it and grant you **write**
+access. For an assigned repository, open its GitHub page and confirm access
+with the intended account. This is a readiness check only: you don't need
+to open Replit, create a test repository, or push anything.
+
 ## Done? Check:
 
-- [ ] You can log in to <https://github.com> with your username and password.
-- [ ] Logging in asks for a 6-digit code from your phone (2FA is on).
+- [ ] You can sign in to <https://github.com> with the intended account and
+      your email is verified.
+- [ ] 2FA is on and you can use your authenticator app or passkey.
 - [ ] Your recovery codes are saved somewhere safe.
-- [ ] (If invited) you can see the admin's organization under your profile
-      picture → **Your organizations**.
+- [ ] You accepted the invitation and see the expected organization under
+      your profile picture → **Your organizations**.
+- [ ] You agreed on the exact owner, repository name, branch and who creates
+      the repository. The admin has confirmed creation rights or write access.
 
 Next: [Step 2: Connect a Replit app to GitHub](02-connect-replit-to-github.md)

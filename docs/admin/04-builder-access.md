@@ -1,7 +1,10 @@
 # 4. Builder access
 
-Decide who clicks **"add new app"** in Coolify. Pushes to GitHub auto-deploy either way.
-This choice only covers creating each app the first time.
+[Deutsch](../de/admin/04-builder-access.md) · [Admin checklist](README.md)
+
+Decide who clicks **"add new app"** in Coolify. This choice only covers creating
+each app the first time; after that, pushes to the configured branch redeploy it
+if auto-deploy is enabled.
 
 ## Option A: admin adds each app (simplest for the builder)
 

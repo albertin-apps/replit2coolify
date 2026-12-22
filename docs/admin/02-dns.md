@@ -1,5 +1,7 @@
 # 2. DNS for apps
 
+[Deutsch](../de/admin/02-dns.md) · [Admin checklist](README.md)
+
 Each app the builder makes needs a web address. There are two ways to provide them.
 
 ## Option A: wildcard DNS (recommended)

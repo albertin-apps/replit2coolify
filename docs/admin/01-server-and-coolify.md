@@ -1,5 +1,10 @@
 # 1. Server and Coolify install
 
+[Deutsch](../de/admin/01-server-and-coolify.md) · [Admin checklist](README.md)
+
+Agree on repository ownership and confirm the builder's access in
+[step 0](00-github-organization.md) before starting here.
+
 ## Prerequisites
 
 - **A Linux server you control.** Any VPS provider or a machine at home will do.

@@ -1,10 +1,10 @@
 # Step 3: Make the app Coolify-ready
 
+[Deutsch](../de/builder/03-make-app-coolify-ready.md) · [← Back to the overview](README.md)
+
 **Time needed:** about 15–30 minutes per app, mostly waiting for the Replit
 Agent. **You do this:** once per app. New apps can be made Coolify-ready from
 the very start (see the end of this page).
-
-[← Back to the overview](README.md)
 
 ---
 
@@ -34,6 +34,8 @@ do the work and tell you what it changed.
 > It's a Replit **Skill** called **coolify-ready**. Its exact contents are
 > maintained separately; follow any notes in that folder if they differ from
 > this page.
+
+For more help setting it up, see the [Replit Skill guide](../../replit-skill/README.md).
 
 ---
 
@@ -132,6 +134,8 @@ words.
 Push the changes to GitHub, just as in
 [step 2, section 4](02-connect-replit-to-github.md#4-push-your-code-for-the-first-time):
 write a message such as `Make app Coolify-ready`, **Commit**, then **Push**.
+Review the changes for secrets and verify the agreed `owner/repo` and target
+branch before pushing.
 
 **Why:** Coolify only sees what's on GitHub. Changes that stay in Replit are
 invisible to it.
