@@ -1,5 +1,7 @@
 # Builder's guide: moving your Replit apps to your own Coolify server
 
+[Deutsch](../de/builder/README.md) · [Project home](../../README.md)
+
 This guide is for **the person who builds apps on Replit**. We call you the
 **builder**. You do not need to be a programmer. Every step explains:
 
@@ -21,7 +23,8 @@ can also *host* them, which means keeping them running on the internet.
 
 From now on you'll keep **building on Replit exactly as before**, but your apps
 will be **hosted on a private server** managed with a tool called **Coolify**.
-Someone you know (we call them the **admin**) has set that server up for you.
+Someone you know (we call them the **admin**) sets that server up for you,
+after setting up the shared GitHub organization.
 
 To get an app from Replit to the server, we use **GitHub** as a post office in
 the middle:
@@ -29,7 +32,7 @@ the middle:
 ```mermaid
 flowchart LR
     A[You build on Replit] -->|Push| B[GitHub keeps the code]
-    B -->|Coolify notices| C[Coolify builds and runs it]
+    B -->|After Coolify setup| C[Coolify builds and runs it]
     C --> D[Visitors open your app]
 ```
 
@@ -49,16 +52,18 @@ single platform. Replit stays the place where you build.
 
 | Task | Who | How often |
 | --- | --- | --- |
-| Set up the Coolify server, its web address, HTTPS and the link to GitHub | **Admin** | Once, ever |
-| Create a GitHub account | **You** | Once, ever |
+| Set up and own the GitHub organization, invite you as a member and confirm repository access | **Admin** | Before Coolify setup |
+| Verify your GitHub account, join the organization and confirm access | **You** | Before opening Replit |
+| Set up the Coolify server, its web address, HTTPS and the link to GitHub | **Admin** | Once, after the GitHub stage |
 | Connect a Replit app to GitHub | **You** | Once per app |
 | Make the app "Coolify-ready" with the Replit Agent | **You** | Once per app |
 | Add the app in Coolify | **You** *or* the **admin** | Once per app |
 | Make changes and send them to GitHub | **You** | Whenever you like |
-| Redeploy after changes | **Automatic** | Happens by itself |
+| Redeploy after changes | **Automatic** | After the app is added and Auto Deploy is enabled |
 
 The admin may prefer to add each app in Coolify for you. That's fine. Just tell
-them the name of the app's GitHub repository.
+them the full repository name (`owner/repo`) and branch. A push to GitHub
+doesn't create a Coolify resource.
 
 ---
 
@@ -67,8 +72,10 @@ them the name of the app's GitHub repository.
 The first time, work through these in order. Each one takes about 10 to 30
 minutes.
 
-1. [Create your GitHub account](01-create-github-account.md). You only do this
-   once.
+1. [Verify your GitHub account and join the admin's organization](01-create-github-account.md).
+   This is a prerequisite for the recommended automation. The admin starts
+   with [GitHub organization setup](../admin/00-github-organization.md),
+   before setting up Coolify.
 2. [Connect a Replit app to GitHub](02-connect-replit-to-github.md). Once per
    app.
 3. [Make the app Coolify-ready](03-make-app-coolify-ready.md). Once per app,
@@ -82,20 +89,25 @@ Help pages:
 
 - [Troubleshooting](troubleshooting.md): what to do when something goes wrong.
 - [Glossary](glossary.md): plain-language meanings of the technical words.
+- [ChatGPT coach](../../chatgpt/README.md): optional help following the steps.
+- [Alternatives](../alternatives.md): personal repositories and other
+  workflows are separate from the recommended organization-based setup.
 
 ---
 
 ## Before you start
 
-- [ ] You can log in to your **Replit** account.
 - [ ] You can open your **email inbox**, because GitHub sends a code there.
 - [ ] You have a **smartphone** for a security app (explained in step 1).
-- [ ] The admin has given you:
+- [ ] Before opening Replit, confirm the GitHub account and organization
+      membership, and agree on the exact owner and who creates the repository
+      ([step 1](01-create-github-account.md)).
+- [ ] You can log in to your **Replit** account for step 2.
+- [ ] Before step 4, confirm that Coolify is ready. The admin will give you:
   - the **Coolify address**, which looks something like
     `https://coolify.example.com` (yours will be different),
   - a **Coolify login**, if you'll be adding apps yourself, and
-  - optionally, an **invitation to a GitHub organization**, which is a shared
-    team space (see step 1).
+  - confirmation that Coolify's GitHub App can read your repository.
 
 > **Keep addresses and passwords private.** This guide uses made-up examples
 > such as `coolify.example.com` and `myapp.example.com`. Never post your real

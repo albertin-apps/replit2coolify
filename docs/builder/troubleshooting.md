@@ -1,11 +1,11 @@
 # Troubleshooting
 
+[Deutsch](../de/builder/troubleshooting.md) · [← Back to the overview](README.md)
+
 Something not working? Find the section that matches, and follow the steps in
 order. **Golden rule:** when you ask for help (from the Replit Agent or the
 admin), say what you did, what you expected, and what happened instead, and
 include any error text, copied exactly.
-
-[← Back to the overview](README.md)
 
 > **Never share secrets when asking for help.** Before pasting a log or
 > screenshot, check it doesn't contain passwords, API keys or your real server
@@ -25,21 +25,24 @@ follow GitHub's account recovery process; this can take several days.
 
 ### Replit says "authentication failed" or "permission denied" when pushing
 
-Replit's permission to use your GitHub account is missing or expired.
+Replit's permission may be missing or expired, or your account may lack
+write access. This isn't the Coolify GitHub App connection.
 
 1. In the Replit **Git** tool, sign in to GitHub again
    ([step 2, section 2](02-connect-replit-to-github.md#2-sign-in-to-github-from-replit-first-time-only)).
 2. If Replit asks to **pass GitHub credentials** or **confirm for this
    session**, accept.
-3. Try **Push** again.
+3. Verify your organization membership, repository write access and the
+   agreed `owner/repo` and branch. Then try **Push** again.
 
 ### Push is rejected because GitHub has changes I don't have
 
 Someone or something changed the code on GitHub directly (for example editing
 a file on the GitHub website).
 
-1. In the Git tool, click **Pull** first. This fetches the changes.
-2. Then click **Push** again.
+1. Check the remote and branch, then click **Pull** in the Git tool. This
+   fetches the changes.
+2. Review the result, then click **Push** again.
 3. If Replit reports a **conflict**, ask the Replit Agent: *"Git reports a
    conflict when pulling. Please resolve it, keeping my latest changes."* Or
    ask the admin.
@@ -114,7 +117,8 @@ Coolify hasn't been given permission to see that repository.
 - If your apps live in **your personal account**: the Coolify GitHub
   connection must be allowed to see your repositories. Ask the admin; you may
   need to approve access once, on GitHub, under **Settings → Applications**
-  *(label may differ)*.
+  *(label may differ)*. See [Alternatives](../alternatives.md) for personal
+  repositories; don't use one as an accidental fallback.
 - If access was given only to **selected repositories**, the new one must be
   added to that list (on GitHub, the app's **Configure** page). Ask the admin
   if unsure.
@@ -142,8 +146,9 @@ Coolify hasn't been given permission to see that repository.
 
 ### I pushed changes but the live site hasn't changed
 
-1. Did you actually **Push**, not just commit? Check the repository on GitHub:
-   does it show your latest message?
+1. Did you actually **Push**, not just commit? Check the agreed repository
+   on GitHub: does the branch configured in Coolify show your latest commit
+   message?
 2. In Coolify, open the app → **Deployments**. Is there a new deployment?
    - **No:** automatic deployment may be off. See
      [step 4, section 7](04-deploy-on-coolify.md#7-check-automatic-deployments-are-on),

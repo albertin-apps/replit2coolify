@@ -1,16 +1,16 @@
 # Glossary
 
+[Deutsch](../de/builder/glossary.md) · [← Back to the overview](README.md)
+
 Plain-language meanings of the technical words in this guide, in alphabetical
 order.
-
-[← Back to the overview](README.md)
 
 ---
 
 ### Admin
 
-The person who runs the Coolify server. They do the one-time technical setup
-and help with anything server-related.
+The person who owns the GitHub organization, runs the Coolify server, does
+the one-time technical setup and helps with anything server-related.
 
 ### Agent (Replit Agent)
 
@@ -25,8 +25,8 @@ code or share it publicly.
 
 ### Auto deploy
 
-A Coolify setting: whenever new code arrives on GitHub, Coolify rebuilds and
-restarts the app by itself.
+A Coolify setting: when new code arrives on the configured GitHub branch,
+Coolify rebuilds and restarts the existing app by itself.
 
 ### Branch
 
@@ -103,8 +103,9 @@ code there, and Coolify collects it from there. <https://github.com>.
 
 ### GitHub App
 
-A connection, set up once by the admin, that lets Coolify read your
-repositories and be notified when you push.
+A connection set up by the admin that lets Coolify read the repositories
+it has been granted access to and be notified when you push. This is separate
+from Replit's permission to write to GitHub.
 
 ### HTTPS / certificate
 
@@ -119,8 +120,9 @@ goes wrong, the answer is usually in the last few lines.
 
 ### Organization (GitHub organization)
 
-A shared team space on GitHub. The admin may invite you to one so that your
-apps live in the same place Coolify already has access to.
+A shared team space on GitHub. For the recommended setup, the admin owns it
+and invites you as a member before you connect Replit. The admin grants the
+Coolify GitHub App access separately.
 
 ### Port
 
@@ -130,8 +132,8 @@ right door.
 
 ### Private repository
 
-A repository only you and people you invite can see. The app's website can
-still be public.
+A repository only people and integrations granted access can see. The app's
+website can still be public.
 
 ### Pull
 
@@ -140,8 +142,8 @@ somewhere other than your Repl.
 
 ### Push
 
-Send your commits from Replit to GitHub. This is what triggers a new
-deployment on Coolify.
+Send your commits from Replit to GitHub. A push to the configured branch can
+trigger a deployment of an existing Coolify app with Auto Deploy enabled.
 
 ### Recovery codes
 

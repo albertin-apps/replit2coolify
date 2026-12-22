@@ -1,0 +1,57 @@
+# Eine Replit-App für Coolify vorbereiten
+
+[English](README.md) · **Deutsch**
+
+Dieser Skill erklärt dem Replit Agent, wie er deine App für einen anderen
+Server vorbereitet, ohne dass der vertraute **Run**-Button aufhört zu
+funktionieren. Der Skill veröffentlicht nichts auf GitHub, überträgt keine
+Produktivdaten und stellt die App nicht bereit. Probiere ihn zuerst mit einer
+einzigen App aus.
+
+Wenn du dem empfohlenen automatisierten Ablauf zum ersten Mal folgst, schließe
+die [GitHub-Einrichtung](../README.de.md#hier-starten-zuerst-github-einrichten) ab,
+bevor du in Replit loslegst.
+
+1. Öffne die App im Replit-Editor. Wird sie bereits genutzt, lass die
+   veröffentlichte Version weiterlaufen und arbeite auf einem Branch oder in
+   einer Kopie. Sichere Datenbank und hochgeladene Dateien separat: Eine Kopie
+   des Codes ist keine Datensicherung.
+2. Öffne die [Skill-Datei](coolify-ready/SKILL.md) und kopiere den unveränderten
+   Text ab dem ersten `---`. Lege in Replit unter **Files** die Datei
+   `.agents/skills/coolify-ready/SKILL.md` an, bei Bedarf samt Ordnern, und füge
+   den Text ein. Der Pfad beginnt im obersten Projektordner, auf derselben Ebene
+   wie etwa `replit.md`. Ersetze eine vorhandene `replit.md` nicht.
+3. Kopiere eine der folgenden Anfragen in den **Agent**-Chat der App. Findet
+   der Agent den Skill nicht, bitte ihn, `.agents/skills/coolify-ready/SKILL.md`
+   zu öffnen und vor Änderungen zu bestätigen, dass er die Datei gelesen hat.
+   Kannst du die Datei nicht anlegen, füge den Skill-Text zusammen mit der Anfrage
+   in den Chat ein. Das gilt dann nur für dieses Gespräch.
+4. Prüfe die Vorschläge des Agenten, bevor du Änderungen an Anmeldung,
+   gespeicherten Daten oder Hosting freigibst. Öffne danach `DEPLOY_NOTES.md`.
+   Darin steht, was du in Coolify anlegen und eintragen musst, welche Daten noch
+   umzuziehen sind und was der Agent tatsächlich prüfen konnte. Speichere die
+   Datei beim App-Code, aber ohne geheime Werte.
+
+**Bestehende App**
+
+> Nutze den Skill `coolify-ready`, um diese bestehende App vorzubereiten. Sag mir
+> zuerst, wovon sie abhängt und ob ich vor Änderungen etwas entscheiden muss.
+> Die App soll in Replit weiter funktionieren. Ändere die veröffentlichte App nicht.
+
+**Neue App** (nachdem du ihr Projekt im Replit-Editor geöffnet hast)
+
+> Nutze beim Erstellen dieser App den Skill `coolify-ready`. Die App soll mit
+> Replit Run und in Coolify laufen. Frag mich, bevor du einen kostenpflichtigen
+> Dienst auswählst oder änderst, wie sich Menschen anmelden oder wo ihre Daten
+> gespeichert werden. Veröffentliche die App noch nicht und stell sie noch nicht bereit.
+
+Für mehrere Projekte bleibt `replit-skill/coolify-ready/SKILL.md` in diesem
+Repository die Quelldatei. In Replit kannst du über
+[Agent Skills](https://docs.replit.com/features/agent/skills) eine öffentliche
+GitHub-URL importieren. Je nach Tarif und Berechtigungen kannst du auch unter
+**Workspace Settings → Customization → Skills → Create skill** den Ordner
+`coolify-ready` hochladen ([Agent customization](https://docs.replit.com/features/agent/agent-customization)).
+Replit nutzt außerdem eine [`replit.md` im Projektordner](https://docs.replit.com/features/project-setup/replit-dot-md)
+als Projektkontext. Für diese wiederverwendbare Anleitung ist der Skill-Ordner
+vorgesehen. Wenn du die Datei per Kopieren einrichtest, brauchst du dafür weder
+GitHub noch ChatGPT.

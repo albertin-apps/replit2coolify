@@ -1,8 +1,11 @@
 # 6. (Optional, advanced) Automating "add new app" with the Coolify API
 
+[Deutsch](../de/admin/06-api-automation.md) · [Admin checklist](README.md)
+
 > **Optional.** Skip this page unless adding apps by hand has become a chore. With the
-> shared-organization setup from [step 3](03-github-app.md), adding an app by hand takes
-> about two minutes. Everything below is an **outline to adapt, not a tested product**.
+> [shared organization](00-github-organization.md) connected in
+> [step 3](03-github-app.md), adding an app by hand takes about two minutes.
+> Everything below is an **outline to adapt, not a tested product**.
 > Check each request against the API section of the official docs
 > (<https://coolify.io/docs>) first.
 

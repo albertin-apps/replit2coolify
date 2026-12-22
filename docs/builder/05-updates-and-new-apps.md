@@ -1,8 +1,8 @@
 # Step 5: Updates and new apps
 
-This is your **everyday routine** once an app has been set up.
+[Deutsch](../de/builder/05-updates-and-new-apps.md) · [← Back to the overview](README.md)
 
-[← Back to the overview](README.md)
+This is your **everyday routine** once an app has been set up.
 
 ---
 
@@ -22,17 +22,20 @@ flowchart LR
    1. Open **Tools → Git**.
    2. Write a short message about what changed, for example
       `Add a search box`.
-   3. Click **Commit**, then **Push** *(labels may differ)*.
-4. **Wait a few minutes.** Coolify notices the new code on GitHub, rebuilds
-   the app and swaps in the new version. You don't need to log in to Coolify.
+   3. Review the changes for secrets, then click **Commit**.
+   4. Before clicking **Push**, check the agreed `owner/repo` and the branch
+      Coolify deploys. Stop if the target doesn't match *(labels may differ)*.
+4. **Wait a few minutes.** If Auto Deploy is enabled, Coolify notices the new
+   code on the configured branch, rebuilds the app and swaps in the new
+   version. You don't need to log in to Coolify.
 5. **Check the live site** (for example `https://myapp.example.com`). You may
    need to refresh the page.
 
 ### Things to know
 
-- **Only pushed changes go live.** Changes that are saved in Replit but not
-  pushed stay on Replit. If the live site hasn't changed, the most common
-  reason is a forgotten **Push**.
+- **Changes need to be pushed to the deployed branch.** Changes that are
+  saved in Replit but not pushed stay on Replit. If the live site hasn't
+  changed, check whether you clicked **Push** and used the right branch.
 - **Small, frequent pushes are better** than one huge one. If something
   breaks, it's easier to see what caused it.
 - **The Replit Agent may commit automatically** (Replit saves "checkpoints").
@@ -44,8 +47,8 @@ flowchart LR
   **Environment Variables** (or ask the admin), then click **Redeploy** or
   **Restart**. Coolify can't see Replit's Secrets.
 - **Did an update go wrong?** Use Replit's rollback/checkpoint feature to go
-  back to a working version, then **push** again. Coolify will redeploy the
-  older, working version.
+  back to a working version. Check the changes and target before you
+  **push** again. Coolify redeploys if Auto Deploy is enabled.
 
 ### How to see if an update deployed
 
@@ -59,22 +62,29 @@ fails").
 
 ## Starting a brand-new app
 
-Each new app needs the one-time setup, but it gets quicker each time:
+Each new app needs its own setup, but it gets quicker each time:
 
-1. **Build on Replit** and tell the Agent from the very first message that the
+1. **Before opening Replit**, confirm you're using the intended GitHub account
+   and organization. Agree with the admin on the exact `owner/repo`, branch,
+   and who creates the private repository, with creation or write access as
+   appropriate ([step 1](01-create-github-account.md)).
+2. **Build on Replit** and tell the Agent from the very first message that the
    app will be hosted on Coolify
    ([step 3, "New apps"](03-make-app-coolify-ready.md#new-apps-starting-from-scratch)).
-2. **Connect to GitHub** and create a new **private** repository
-   ([step 2](02-connect-replit-to-github.md)). You won't need to sign in to
-   GitHub again; just create the repository and push.
-3. **Add the app in Coolify** ([step 4](04-deploy-on-coolify.md)), or send
-   the details to the admin and ask them to do it.
+3. **Connect to GitHub** and create or connect the agreed **private**
+   repository ([step 2](02-connect-replit-to-github.md)). Confirm Replit's
+   authorization and check the owner and branch before pushing.
+4. **Confirm Coolify is ready** with the admin, including the separate
+   Coolify GitHub App's access to the new repository. **Add the app in
+   Coolify** ([step 4](04-deploy-on-coolify.md)), or send the details to the
+   admin and ask them to do it. Pushing doesn't add the app in Coolify.
 
 That's it. From then on, it's the update routine above.
 
 ### Moving an existing Replit app
 
-Follow steps 2, 3 and 4 for that app. Keep the old Replit-hosted version
+Confirm access and the repository as in step 1, then follow steps 2, 3 and 4
+for that app. Keep the old Replit-hosted version
 running until the Coolify version works properly, then:
 
 - ask the admin about moving any **data** (users, saved records, uploaded
