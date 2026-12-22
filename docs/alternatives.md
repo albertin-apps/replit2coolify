@@ -1,0 +1,157 @@
+# Alternatives: ways to run the Replit → GitHub → Coolify workflow
+
+This page compares the ways to get apps from Replit onto a self-hosted Coolify server,
+written with a **non-engineer builder** in mind. The kit's recommended setup combines
+several of them; they aren't mutually exclusive.
+
+**Recommended combination:**
+Replit Agent skill (does the code changes) **+** shared GitHub organization with Coolify
+auto-deploy (no per-app permissions) **+** either the admin or the builder adds each app in
+Coolify. ChatGPT is an optional coach on top.
+
+Facts below were checked against official Replit and Coolify docs in December 2026. Both
+products change quickly; re-check anything that matters to you.
+
+---
+
+## 1. Replit Agent skill file (recommended core)
+
+**What it is:** a `SKILL.md` instruction file (see [`replit-skill/`](../replit-skill/README.md))
+installed in Replit. When the builder asks the Agent to "get this app ready for Coolify",
+the Agent follows the skill: makes the app listen on `0.0.0.0` and a configurable port,
+lists required environment variables, moves secrets out of code, and so on.
+
+**What Replit actually supports:** Replit Agent has **Skills**, folders containing a
+`SKILL.md`, stored in a project's `/.agents/skills` directory, following the open Agent
+Skills format. They can be saved to the **workspace** so they're available in every
+project, imported from a public GitHub URL, or invoked explicitly by typing `/skill-name`.
+Replit also has always-on **Custom Instructions** at workspace level.
+Source: <https://docs.replit.com/features/agent/skills>.
+
+| Pros | Cons |
+|---|---|
+| Works inside the tool the builder already uses; no new app to learn | The Agent is an AI and can still make mistakes; changes should be checked by deploying |
+| The same instructions apply to every app, current and future | Agent usage costs Replit credits |
+| Can be imported once from a public GitHub URL and saved to the workspace | Skill support and menus may differ by Replit plan; check the builder's plan |
+| Code changes stay in the Replit project and are pushed to GitHub normally | The Agent can't log in to Coolify or GitHub on the builder's behalf; those steps stay manual |
+
+**Verdict:** best place for the *code* side of the migration.
+
+---
+
+## 2. ChatGPT with the Replit integration, as a coach
+
+**What it is:** the builder talks to ChatGPT, which (through the Replit integration in
+ChatGPT) can **create, update and inspect** Replit apps, and can also coach them through
+GitHub and Coolify screens. See [`chatgpt/`](../chatgpt/README.md) for paste-in coach
+instructions.
+
+**What it can and can't do** (from <https://docs.replit.com/features/platforms/chatgpt>):
+
+- It can create a new Replit App, modify the app in the current conversation, or inspect
+  its code without changing it.
+- **Each ChatGPT conversation works with one Replit App.** Asking to create a new app in
+  the same conversation modifies the existing one; use a separate conversation per app.
+- It can't click buttons in GitHub or Coolify for the builder. It can only explain what to
+  click.
+- ⚠️ Whether it can attach to an *existing* Replit app made outside ChatGPT is unclear
+  from the docs. Don't rely on it for the builder's existing apps; open those in Replit
+  directly and use the skill there.
+
+| Pros | Cons |
+|---|---|
+| Friendly, conversational help for someone who isn't technical | Two AIs (ChatGPT and Replit Agent) can contradict each other |
+| Good at explaining error messages and screenshots | One-app-per-conversation limit is easy to trip over |
+| The builder already has the connection set up | Can confidently give outdated instructions about GitHub/Coolify menus |
+
+**Verdict:** a good *coach* and a fallback for questions. Let the Replit skill do the code
+changes.
+
+---
+
+## 3. Coolify auto-deploy with a shared GitHub organization (zero per-app permissions)
+
+**What it is:** the admin installs Coolify's GitHub App on a free GitHub **organization**
+with **All repositories**. The builder creates every new repo in that org. Coolify can see
+new repos immediately, and every push redeploys automatically.
+Details: [admin step 3](admin/03-github-app.md).
+
+| Pros | Cons |
+|---|---|
+| No GitHub permission screens per new app | One-time setup by the admin |
+| Push-to-deploy: the builder's only routine action is "push" (which Replit's Git pane / Agent can do) | The builder must remember to pick the org (not their personal account) as the repo owner |
+| The admin can help with repos without borrowing the builder's login | Org OAuth policies may require approving Replit's access once |
+
+**Verdict:** strongly recommended. It removes the most confusing recurring step.
+
+---
+
+## 4. Admin handles everything in Coolify
+
+**What it is:** the builder only works in Replit and GitHub. When a new repo is ready they
+send the admin a message, and the admin adds it in Coolify, sets the domain and secrets,
+and replies with the link. Details: [admin step 4](admin/04-builder-access.md).
+
+| Pros | Cons |
+|---|---|
+| The builder never needs to learn Coolify | New apps wait for the admin |
+| Fewer accounts and permissions to manage | Secrets have to be passed to the admin privately |
+| The admin catches misconfigurations early | Doesn't scale if the builder makes apps very frequently |
+
+**Verdict:** best starting point. Switch to inviting the builder into Coolify later if
+they want independence.
+
+---
+
+## 5. Coolify API automation
+
+**What it is:** a script or GitHub Action calls Coolify's API to create the application
+for a repo (and optionally deploy it). Details and an outline:
+[admin step 6](admin/06-api-automation.md).
+
+| Pros | Cons |
+|---|---|
+| "Add new app" becomes one button (or fully automatic) | Requires someone comfortable with APIs, tokens and YAML |
+| Consistent settings (domain pattern, limits) for every app | API fields change between Coolify releases, so it needs maintenance |
+| | Tokens with write access are sensitive; a leak is serious |
+| | Coolify must be reachable from GitHub's runners |
+
+**Verdict:** optional and advanced. Only worth it once manual adding becomes a real
+bottleneck.
+
+---
+
+## 6. Why skipping GitHub isn't recommended
+
+It's tempting to go straight from Replit to the server: download a ZIP, upload files, or
+let some tool SSH into the server. For this audience it's a bad trade:
+
+- **Auto-deploy depends on GitHub.** Coolify redeploys when GitHub tells it about a push.
+  Without a Git host, every change means a manual redeploy.
+- **GitHub is the backup and history.** If the server dies, the code is safe and Coolify
+  can rebuild every app from GitHub. If something breaks, you can go back to an earlier
+  version.
+- **Replit already has GitHub built in**, and the Replit Agent can commit and push. It's
+  the path with the least new tooling.
+- **Uploading code by hand to a server** means giving a non-engineer SSH or file-system
+  access to the machine that runs everyone's apps. That's riskier and harder to support.
+- Coolify can deploy without GitHub (for example a public Git URL, a deploy key, another Git
+  host, or a pre-built Docker image), but each of those is *more* technical, not less.
+
+Another Git host (GitLab, Gitea/Forgejo, Bitbucket) works with Coolify too. The
+builder docs and skill assume GitHub because Replit's integration and the builder's
+guidance target it.
+
+---
+
+## Quick comparison
+
+| Approach | Who does the work | Builder skill needed | Admin effort | Recommended? |
+|---|---|---|---|---|
+| Replit Agent skill | Replit Agent | Low (ask the Agent) | None | ✅ Core |
+| ChatGPT + Replit integration | Builder, coached | Low | None | ➕ Optional coach |
+| GitHub org + auto-deploy | Coolify (automatic) | Very low (push) | One-time | ✅ Yes |
+| Admin adds apps in Coolify | Admin | None | Per new app | ✅ To start |
+| Builder adds apps in Coolify | Builder | Medium | One-time invite | ➕ Later |
+| Coolify API automation | Script/Action | Very low | High one-time + upkeep | ⚙️ Advanced only |
+| Skip GitHub | Builder/admin by hand | High | High | ❌ No |

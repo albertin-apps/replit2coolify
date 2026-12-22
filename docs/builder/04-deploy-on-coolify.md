@@ -1,0 +1,207 @@
+# Step 4: Deploy the app on Coolify
+
+**Time needed:** about 15–30 minutes per app, including waiting for the first
+build. **Who does this:** you, **or the admin may do it for you.** If the admin
+prefers to do it, send them:
+
+- the **GitHub repository name** (for example `your-username/recipe-finder`),
+- the **build pack** (Dockerfile or Docker Compose) and **port** from
+  [step 3](03-make-app-coolify-ready.md#keep-the-agents-summary),
+- the **names** of the environment variables, and pass the secret values to
+  them **privately** (not by ordinary email or chat; ask the admin how they'd
+  like to receive them), and
+- the **web address** you'd like, if you have one in mind.
+
+Then skip to [step 5](05-updates-and-new-apps.md).
+
+[← Back to the overview](README.md)
+
+---
+
+## What this step does, and why
+
+So far your code is in GitHub. Now you tell Coolify:
+
+1. **which repository** to collect,
+2. **how to build it** (with the recipe file the Agent made),
+3. **which door (port)** the app answers on,
+4. **which secrets** it needs, and
+5. **which web address** visitors should use.
+
+You only do this once per app. After that, every push from Replit triggers a
+new deployment automatically.
+
+> **About button names.** Coolify is updated often. The labels below come
+> from Coolify's documentation and recent tutorials; if yours differ slightly,
+> look for the closest match. Coolify's own help is at
+> <https://coolify.io/docs>.
+
+---
+
+## Before you start
+
+- [ ] Your app is on GitHub and was made Coolify-ready (steps 2 and 3).
+- [ ] You have the Coolify address from the admin, for example
+      `https://coolify.example.com`, and your login.
+- [ ] The admin has confirmed that Coolify is **allowed to see your
+      repository**. This is easiest if your apps live in the admin's GitHub
+      **organization** (see [step 1, section 6](01-create-github-account.md#6-accept-the-admins-invitation-only-if-you-get-one)).
+      If your apps are in your **personal** account, the admin will tell you
+      what's needed. It usually means approving Coolify's GitHub connection
+      for your account once.
+
+---
+
+## 1. Log in to Coolify
+
+1. Open the Coolify address in your browser (e.g. `https://coolify.example.com`).
+2. Log in with the email and password the admin gave you.
+
+**What you'll see:** the Coolify **dashboard**, with a menu on the left
+(**Dashboard**, **Projects**, **Servers**, and more).
+
+**If the browser warns that the site isn't secure:** stop and tell the admin.
+Don't type your password into a page with a security warning.
+
+## 2. Open (or create) a project
+
+In Coolify, a **project** is just a folder that groups related apps.
+
+1. Click **Projects** in the left menu.
+2. Click an existing project the admin set up for you, **or** click
+   **+ Add** / **New Project** *(label may differ)*, give it a name (for
+   example `my-apps`) and click **Continue** or **Create**.
+3. Coolify may ask you to choose an **environment**, usually called
+   `production`. Click it.
+
+## 3. Add your app as a new resource
+
+1. Click **+ New** or **Add Resource** *(label may differ)*.
+2. Under **Git Based**, choose **Private Repository (with GitHub App)**.
+   - Choose **Public Repository** only if your repository is public (we
+     recommend private).
+3. Choose the **GitHub App** the admin set up (there's probably only one).
+4. **Repository:** pick your app's repository from the list.
+   - **If it isn't listed,** Coolify hasn't been given access to it. See
+     [Troubleshooting](troubleshooting.md#my-repository-isnt-listed-in-coolify).
+5. **Branch:** `main`.
+6. **Build Pack:** Coolify suggests **Nixpacks** by default. Change it to
+   what the Agent told you:
+   - **Dockerfile** if the app has a file called `Dockerfile`, or
+   - **Docker Compose** if it has a `docker-compose.yaml` (or `.yml`).
+7. **Port / Ports Exposes:** if Coolify asks now, enter the port from the
+   Agent's summary (for example `3000`). Otherwise set it in the next section.
+8. Click **Continue**.
+
+**What you'll see:** the app's **Configuration** page, with tabs or sections
+such as **General**, **Environment Variables**, **Advanced**, **Logs** and
+**Deployments**.
+
+> **TODO (screenshot):** Coolify "New resource" page showing "Private
+> Repository (with GitHub App)".
+
+## 4. Check the general settings
+
+On the **General** section of the Configuration page:
+
+- **Ports Exposes:** must match the port your app listens on (from the Agent's
+  summary). If this is wrong, the app builds but visitors get an error.
+- **Domains:** this is the web address of your app.
+  - **To test quickly,** click **Generate Domain**. Coolify creates a
+    temporary address that works straight away (it may end in something like
+    `.sslip.io`).
+  - **For the real address,** enter it with `https://` at the front, for
+    example `https://myapp.example.com`. The admin must first point that
+    address at the server (a "DNS record"). **Ask the admin which addresses
+    you may use.** Once it's set up, Coolify obtains the HTTPS padlock
+    certificate automatically.
+  - For **Docker Compose** apps, the domain is set per service: look for a
+    **Domains** box next to the service that serves the website.
+- Click **Save**.
+
+## 5. Add the environment variables (secrets)
+
+**Environment variables** are settings the app reads when it starts: database
+addresses, API keys, passwords. Keeping them here, instead of in the code,
+keeps secrets out of GitHub. On Replit you may have stored these under
+**Secrets**; Coolify needs its own copy.
+
+1. Open **Environment Variables**.
+2. For each name in the Agent's list, add a variable:
+   - **Name** (also called **Key**): exactly as written, for example
+     `OPENAI_API_KEY`. Capital letters and underscores matter.
+   - **Value:** the secret itself. Copy it from Replit's **Secrets** tool, or
+     from wherever you got it originally.
+3. Click **Save** (or **Update**).
+
+**Tips:**
+
+- Coolify may offer a **Developer view** *(label may differ)* where you can
+  paste many lines at once in the form `NAME=value`. Handy if there are many.
+- Leave special options such as **Build Variable** alone unless the Agent or
+  the admin said otherwise.
+- **The app needs a database?** Ask the admin to add one in Coolify (from the
+  same project, **+ New** → **Database**). Coolify then shows a connection
+  address to paste into a variable such as `DATABASE_URL`.
+
+## 6. Deploy
+
+1. Click **Deploy** (top right of the app's page).
+2. Coolify starts building. Click **Logs** or the latest entry under
+   **Deployments** to watch progress.
+
+**What you'll see:** lots of scrolling technical text. That's normal. You don't
+need to read it all. It goes through roughly these stages: fetching the code
+from GitHub, building, starting the app, and connecting the web address. The
+first build can take several minutes.
+
+**When it's finished:** the status shows something like **Running** (often
+green), and the deployment is marked **Finished** or **Success**.
+
+3. Open the app's web address (click the link under **Domains**). You should
+   see your app.
+
+**If the deployment fails** (red, or a status like **Failed** or
+**Exited**):
+
+1. Open the deployment's log and scroll to the **bottom**. The real problem is
+   usually in the last 20–30 lines.
+2. Copy those lines.
+3. Paste them into the Replit Agent with:
+   > My app failed to deploy on Coolify. Here is the end of the deployment
+   > log. What's wrong and how do we fix it?
+4. Let the Agent fix it, **push** the change from Replit, and Coolify tries
+   again automatically (or click **Redeploy**).
+
+See also [Troubleshooting](troubleshooting.md#deploying-on-coolify).
+
+## 7. Check automatic deployments are on
+
+So that every push from Replit updates the live app automatically:
+
+1. Open **Advanced** (in some versions **Advanced → Deployment**).
+2. Make sure **Auto Deploy** is **on** *(in newer versions you may instead see
+   an "Auto deploy" choice; pick* **Deploy on push (webhooks)***)*.
+
+This works out of the box for repositories connected through the GitHub App.
+If it isn't there, ask the admin.
+
+---
+
+## Done? Check:
+
+- [ ] Coolify shows the app as **Running**.
+- [ ] The app opens at its web address, with a padlock in the browser's
+      address bar.
+- [ ] Auto deploy is on.
+- [ ] Your app works as it did on Replit (log in, save something, etc.).
+
+> **Switching visitors over.** If the app was previously used at its Replit
+> address, keep the Replit version until you're happy with the Coolify one.
+> Then ask the admin about moving any data and pointing your old address at
+> Coolify.
+
+Next: [Step 5: Updates and new apps](05-updates-and-new-apps.md)
+
+*References: Coolify documentation (<https://coolify.io/docs>), including
+"Automatic deployments" and the Docker Compose build pack page.*

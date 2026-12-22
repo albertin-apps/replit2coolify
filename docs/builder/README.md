@@ -1,0 +1,113 @@
+# Builder's guide: moving your Replit apps to your own Coolify server
+
+This guide is for **the person who builds apps on Replit**. We call you the
+**builder**. You do not need to be a programmer. Every step explains:
+
+- **what** to click,
+- **why** it matters, and
+- **what to do if your screen looks different**.
+
+> Websites rename buttons and move menus from time to time. If a button in this
+> guide has a slightly different name on your screen, look for the closest
+> match. Where we're unsure of an exact label, we mark it with
+> *(label may differ)*.
+
+---
+
+## The big picture
+
+Today your apps live on **Replit**. Replit is where you *build* them, and it
+can also *host* them, which means keeping them running on the internet.
+
+From now on you'll keep **building on Replit exactly as before**, but your apps
+will be **hosted on a private server** managed with a tool called **Coolify**.
+Someone you know (we call them the **admin**) has set that server up for you.
+
+To get an app from Replit to the server, we use **GitHub** as a post office in
+the middle:
+
+```mermaid
+flowchart LR
+    A[You build on Replit] -->|Push| B[GitHub keeps the code]
+    B -->|Coolify notices| C[Coolify builds and runs it]
+    C --> D[Visitors open your app]
+```
+
+1. **Replit** is your workshop. You and the Replit Agent write the app here.
+2. **GitHub** is a safe, private filing cabinet for your app's code. Replit
+   sends ("pushes") a copy of your code there.
+3. **Coolify** is the server software. It picks up your code from GitHub, turns
+   it into a running app and gives it a web address.
+
+**Why not just host on Replit?** With everything on one server, there's one
+place to look after, costs are predictable, and your apps aren't tied to a
+single platform. Replit stays the place where you build.
+
+---
+
+## Who does what
+
+| Task | Who | How often |
+| --- | --- | --- |
+| Set up the Coolify server, its web address, HTTPS and the link to GitHub | **Admin** | Once, ever |
+| Create a GitHub account | **You** | Once, ever |
+| Connect a Replit app to GitHub | **You** | Once per app |
+| Make the app "Coolify-ready" with the Replit Agent | **You** | Once per app |
+| Add the app in Coolify | **You** *or* the **admin** | Once per app |
+| Make changes and send them to GitHub | **You** | Whenever you like |
+| Redeploy after changes | **Automatic** | Happens by itself |
+
+The admin may prefer to add each app in Coolify for you. That's fine. Just tell
+them the name of the app's GitHub repository.
+
+---
+
+## The steps
+
+The first time, work through these in order. Each one takes about 10 to 30
+minutes.
+
+1. [Create your GitHub account](01-create-github-account.md). You only do this
+   once.
+2. [Connect a Replit app to GitHub](02-connect-replit-to-github.md). Once per
+   app.
+3. [Make the app Coolify-ready](03-make-app-coolify-ready.md). Once per app,
+   using the instruction file in this project.
+4. [Deploy the app on Coolify](04-deploy-on-coolify.md). Once per app (you or
+   the admin).
+5. [Updates and new apps](05-updates-and-new-apps.md). Your everyday routine
+   from then on.
+
+Help pages:
+
+- [Troubleshooting](troubleshooting.md): what to do when something goes wrong.
+- [Glossary](glossary.md): plain-language meanings of the technical words.
+
+---
+
+## Before you start
+
+- [ ] You can log in to your **Replit** account.
+- [ ] You can open your **email inbox**, because GitHub sends a code there.
+- [ ] You have a **smartphone** for a security app (explained in step 1).
+- [ ] The admin has given you:
+  - the **Coolify address**, which looks something like
+    `https://coolify.example.com` (yours will be different),
+  - a **Coolify login**, if you'll be adding apps yourself, and
+  - optionally, an **invitation to a GitHub organization**, which is a shared
+    team space (see step 1).
+
+> **Keep addresses and passwords private.** This guide uses made-up examples
+> such as `coolify.example.com` and `myapp.example.com`. Never post your real
+> server address, passwords or secret keys anywhere public: forums, public
+> GitHub repositories, or screenshots you share online.
+
+---
+
+## Where this workflow comes from
+
+The general approach (Replit → GitHub → Coolify) follows a publicly available
+tutorial in a hosting company's documentation. We used that article only as a
+reference for the steps. This project has **no relationship with any hosting
+company**, and you don't need any particular provider. The Coolify server can
+run anywhere.
