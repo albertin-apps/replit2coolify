@@ -35,28 +35,64 @@ auto-deploy is enabled, and GitHub's webhook reaches Coolify.
 
 ## Create the GitHub App from Coolify
 
-1. In Coolify, open **Sources → + Add → GitHub App**.
-2. Give it a unique name (for example `coolify-family-apps`).
-   - If you chose the organization option, enter the **organization name** so the app is
-     registered under the org.
-   - Leave **System wide** off unless you intend other Coolify teams to use this source.
-3. Choose the **automated** installation, select **Register now**, and confirm on GitHub.
-   GitHub sends you back to Coolify, which stores the App ID, client credentials, webhook
-   secret and private key.
-4. For the organization, select **Install Repositories on GitHub**, choose the
-   organization and select **All repositories** (option 1). For a personal
-   account, have the builder approve the installation as described below
-   (options 2 and 3).
-5. Back in Coolify, the source should list the installation.
+### Fill in the New GitHub App dialog
 
-The default permissions are read-only on repository contents, metadata and email. Coolify
-only needs extra permissions for optional features (pull-request comments, GitHub
-Deployments status).
+1. In the Coolify team that will deploy the apps, open **Sources → + Add → GitHub App**
+   to open **New GitHub App**.
+2. Fill in the fields below. The **Use this App for** checkboxes set up optional
+   permissions and webhook events on the next page. Deploying private repositories
+   and receiving push events don't require either checkbox.
 
-⚠️ Verify: the field names above match the current "automated installation" flow in the
-official GitHub App page. If GitHub can't reach Coolify (for example a home server behind
-NAT), webhooks won't arrive and auto-deploy won't work. In that case, see the manual
-installation path in the same page.
+   | Field | What to choose and why |
+   |---|---|
+   | **Name** (required) | Enter a recognizable label such as `github-example-org`. This is how you find the source in Coolify. GitHub separately checks that the name is available when you register the app. |
+   | **Organization** | For the recommended path, enter the slug from step 0, for example `example-org` from `https://github.com/example-org`, not the display name or full URL. This directs registration to the organization. Sign in to GitHub as an organization owner or GitHub App manager. Leave it empty only to register the app under the personal account signed into GitHub. |
+   | **System wide** | Leave unchecked. The current Coolify team can use the source without it. On self-hosted Coolify, checking it makes the source available to every team on the instance; don't use it if other teams should not be able to deploy repositories this installation can read. |
+   | **Pull request previews** | Uncheck for this kit, even if it starts checked. Previews build and run a pull request separately from the live app, usually at a test URL. They aren't needed for push-to-deploy. For public repositories or any repository accepting fork contributions, don't allow public previews: untrusted code could run on your server. If you need previews, use **Repository members only** in the application and use separate preview credentials and test data. See [GitHub preview deployments](https://coolify.io/docs/applications/sources/github/preview-deploy). |
+   | **GitHub Actions runners** | Leave unchecked. This lets GitHub Actions workflow jobs run on your own build servers; it isn't needed to build or deploy an app through Coolify. It requires an organization, extra permissions and build-server setup. Only enable it for trusted private repositories. See [GitHub Actions runners](https://coolify.io/docs/core/infrastructure/servers/github-actions-runners). |
+   | **Self-hosted / Enterprise GitHub** | Leave collapsed and unchanged on GitHub.com, even if Coolify itself is self-hosted. This section is for a separate GitHub Enterprise Server and sets its web and API URLs and Git SSH user and port. Use the [manual installation instructions](https://coolify.io/docs/applications/sources/github/app) for that setup. |
+
+3. Select **Continue**. This creates a source in Coolify; it has no repository
+   access yet.
+
+### Register and install the app
+
+1. Under **Automated installation**, choose a **Webhook endpoint** that GitHub
+   can reach. Use the instance endpoint for a reachable dashboard, or a custom
+   public endpoint when using a tunnel or reverse proxy. Enter only the base URL,
+   for example `https://coolify.example.com`, without `/webhooks`. If Coolify says
+   **No public endpoint**, fix reachability before continuing. Registering manually
+   doesn't make an unreachable webhook work.
+2. Review the permissions before selecting **Register with GitHub**. For this
+   kit, choose **Do not update pull requests** and leave runners off. Choose
+   **Do not create GitHub deployments** if you don't need Coolify to report
+   deployment status back to GitHub. This doesn't disable deployments in Coolify.
+3. On GitHub, check the account shown on the creation form before submitting.
+   For an organization, it should show the exact slug you entered. If it shows a
+   personal account instead, stop and check the organization and your GitHub role.
+   Confirm an available app name and select **Create GitHub App**. GitHub
+   returns you to Coolify, which stores the generated credentials.
+4. Back in **Sources**, select **Install repositories** (called
+   **Install Repositories on GitHub** in some versions). On GitHub, choose the
+   intended organization and review the requested permissions:
+   - **All repositories**: Use this for a dedicated organization containing only
+     these apps if you want current and future repositories to appear without
+     separate approvals. The installation can read unrelated repositories too
+     if you later add them to that organization.
+   - **Only select repositories**: Choose this for a mixed-use organization or
+     tighter access. Select your test or app repositories now and grant access
+     separately for each new repository.
+   - For a personal-account setup, have the builder approve access as described below.
+5. Select **Install** and return to Coolify. Open the source in **Sources** and
+   confirm it shows an installation for the expected owner and repository-management
+   actions, not a prompt to finish installation. Confirm a granted private
+   repository appears in the application picker, then follow [Test it](#test-it) to
+   check both cloning and push-triggered redeployment.
+
+⚠️ Verify: labels and defaults vary by Coolify release. Check the
+[official setup page](https://coolify.io/docs/applications/sources/github/app) and the
+permissions shown on GitHub if your screen differs. Repository access can work
+even when GitHub cannot reach the webhook endpoint and auto-deploy fails.
 
 ## Granting access to the builder's personal-account repos (options 2 and 3)
 

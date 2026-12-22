@@ -37,32 +37,72 @@ aktiviert ist und der GitHub-Webhook Coolify erreicht.
 
 ## GitHub App in Coolify erstellen
 
-1. Öffne in Coolify **Sources → + Add → GitHub App**.
-2. Gib der GitHub App einen eindeutigen Namen (zum Beispiel `coolify-family-apps`).
-   - Für die Organisationsvariante gib den **Namen der Organisation** ein,
-     damit die GitHub App dort registriert wird.
-   - Lass **System wide** ausgeschaltet, es sei denn, andere Coolify-Teams
-     sollen diese Quelle ebenfalls verwenden.
-3. Wähle die automatische Installation (**automated**), klicke auf
-   **Register now** und bestätige auf GitHub. GitHub leitet dich zu Coolify
-   zurück. Dort werden die App-ID, die Client-Zugangsdaten, das Webhook-Secret
-   und der private Schlüssel gespeichert.
-4. Für die Organisation klickst du auf **Install Repositories on GitHub**,
-   wählst die Organisation und **All repositories** (Option 1). Für ein
-   persönliches Konto lässt du den Builder die Installation wie unten
-   beschrieben bestätigen (Optionen 2 und 3).
-5. Zurück in Coolify sollte die Quelle die Installation anzeigen.
+### Den Dialog New GitHub App ausfüllen
 
-Standardmäßig sind die Berechtigungen für Repository-Inhalte, Metadaten und
-E-Mail schreibgeschützt. Weitere Berechtigungen braucht Coolify nur für
-optionale Funktionen (Kommentare zu Pull Requests, GitHub-Deployments-Status).
+1. Öffne im Coolify-Team, das die Apps bereitstellen soll, **Sources → + Add → GitHub App**.
+   Damit öffnest du den Dialog **New GitHub App**.
+2. Fülle die Felder unten aus. Die Kästchen unter **Use this App for** legen
+   zusätzliche Berechtigungen und Webhook-Ereignisse auf der nächsten Seite fest.
+   Für Deployments aus privaten Repositorys und Benachrichtigungen bei einem Push
+   brauchst du keines der beiden Kästchen.
 
-⚠️ Prüfen: Die Feldnamen oben entsprechen dem aktuellen Ablauf für die
-automatische Installation („automated installation“) in der offiziellen
-Dokumentation zur GitHub App. Kann GitHub Coolify nicht erreichen (zum Beispiel
-bei einem Heimserver hinter NAT), kommen keine Webhooks an und automatische
-Deployments funktionieren nicht. Sieh dir in diesem Fall auf derselben Seite
-die Anleitung zur manuellen Installation an.
+   | Feld | Was du auswählst und warum |
+   |---|---|
+   | **Name** (Pflichtfeld) | Gib einen leicht erkennbaren Namen ein, zum Beispiel `github-example-org`. Damit findest du die Quelle in Coolify wieder. Bei der Registrierung prüft GitHub separat, ob der App-Name noch frei ist. |
+   | **Organization** | Gib für den empfohlenen Weg den Kurznamen aus Schritt 0 ein, zum Beispiel `example-org` aus `https://github.com/example-org`, nicht den Anzeigenamen oder die vollständige URL. So öffnet Coolify die Registrierung für diese Organisation. Melde dich auf GitHub als Organisationsinhaber oder GitHub-App-Manager an. Lass das Feld nur leer, wenn du die App für das persönliche Konto registrieren willst, mit dem du bei GitHub angemeldet bist. |
+   | **System wide** | Lass das Kästchen leer. Das aktuelle Coolify-Team kann die Quelle auch so nutzen. Auf einer selbst betriebenen Coolify-Instanz macht ein Häkchen die Quelle für alle Teams verfügbar. Aktiviere es nicht, wenn andere Teams keine Apps aus den Repositorys bereitstellen sollen, auf die diese Installation zugreifen kann. |
+   | **Pull request previews** | Entferne das Häkchen für dieses Kit, auch wenn es schon gesetzt ist. Eine Vorschau baut den Code aus einem Pull Request und führt ihn getrennt von der laufenden App aus, meist unter einer Testadresse. Für automatische Deployments nach einem Push ist sie nicht nötig. Erlaube keine öffentlichen Vorschauen, wenn das Repository öffentlich ist oder Beiträge aus Forks annimmt: Sonst könnte fremder Code auf deinem Server laufen. Wenn du Vorschauen brauchst, wähle in der Anwendung **Repository members only** und nutze eigene Zugangsdaten und Testdaten. Siehe [GitHub-Vorschau-Deployments](https://coolify.io/docs/applications/sources/github/preview-deploy). |
+   | **GitHub Actions runners** | Lass das Kästchen leer. Damit könnten GitHub-Actions-Workflows Aufträge auf deinen eigenen Build-Servern ausführen. Für Build und Deployment über Coolify ist das nicht nötig. Diese Funktion braucht eine Organisation, zusätzliche Berechtigungen und eingerichtete Build-Server. Aktiviere sie nur für vertrauenswürdige private Repositorys. Siehe [GitHub Actions runners](https://coolify.io/docs/core/infrastructure/servers/github-actions-runners). |
+   | **Self-hosted / Enterprise GitHub** | Lass den Abschnitt bei GitHub.com geschlossen und unverändert, auch wenn du Coolify selbst betreibst. Er ist für einen eigenen GitHub Enterprise Server gedacht und legt dessen Web- und API-Adressen sowie SSH-Benutzer und -Port für Git fest. Nutze dafür die [Anleitung zur manuellen Installation](https://coolify.io/docs/applications/sources/github/app). |
+
+3. Klicke auf **Continue**. Dadurch entsteht eine Quelle in Coolify, die noch
+   keinen Zugriff auf Repositorys hat.
+
+### Die App registrieren und installieren
+
+1. Wähle unter **Automated installation** einen **Webhook endpoint**, den GitHub
+   erreichen kann. Nutze den Endpunkt der Instanz, wenn das Dashboard erreichbar
+   ist, oder einen eigenen öffentlichen Endpunkt bei einem Tunnel oder
+   Reverse-Proxy. Gib nur die Basis-URL ein, etwa `https://coolify.example.com`,
+   ohne `/webhooks`. Wenn Coolify **No public endpoint** meldet, richte zuerst die
+   Erreichbarkeit ein. Eine manuelle Registrierung macht einen unerreichbaren
+   Webhook nicht erreichbar.
+2. Prüfe die Berechtigungen, bevor du auf **Register with GitHub** klickst.
+   Wähle für dieses Kit **Do not update pull requests** und lass die Runner
+   ausgeschaltet. Wähle **Do not create GitHub deployments**, wenn Coolify
+   den Deployment-Status nicht an GitHub melden muss. Deployments in Coolify
+   bleiben weiterhin möglich.
+3. Prüfe auf dem GitHub-Formular vor dem Absenden, welches Konto angezeigt
+   wird. Für eine Organisation muss dort der eingegebene Kurzname stehen.
+   Siehst du stattdessen ein persönliches Konto, halte an und prüfe Organisation
+   und GitHub-Rolle. Bestätige einen verfügbaren App-Namen und klicke auf
+   **Create GitHub App**. GitHub leitet dich zurück zu Coolify, das die
+   erzeugten Zugangsdaten speichert.
+4. Wähle zurück unter **Sources** die Schaltfläche **Install repositories**
+   (in manchen Versionen **Install Repositories on GitHub**). Wähle auf GitHub
+   die vorgesehene Organisation und prüfe die angeforderten Berechtigungen:
+   - **All repositories**: Passt zu einer eigenen Organisation, die nur diese Apps
+     enthält, wenn auch künftige Repositorys ohne einzelne Freigabe erscheinen
+     sollen. Die Installation kann auch andere Repositorys lesen, falls du sie
+     später in dieser Organisation anlegst.
+   - **Only select repositories**: Wähle diese Option für eine Organisation mit
+     unterschiedlichen Projekten oder wenn du den Zugriff enger begrenzen
+     willst. Wähle jetzt die Test- oder App-Repositorys aus und gib jedes neue
+     Repository einzeln frei.
+   - Beim persönlichen Konto bestätigt der Builder den Zugriff wie unten beschrieben.
+5. Klicke auf **Install** und kehre zu Coolify zurück. Öffne die Quelle unter
+   **Sources**. Sie sollte eine Installation für den erwarteten Eigentümer und
+   Optionen zur Repository-Verwaltung anzeigen, keine Aufforderung zum
+   Abschließen der Installation. Prüfe, ob ein freigegebenes privates Repository
+   bei der App-Auswahl erscheint. Teste danach unter [Verbindung testen](#verbindung-testen),
+   dass Coolify den Code klonen kann und ein Push ein neues Deployment auslöst.
+
+⚠️ Prüfen: Beschriftungen und Voreinstellungen variieren je nach Coolify-Version.
+Wenn dein Bildschirm anders aussieht, prüfe die
+[offizielle Anleitung](https://coolify.io/docs/applications/sources/github/app) und
+die auf GitHub angezeigten Berechtigungen. Der Zugriff auf Repositorys kann
+funktionieren, obwohl GitHub den Webhook nicht erreicht und automatische
+Deployments ausbleiben.
 
 ## Zugriff auf Repositorys im persönlichen Konto des Builders gewähren (Optionen 2 und 3)
 
