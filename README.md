@@ -74,6 +74,5 @@ links to the official documentation.
 
 ## License
 
-TODO: no license chosen yet. Until one is added, default copyright applies.
-The maintainer should pick one (for example MIT or CC BY 4.0 for docs) before inviting
-contributions.
+This project is licensed under the GNU General Public License v3.0 only (GPL-3.0-only).
+See [`LICENSE`](LICENSE).
