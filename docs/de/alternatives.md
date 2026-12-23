@@ -69,7 +69,10 @@ und prüfen**, auf die es Zugriff hat. Siehe
 | Praktisch, wenn du die Integration schon eingerichtet hast. | Kann veraltete Menüpunkte nennen und trotzdem überzeugend klingen. |
 
 **Fazit:** Nutze den Coach für Fragen. Lass den Replit-Skill die Änderungen
-am Code vorbereiten.
+am Code vorbereiten. Wenn du ihn nutzt, richte ihn parallel zu
+[Builder-Schritt 1](builder/01-create-github-account.md) ein. Jede
+Builder-Seite zeigt dann, wann du ihn fragen kannst
+([Builder-Anleitung](builder/README.md#dein-chatgpt-coach-optional-empfohlen)).
 
 ## 3. Automatische Bereitstellung mit gemeinsamer GitHub-Organisation
 

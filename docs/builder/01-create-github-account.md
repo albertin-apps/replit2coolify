@@ -28,6 +28,17 @@ before setting up Coolify. A personal repository is a separate choice; see
 GitHub's **Free** plan is all you need. It includes unlimited **private**
 repositories (a repository is one app's folder in the filing cabinet).
 
+> **💬 Ask your ChatGPT coach** *(optional)*. If you
+> [set up the coach](../../chatgpt/README.md) before starting, it can guide you
+> through signing up and setting up two-factor authentication (2FA), for example:
+>
+> *"I'm on step 1 of the builder guide. Help me create my GitHub account and
+> turn on two-factor authentication. Tell me one thing to click at a time and
+> wait for me."*
+>
+> Never paste your password, emailed or 6-digit codes, the QR code or setup
+> key, or your recovery codes into the chat.
+
 ---
 
 ## 1. Create your account (if you don't already have one)
@@ -191,5 +202,9 @@ to open Replit, create a test repository, or push anything.
       your profile picture → **Your organizations**.
 - [ ] You agreed on the exact owner, repository name, branch and who creates
       the repository. The admin has confirmed creation rights or write access.
+
+No coach yet? Now is a good time to
+[set up your ChatGPT coach](README.md#your-chatgpt-coach-optional-recommended)
+(optional), before you open Replit.
 
 Next: [Step 2: Connect a Replit app to GitHub](02-connect-replit-to-github.md)

@@ -85,6 +85,19 @@ für Replit gibt Coolify keinen Zugriff und legt dort keine App an.
 Suche das Symbol für blockierte Pop-ups in der Adressleiste, erlaube
 Pop-ups für `replit.com` und versuche es erneut.
 
+> **💬 Frag deinen ChatGPT-Coach** *(optional)*. Wenn das Git-Werkzeug oder
+> die GitHub-Berechtigungsseite anders aussieht als hier, beschreibe, was du
+> siehst:
+>
+> *„Ich bin bei Schritt 2 der Builder-Anleitung und verbinde meine Replit-App
+> mit GitHub. Der vereinbarte Owner ist `example-org`, der Branch ist `main`.
+> Im Git-Werkzeug von Replit sehe ich: [Schaltflächen beschreiben]. Was soll
+> ich als Nächstes anklicken?“*
+>
+> Der Coach kann in Replit oder GitHub nicht für dich klicken. Füge niemals
+> dein GitHub-Passwort, 2FA-Codes, Token oder den Inhalt von Dateien mit
+> geheimen Werten ein.
+
 ## 3. Repository auf GitHub erstellen oder verbinden
 
 Wenn der Admin ein vorhandenes Repository zugewiesen hat, benutze im

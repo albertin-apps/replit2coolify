@@ -55,6 +55,18 @@ wenn **Auto Deploy** aktiviert ist.
       Replits GitHub-Freigabe gibt Coolify keinen Zugriff. Für persönliche
       Repositories siehe [Alternativen](../alternatives.md).
 
+> **💬 Frag deinen ChatGPT-Coach** *(optional)*. Lass dich Bildschirm für
+> Bildschirm durch Coolify führen:
+>
+> *„Ich bin bei Schritt 4 der Builder-Anleitung und stelle meine App in
+> Coolify bereit. Mein Repository ist `example-org/example-app` auf dem
+> Branch `main`. Laut Zusammenfassung des Agents: Build Pack: [Dockerfile oder
+> Docker Compose], Port: [Zahl], Umgebungsvariablen: [nur die Namen]. Führ
+> mich Bildschirm für Bildschirm durch das Hinzufügen der App.“*
+>
+> Der Coach kann in Coolify nicht für dich klicken. Füge niemals dein
+> Coolify-Passwort oder geheime Werte ein; diese gibst du nur in Coolify ein.
+
 ---
 
 ## 1. Bei Coolify anmelden
@@ -184,6 +196,11 @@ grün) und das Deployment ist als **Finished** oder **Success** markiert.
 4. Lass es den Agent beheben. Prüfe Änderungen, Repository und Branch,
    bevor du aus Replit **pushst**. Bei aktiviertem Auto Deploy versucht
    Coolify es erneut. Sonst klicke auf **Redeploy**.
+
+Möchtest du den Fehler zuerst erklärt bekommen? Füge dieselben bereinigten
+Zeilen in deinen
+[ChatGPT-Coach](README.md#dein-chatgpt-coach-optional-empfohlen) ein. Die
+Änderungen am Code überlässt du dem Replit Agent.
 
 Siehe auch [Fehlerbehebung](troubleshooting.md#bereitstellung-auf-coolify).
 

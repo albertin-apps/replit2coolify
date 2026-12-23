@@ -108,6 +108,16 @@ Der Agent findet sie dann **nicht** selbst. Schreibe bei jeder Anfrage:
 (wahrscheinlich ein neues `Dockerfile` oder eine `docker-compose.yaml`),
 testet die App gegebenenfalls und fasst seine Arbeit zusammen.
 
+> **💬 Frag deinen ChatGPT-Coach** *(optional)*. Der Replit Agent ändert den
+> Code; der Coach hilft dir, das Ergebnis zu verstehen und zu prüfen:
+>
+> *„Ich bin bei Schritt 3 der Builder-Anleitung. Der Replit Agent hat den
+> Skill coolify-ready genutzt und diese Zusammenfassung geschrieben (ohne
+> geheime Werte): [einfügen]. Hilf mir, sie vor dem Push mit der Liste
+> ‚Fertig? Prüfe‘ abzugleichen.“*
+>
+> Teile nur die **Namen** der Umgebungsvariablen, niemals ihre Werte.
+
 ### Die Zusammenfassung des Agents aufbewahren
 
 Kopiere **die abschließende Zusammenfassung** an einen sicheren Ort. In

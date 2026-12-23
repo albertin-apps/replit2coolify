@@ -16,6 +16,8 @@ Replit or Coolify setup:
 
 1. **Builder:** [create or verify your personal GitHub account](docs/builder/01-create-github-account.md),
    secure it with two-factor authentication, and send the admin your GitHub username.
+   Optional, recommended: [set up the ChatGPT coach](chatgpt/README.md) at the same time,
+   so it can guide you through this and every later builder step.
 2. **Admin:** [create or reuse a dedicated GitHub organization](docs/admin/00-github-organization.md)
    and invite the builder as a member. Confirm they can create private repositories
    there, or create the private repository for them and grant write access.
@@ -57,7 +59,7 @@ flowchart LR
 |---|---|
 | [`docs/builder/`](docs/builder/README.md) | Step-by-step beginner guide: GitHub account, Replit → GitHub, using the skill, deploying in Coolify, troubleshooting, glossary |
 | [`replit-skill/`](replit-skill/README.md) | A Replit Agent skill that makes an app Coolify-ready |
-| [`chatgpt/`](chatgpt/README.md) | Paste-in instructions to use ChatGPT (with its Replit integration) as a patient coach |
+| [`chatgpt/`](chatgpt/README.md) | Paste-in instructions to use ChatGPT (with its Replit integration) as a patient coach that follows the builder guide step by step |
 | [`docs/admin/`](docs/admin/README.md) | One-time Coolify setup for the server owner, plus optional API automation |
 | [`docs/alternatives.md`](docs/alternatives.md) | Other ways to do this, with honest pros and cons |
 
@@ -71,8 +73,8 @@ flowchart LR
    prepare an app, then push it to GitHub.
 4. **Admin or builder:** add the app in Coolify, verify the first deployment, and
    enable or confirm auto-deploy for the configured branch.
-5. Stuck? Use the [ChatGPT coach](chatgpt/README.md) or the builder guide's
-   troubleshooting section.
+5. Stuck? Ask your [ChatGPT coach](chatgpt/README.md) (set up alongside the builder's
+   GitHub step) or use the builder guide's troubleshooting section.
 
 Not sure this is the right approach? Read [alternatives](docs/alternatives.md).
 

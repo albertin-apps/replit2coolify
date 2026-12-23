@@ -18,6 +18,8 @@ ihr mit der Einrichtung von Replit oder Coolify beginnt:
 1. **Builder (du erstellst die Apps):** [Erstelle oder prüfe dein persönliches
    GitHub-Konto](docs/de/builder/01-create-github-account.md), sichere es mit
    Zwei-Faktor-Authentifizierung und gib dem Admin deinen GitHub-Benutzernamen.
+   Optional, empfohlen: [Richte gleichzeitig den ChatGPT-Coach ein](chatgpt/README.de.md),
+   damit er dich durch diesen und alle weiteren Builder-Schritte begleitet.
 2. **Admin (du betreibst den Server):** [Erstelle oder nutze eine eigene
    GitHub-Organisation](docs/de/admin/00-github-organization.md) für die Apps und
    lade den Builder als Mitglied ein. Prüfe, ob er dort private Repositorys erstellen
@@ -63,7 +65,7 @@ flowchart LR
 |---|---|
 | [Builder-Anleitung](docs/de/builder/README.md) | Schritt für Schritt: GitHub-Konto, Replit mit GitHub verbinden, Skill nutzen, in Coolify bereitstellen, Fehler beheben und Begriffe nachschlagen. |
 | [Replit-Skill](replit-skill/README.de.md) | Anleitung für den Replit Agent, damit deine App auch in Coolify läuft. |
-| [ChatGPT-Coach](chatgpt/README.de.md) | Anweisungen zum Kopieren, mit denen ChatGPT dich Schritt für Schritt begleitet. |
+| [ChatGPT-Coach](chatgpt/README.de.md) | Anweisungen zum Kopieren, mit denen ChatGPT dich Schritt für Schritt durch die Builder-Anleitung begleitet. |
 | [Admin-Anleitung](docs/de/admin/README.md) | Einmalige Einrichtung von Coolify sowie optionale Automatisierung per API. |
 | [Alternativen](docs/de/alternatives.md) | Andere Wege mit ihren Vor- und Nachteilen. |
 
@@ -77,7 +79,8 @@ flowchart LR
    vorbereiten und sende sie dann an GitHub.
 4. **Admin oder Builder:** Legt die App in Coolify an, prüft das erste Deployment
    und aktiviert oder bestätigt die automatische Bereitstellung für den ausgewählten Branch.
-5. Du kommst nicht weiter? Nutze den [ChatGPT-Coach](chatgpt/README.de.md) oder die
+5. Du kommst nicht weiter? Frag deinen [ChatGPT-Coach](chatgpt/README.de.md)
+   (parallel zum GitHub-Schritt des Builders eingerichtet) oder nutze die
    [Fehlerhilfe](docs/de/builder/troubleshooting.md).
 
 Wenn dieser Weg nicht zu euch passt, seht euch die [Alternativen](docs/de/alternatives.md) an.

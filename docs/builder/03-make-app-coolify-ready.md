@@ -108,6 +108,15 @@ Open the **Agent** chat in your Repl and send a message like this:
 (you'll probably see a new `Dockerfile` or `docker-compose.yaml`), may test
 the app, and then sums up what it did.
 
+> **💬 Ask your ChatGPT coach** *(optional)*. The Replit Agent changes the
+> code; the coach helps you understand and check the result:
+>
+> *"I'm on step 3 of the builder guide. The Replit Agent used the
+> coolify-ready skill and wrote this summary (secret values removed): [paste].
+> Help me check it against the 'Done? Check' list before I push."*
+>
+> Share environment-variable **names** only, never their values.
+
 ### Keep the Agent's summary
 
 **Copy the Agent's final summary** into a note somewhere safe. You (or the
