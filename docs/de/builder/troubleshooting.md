@@ -11,6 +11,19 @@ stattdessen passiert ist. Kopiere Fehlermeldungen wortgetreu.
 > auf Passwörter und API-Schlüssel. Wenn du sie öffentlich teilst, entferne
 > auch deine echte Serveradresse.
 
+> **💬 Frag deinen ChatGPT-Coach** *(optional)*. Beginne mit dem passenden
+> Abschnitt unten. Wenn du dann noch nicht weiterkommst, nenne dem Coach
+> deinen Schritt:
+>
+> *„Ich bin bei Schritt [Nummer] der Builder-Anleitung. Ich habe [was du
+> getan hast] gemacht und [was passieren sollte] erwartet, aber [was passiert
+> ist]. Hier ist die Fehlermeldung ohne geheime Werte: [einfügen].“*
+>
+> Der Coach erklärt und leitet an; der Replit Agent ändert den Code deiner
+> App; um alles unter [Wann du den Admin fragen solltest](#wann-du-den-admin-fragen-solltest)
+> kümmert sich der Admin. Entferne Passwörter, Schlüssel, Token und private
+> Daten, bevor du etwas einfügst.
+
 ---
 
 ## GitHub und Replit

@@ -85,6 +85,16 @@ doesn't grant Coolify access or add an app in Coolify.
 a small "pop-up blocked" icon in the address bar, allow pop-ups for
 `replit.com`, and try again.
 
+> **💬 Ask your ChatGPT coach** *(optional)*. When the Git tool or GitHub
+> permission screen doesn't match this page, describe what you see:
+>
+> *"I'm on step 2 of the builder guide, connecting my Replit app to GitHub.
+> The agreed owner is `example-org` and the branch is `main`. In Replit's Git
+> tool I see: [describe the buttons]. What should I click next?"*
+>
+> The coach can't click in Replit or GitHub for you. Never paste your GitHub
+> password, 2FA codes, tokens, or the contents of files that hold secrets.
+
 ## 3. Create or connect the repository on GitHub
 
 If the admin assigned an existing repository, use the Git tool's option to

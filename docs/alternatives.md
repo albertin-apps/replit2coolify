@@ -67,7 +67,9 @@ instructions.
 | The builder already has the connection set up | Can confidently give outdated instructions about GitHub/Coolify menus |
 
 **Verdict:** a good *coach* and a fallback for questions. Let the Replit skill do the code
-changes.
+changes. If you use it, set it up alongside
+[builder step 1](builder/01-create-github-account.md). Each builder page then shows when
+to ask it for help ([builder guide](builder/README.md#your-chatgpt-coach-optional-recommended)).
 
 ---
 

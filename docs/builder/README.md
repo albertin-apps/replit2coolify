@@ -54,6 +54,7 @@ single platform. Replit stays the place where you build.
 | --- | --- | --- |
 | Set up and own the GitHub organization, invite you as a member and confirm repository access | **Admin** | Before Coolify setup |
 | Verify your GitHub account, join the organization and confirm access | **You** | Before opening Replit |
+| Set up your ChatGPT coach (optional, recommended) | **You** | Once, alongside step 1 |
 | Set up the Coolify server, its web address, HTTPS and the link to GitHub | **Admin** | Once, after the GitHub stage |
 | Connect a Replit app to GitHub | **You** | Once per app |
 | Make the app "Coolify-ready" with the Replit Agent | **You** | Once per app |
@@ -76,6 +77,11 @@ minutes.
    This is a prerequisite for the recommended automation. The admin starts
    with [GitHub organization setup](../admin/00-github-organization.md),
    before setting up Coolify.
+
+   **Alongside this step (optional, recommended):**
+   [set up your ChatGPT coach](#your-chatgpt-coach-optional-recommended).
+   Set it up first if you want help creating your GitHub account. Otherwise,
+   set it up as soon as you finish this step, before opening Replit.
 2. [Connect a Replit app to GitHub](02-connect-replit-to-github.md). Once per
    app.
 3. [Make the app Coolify-ready](03-make-app-coolify-ready.md). Once per app,
@@ -89,9 +95,36 @@ Help pages:
 
 - [Troubleshooting](troubleshooting.md): what to do when something goes wrong.
 - [Glossary](glossary.md): plain-language meanings of the technical words.
-- [ChatGPT coach](../../chatgpt/README.md): optional help following the steps.
+- [ChatGPT coach](../../chatgpt/README.md): optional, set up alongside step 1,
+  then used throughout the guide.
 - [Alternatives](../alternatives.md): personal repositories and other
   workflows are separate from the recommended organization-based setup.
+
+---
+
+## Your ChatGPT coach (optional, recommended)
+
+A **ChatGPT coach** is a private ChatGPT Project set up with this kit's
+instructions. It follows these steps in the same order and helps when a
+screen looks different, a word is unfamiliar, or something fails. You don't
+need it, but it helps if you're new to GitHub.
+
+- **When:** alongside [step 1](01-create-github-account.md). Then it's ready
+  for connecting Replit, preparing the app, deploying in Coolify, and
+  troubleshooting.
+- **How:** it takes about five minutes and requires a ChatGPT account. Follow
+  [Set up a ChatGPT deployment coach](../../chatgpt/README.md): create a
+  private Project, paste in the coach instructions, and start a new chat for
+  each app.
+- **Where it helps:** look for **💬 Ask your ChatGPT coach** boxes on each
+  step. Each one has an example message you can copy and adapt.
+- **What it can't do:** it can't click, sign in, or change settings in GitHub
+  or Coolify. You do the clicking. ChatGPT's Replit connection may be able to
+  inspect a Replit app it can access, but use the Replit editor and the
+  Replit Agent to change your app.
+- **Never paste** passwords, 2FA or recovery codes, API keys, tokens or other
+  secret values into ChatGPT. Share variable *names* and error text with
+  secrets removed.
 
 ---
 
@@ -99,6 +132,8 @@ Help pages:
 
 - [ ] You can open your **email inbox**, because GitHub sends a code there.
 - [ ] You have a **smartphone** for a security app (explained in step 1).
+- [ ] *(Optional, recommended)* You can sign in to **ChatGPT**, so you can set
+      up the [coach](#your-chatgpt-coach-optional-recommended) alongside step 1.
 - [ ] Before opening Replit, confirm the GitHub account and organization
       membership, and agree on the exact owner and who creates the repository
       ([step 1](01-create-github-account.md)).

@@ -53,6 +53,17 @@ pushes to the configured branch trigger new deployments automatically.
       Replit's GitHub authorization doesn't provide this access. For personal
       repositories, see [Alternatives](../alternatives.md).
 
+> **💬 Ask your ChatGPT coach** *(optional)*. Have it walk you through
+> Coolify one screen at a time:
+>
+> *"I'm on step 4 of the builder guide, deploying in Coolify. My repository is
+> `example-org/example-app` on branch `main`. The Agent's summary says build
+> pack: [Dockerfile or Docker Compose], port: [number], environment variables:
+> [names only]. Walk me through adding the app, one screen at a time."*
+>
+> The coach can't click in Coolify for you. Never paste your Coolify password
+> or secret values; enter those only in Coolify.
+
 ---
 
 ## 1. Log in to Coolify
@@ -176,6 +187,10 @@ green), and the deployment is marked **Finished** or **Success**.
 4. Let the Agent fix it. Check the changes, repository and branch, then
    **push** from Replit. Coolify tries again if Auto Deploy is enabled;
    otherwise click **Redeploy**.
+
+Want the error explained first? Paste the same cleaned-up lines into your
+[ChatGPT coach](README.md#your-chatgpt-coach-optional-recommended). Let the
+Replit Agent make the code changes.
 
 See also [Troubleshooting](troubleshooting.md#deploying-on-coolify).
 

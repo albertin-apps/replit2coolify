@@ -11,6 +11,17 @@ include any error text, copied exactly.
 > screenshot, check it doesn't contain passwords, API keys or your real server
 > address if you're posting somewhere public.
 
+> **💬 Ask your ChatGPT coach** *(optional)*. Start with the matching section
+> below. If you're still stuck, tell the coach which step you're on:
+>
+> *"I'm on step [number] of the builder guide. I did [what you did] and
+> expected [what should happen], but [what happened]. Here's the error text
+> with secrets removed: [paste]."*
+>
+> The coach explains and guides; the Replit Agent changes your app's code; the
+> admin handles anything in [When to ask the admin](#when-to-ask-the-admin).
+> Remove passwords, keys, tokens and private data before pasting.
+
 ---
 
 ## GitHub and Replit

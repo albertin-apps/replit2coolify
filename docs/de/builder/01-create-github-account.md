@@ -27,6 +27,18 @@ noch vor Coolify. Ein persönliches Repository ist ein eigener Weg; siehe
 Der GitHub-Tarif **Free** reicht aus. Er enthält unbegrenzt viele **private**
 Repositories. Ein Repository ist der Ordner einer App im Aktenschrank.
 
+> **💬 Frag deinen ChatGPT-Coach** *(optional)*. Wenn du den
+> [Coach vorher einrichtest](../../../chatgpt/README.de.md), begleitet er dich
+> bei der Registrierung und der Zwei-Faktor-Authentifizierung (2FA), zum Beispiel:
+>
+> *„Ich bin bei Schritt 1 der Builder-Anleitung. Hilf mir, mein GitHub-Konto
+> anzulegen und die Zwei-Faktor-Authentifizierung einzuschalten. Sag mir
+> immer nur einen Klick und warte auf mich.“*
+>
+> Füge niemals dein Passwort, per E-Mail gesendete oder 6-stellige Codes, den
+> QR-Code oder Einrichtungsschlüssel oder deine Wiederherstellungscodes in den
+> Chat ein.
+
 ---
 
 ## 1. Konto erstellen (falls du noch keins hast)
@@ -198,5 +210,9 @@ zu öffnen noch ein Test-Repository anzulegen oder etwas zu pushen.
 - [ ] Owner, Repository-Name, Branch und die Zuständigkeit für das Anlegen
       sind vereinbart. Der Admin hat das Erstellungsrecht oder den
       Schreibzugriff bestätigt.
+
+Noch kein Coach? Jetzt ist ein guter Zeitpunkt, deinen
+[ChatGPT-Coach einzurichten](README.md#dein-chatgpt-coach-optional-empfohlen)
+(optional), bevor du Replit öffnest.
 
 Weiter: [Schritt 2: Eine Replit-App mit GitHub verbinden](02-connect-replit-to-github.md)

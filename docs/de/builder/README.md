@@ -54,6 +54,7 @@ sind nicht an eine einzelne Plattform gebunden. Replit bleibt deine Werkstatt.
 | --- | --- | --- |
 | GitHub-Organisation einrichten und verwalten, dich als Mitglied einladen und Repository-Zugriff bestätigen | **Admin** | Vor der Einrichtung von Coolify |
 | GitHub-Konto verifizieren, der Organisation beitreten und Zugriff prüfen | **Du** | Bevor du Replit öffnest |
+| ChatGPT-Coach einrichten (optional, empfohlen) | **Du** | Einmalig, parallel zu Schritt 1 |
 | Coolify-Server, Webadresse, HTTPS und GitHub-Verbindung einrichten | **Admin** | Einmalig, nach der GitHub-Einrichtung |
 | Replit-App mit GitHub verbinden | **Du** | Einmal pro App |
 | App mit dem Replit Agent für Coolify vorbereiten | **Du** | Einmal pro App |
@@ -76,6 +77,12 @@ ungefähr 10 bis 30 Minuten.
    Das ist Voraussetzung für die empfohlene Automatisierung. Der Admin
    beginnt mit der [GitHub-Organisation](../admin/00-github-organization.md),
    noch vor der Einrichtung von Coolify.
+
+   **Parallel zu diesem Schritt (optional, empfohlen):**
+   [Richte deinen ChatGPT-Coach ein](#dein-chatgpt-coach-optional-empfohlen).
+   Richte ihn zuerst ein, wenn du Hilfe beim Anlegen deines GitHub-Kontos
+   möchtest. Sonst richte ihn direkt nach diesem Schritt ein, bevor du Replit
+   öffnest.
 2. [Eine Replit-App mit GitHub verbinden](02-connect-replit-to-github.md).
    Einmal pro App.
 3. [Die App für Coolify vorbereiten](03-make-app-coolify-ready.md).
@@ -89,9 +96,39 @@ Hilfeseiten:
 
 - [Fehlerbehebung](troubleshooting.md): Was tun, wenn etwas schiefläuft?
 - [Glossar](glossary.md): Technische Begriffe einfach erklärt.
-- [ChatGPT-Coach](../../../chatgpt/README.de.md): Optionale Hilfe bei den Schritten.
+- [ChatGPT-Coach](../../../chatgpt/README.de.md): Optional, parallel zu
+  Schritt 1 einrichten und dann in der ganzen Anleitung nutzen.
 - [Alternativen](../alternatives.md): Persönliche Repositories und andere
   Abläufe sind vom empfohlenen Organisations-Setup getrennt.
+
+---
+
+## Dein ChatGPT-Coach (optional, empfohlen)
+
+Ein **ChatGPT-Coach** ist ein privates ChatGPT-Projekt mit den Anweisungen aus
+diesem Kit. Er folgt diesen Schritten in derselben Reihenfolge und hilft, wenn
+ein Bildschirm anders aussieht, ein Begriff unklar ist oder etwas nicht
+klappt. Du brauchst ihn nicht unbedingt, aber er hilft, wenn GitHub neu für
+dich ist.
+
+- **Wann:** parallel zu [Schritt 1](01-create-github-account.md). Danach
+  steht er bereit, wenn du Replit verbindest, die App vorbereitest, sie in
+  Coolify bereitstellst und Fehler behebst.
+- **Wie:** Das dauert etwa fünf Minuten und erfordert ein ChatGPT-Konto. Folge
+  der Anleitung [ChatGPT-Coach einrichten](../../../chatgpt/README.de.md):
+  privates Projekt anlegen, Coach-Anweisungen einfügen und für jede App einen
+  neuen Chat starten.
+- **Wo er hilft:** Achte auf die Kästen **💬 Frag deinen ChatGPT-Coach** in
+  den einzelnen Schritten. Jeder enthält eine Beispielnachricht zum Kopieren
+  und Anpassen.
+- **Was er nicht kann:** Er kann in GitHub oder Coolify weder klicken noch
+  sich anmelden oder Einstellungen ändern. Klicken musst du selbst. Die
+  Replit-Verbindung von ChatGPT kann eventuell eine Replit-App prüfen, auf die
+  sie Zugriff hat. Ändere deine App aber im Replit-Editor und mit dem Replit
+  Agent.
+- **Füge niemals** Passwörter, 2FA- oder Wiederherstellungscodes,
+  API-Schlüssel, Token oder andere geheime Werte in ChatGPT ein. Teile nur die
+  *Namen* von Variablen und Fehlermeldungen ohne geheime Werte.
 
 ---
 
@@ -99,6 +136,9 @@ Hilfeseiten:
 
 - [ ] Du kannst dein **E-Mail-Postfach** öffnen. GitHub schickt dir einen Code.
 - [ ] Du hast ein **Smartphone** für eine Sicherheits-App (siehe Schritt 1).
+- [ ] *(Optional, empfohlen)* Du kannst dich bei **ChatGPT** anmelden, damit
+      du den [Coach](#dein-chatgpt-coach-optional-empfohlen) parallel zu
+      Schritt 1 einrichten kannst.
 - [ ] Bevor du Replit öffnest, bestätigst du das GitHub-Konto und die
       Organisationsmitgliedschaft. Kläre den genauen Owner und wer das
       Repository anlegt ([Schritt 1](01-create-github-account.md)).
