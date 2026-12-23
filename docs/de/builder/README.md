@@ -76,6 +76,10 @@ ungefähr 10 bis 30 Minuten.
    Das ist Voraussetzung für die empfohlene Automatisierung. Der Admin
    beginnt mit der [GitHub-Organisation](../admin/00-github-organization.md),
    noch vor der Einrichtung von Coolify.
+   **Vor Schritt 2 (optional, als Begleitung empfohlen):**
+   [Richte ein privates ChatGPT-Projekt für deinen Coach ein](../../../chatgpt/README.de.md).
+   Der Coach kann den aktuellen Schritt erklären, dir beim Prüfen helfen und
+   Fragen für den Admin vorschlagen. Die Änderungen nimmst du oder der Admin vor.
 2. [Eine Replit-App mit GitHub verbinden](02-connect-replit-to-github.md).
    Einmal pro App.
 3. [Die App für Coolify vorbereiten](03-make-app-coolify-ready.md).
@@ -89,7 +93,6 @@ Hilfeseiten:
 
 - [Fehlerbehebung](troubleshooting.md): Was tun, wenn etwas schiefläuft?
 - [Glossar](glossary.md): Technische Begriffe einfach erklärt.
-- [ChatGPT-Coach](../../../chatgpt/README.de.md): Optionale Hilfe bei den Schritten.
 - [Alternativen](../alternatives.md): Persönliche Repositories und andere
   Abläufe sind vom empfohlenen Organisations-Setup getrennt.
 

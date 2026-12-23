@@ -95,6 +95,12 @@ Der Agent findet sie dann **nicht** selbst. Schreibe bei jeder Anfrage:
 
 ---
 
+> **Frag deinen ChatGPT-Coach (optional):** „Ich bin bei Schritt 3.
+> Was soll ich in der Zusammenfassung des Replit Agent und in
+> `DEPLOY_NOTES.md` prüfen, bevor ich pushe?“ Gib den Skill an den Replit
+> Agent, nicht an ChatGPT. Teile mit dem Coach nur bereinigte Notizen,
+> niemals geheime Werte.
+
 ## Den Agent mit der Anpassung beauftragen
 
 Öffne den **Agent**-Chat in deinem Repl und schreibe zum Beispiel:

@@ -199,4 +199,10 @@ zu öffnen noch ein Test-Repository anzulegen oder etwas zu pushen.
       sind vereinbart. Der Admin hat das Erstellungsrecht oder den
       Schreibzugriff bestätigt.
 
+> **Optional: Richte jetzt deinen ChatGPT-Coach ein.** Folge vor dem Öffnen
+> von Replit der [Anleitung für das ChatGPT-Projekt](../../../chatgpt/README.de.md).
+> Frag zum Abschluss der GitHub-Einrichtung: „Ich bin am Ende von Schritt 1.
+> Was soll ich mit dem Admin klären, bevor ich Replit öffne?“ Teile keine
+> Passwörter, Bestätigungscodes oder Wiederherstellungscodes.
+
 Weiter: [Schritt 2: Eine Replit-App mit GitHub verbinden](02-connect-replit-to-github.md)

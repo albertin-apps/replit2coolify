@@ -55,6 +55,10 @@ pushes to the configured branch trigger new deployments automatically.
 
 ---
 
+> **Ask your ChatGPT coach (optional):** “I’m on step 4. Can you help me
+> turn these redacted deploy notes into a checklist for Coolify?”
+> Share setting names, not secret values or private addresses.
+
 ## 1. Log in to Coolify
 
 1. Open the Coolify address in your browser (e.g. `https://coolify.example.com`).

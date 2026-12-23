@@ -11,6 +11,12 @@ include any error text, copied exactly.
 > screenshot, check it doesn't contain passwords, API keys or your real server
 > address if you're posting somewhere public.
 
+> **Ask your [ChatGPT coach](../../chatgpt/README.md) (optional):**
+> “I’m on step 4. I clicked Deploy and the build stopped. Here’s the first
+> error with private details removed. What should I check first, and when
+> should I ask my admin?” Remove secret values and private addresses before
+> sharing any log or screenshot with ChatGPT.
+
 ---
 
 ## GitHub and Replit

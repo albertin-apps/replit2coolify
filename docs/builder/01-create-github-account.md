@@ -192,4 +192,10 @@ to open Replit, create a test repository, or push anything.
 - [ ] You agreed on the exact owner, repository name, branch and who creates
       the repository. The admin has confirmed creation rights or write access.
 
+> **Optional: set up your ChatGPT coach now.** Before opening Replit, follow
+> the [ChatGPT Project setup](../../chatgpt/README.md). To double-check the
+> GitHub handoff, ask: “I’m finishing step 1. What should I confirm with my
+> admin before opening Replit?” Don’t share passwords, verification codes,
+> or recovery codes.
+
 Next: [Step 2: Connect a Replit app to GitHub](02-connect-replit-to-github.md)

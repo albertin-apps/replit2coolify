@@ -36,6 +36,10 @@ Repositories sind eine eigene [Alternative](../alternatives.md).
 
 ---
 
+> **Frag deinen ChatGPT-Coach (optional):** „Ich bin bei Schritt 2. Wie prüfe
+> ich, ob Replit nach `<org>/<repo>` pusht und das Repository privat ist?“
+> Verwende Platzhalter und teile keine Zugriffs-Token oder anderen geheimen Werte.
+
 ## 1. Git-Werkzeug öffnen
 
 1. Öffne deine App (dein **Repl**) in Replit.

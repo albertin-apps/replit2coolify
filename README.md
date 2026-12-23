@@ -57,13 +57,14 @@ flowchart LR
 |---|---|
 | [`docs/builder/`](docs/builder/README.md) | Step-by-step beginner guide: GitHub account, Replit → GitHub, using the skill, deploying in Coolify, troubleshooting, glossary |
 | [`replit-skill/`](replit-skill/README.md) | A Replit Agent skill that makes an app Coolify-ready |
-| [`chatgpt/`](chatgpt/README.md) | Paste-in instructions to use ChatGPT (with its Replit integration) as a patient coach |
+| [`chatgpt/`](chatgpt/README.md) | Optional ChatGPT Project with paste-in coaching instructions; no Replit connection required |
 | [`docs/admin/`](docs/admin/README.md) | One-time Coolify setup for the server owner, plus optional API automation |
 | [`docs/alternatives.md`](docs/alternatives.md) | Other ways to do this, with honest pros and cons |
 
 ## Quickstart
 
 1. **Builder and admin:** finish the [GitHub handoff](#start-here-get-github-ready-first) above.
+   **Builder (optional):** [set up your ChatGPT coach](chatgpt/README.md) before opening Replit.
 2. **Admin:** follow the rest of the [admin guide](docs/admin/README.md) to set up
    the server and domain, install the GitHub App, and test repository access.
 3. **Builder:** [connect Replit to the agreed GitHub owner](docs/builder/02-connect-replit-to-github.md),
@@ -71,8 +72,7 @@ flowchart LR
    prepare an app, then push it to GitHub.
 4. **Admin or builder:** add the app in Coolify, verify the first deployment, and
    enable or confirm auto-deploy for the configured branch.
-5. Stuck? Use the [ChatGPT coach](chatgpt/README.md) or the builder guide's
-   troubleshooting section.
+5. Stuck? Use the builder guide's [troubleshooting page](docs/builder/troubleshooting.md).
 
 Not sure this is the right approach? Read [alternatives](docs/alternatives.md).
 

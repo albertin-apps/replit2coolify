@@ -36,6 +36,10 @@ the repository assigned by the admin. Personal repositories are a separate
 
 ---
 
+> **Ask your ChatGPT coach (optional):** “I’m on step 2. How do I check that
+> Replit will push to `<org>/<repo>` and that the repository is private?”
+> Use placeholders and don't paste tokens or other secrets.
+
 ## 1. Open the Git tool
 
 1. Open your app (your **Repl**) in Replit.

@@ -94,6 +94,11 @@ case the Agent will **not** find it by itself: you must say in every request
 
 ---
 
+> **Ask your ChatGPT coach (optional):** “I’m on step 3. What should I look
+> for in Replit Agent’s summary and `DEPLOY_NOTES.md` before I push?”
+> Give the skill to Replit Agent, not ChatGPT. Share only redacted notes
+> with the coach, never secret values.
+
 ## Ask the Agent to do the work
 
 Open the **Agent** chat in your Repl and send a message like this:

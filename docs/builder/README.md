@@ -76,6 +76,10 @@ minutes.
    This is a prerequisite for the recommended automation. The admin starts
    with [GitHub organization setup](../admin/00-github-organization.md),
    before setting up Coolify.
+   **Before step 2 (optional, recommended if you'd like help):**
+   [Set up a private ChatGPT Project for your coach](../../chatgpt/README.md).
+   The coach can explain the current step, help check what you see, and
+   suggest what to ask the admin. You or the admin still make the changes.
 2. [Connect a Replit app to GitHub](02-connect-replit-to-github.md). Once per
    app.
 3. [Make the app Coolify-ready](03-make-app-coolify-ready.md). Once per app,
@@ -89,7 +93,6 @@ Help pages:
 
 - [Troubleshooting](troubleshooting.md): what to do when something goes wrong.
 - [Glossary](glossary.md): plain-language meanings of the technical words.
-- [ChatGPT coach](../../chatgpt/README.md): optional help following the steps.
 - [Alternatives](../alternatives.md): personal repositories and other
   workflows are separate from the recommended organization-based setup.
 

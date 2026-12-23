@@ -57,6 +57,11 @@ wenn **Auto Deploy** aktiviert ist.
 
 ---
 
+> **Frag deinen ChatGPT-Coach (optional):** „Ich bin bei Schritt 4.
+> Kannst du aus diesen bereinigten Deployment-Notizen eine Checkliste
+> für Coolify machen?“ Teile Einstellungsnamen, keine geheimen Werte
+> oder privaten Adressen.
+
 ## 1. Bei Coolify anmelden
 
 1. Öffne deine Coolify-Adresse (z. B. `https://coolify.example.com`).

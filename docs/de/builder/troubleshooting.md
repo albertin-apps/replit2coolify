@@ -11,6 +11,13 @@ stattdessen passiert ist. Kopiere Fehlermeldungen wortgetreu.
 > auf Passwörter und API-Schlüssel. Wenn du sie öffentlich teilst, entferne
 > auch deine echte Serveradresse.
 
+> **Frag deinen [ChatGPT-Coach](../../../chatgpt/README.de.md) (optional):**
+> „Ich bin bei Schritt 4. Ich habe auf Deploy geklickt und der Build ist
+> abgebrochen. Hier ist die erste Fehlermeldung ohne private Angaben.
+> Was soll ich zuerst prüfen, und wann soll ich den Admin fragen?“
+> Entferne geheime Werte und private Adressen, bevor du Logs oder
+> Screenshots mit ChatGPT teilst.
+
 ---
 
 ## GitHub und Replit
