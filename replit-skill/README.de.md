@@ -50,8 +50,9 @@ bevor du in Replit loslegst.
 Für mehrere Projekte bleibt `replit-skill/coolify-ready/SKILL.md` in diesem
 Repository die Quelldatei. In Replit kannst du ihn einmalig in deinen Workspace
 importieren: Wähle im Agent-Chat **+** → **Use a skill**, füge
-`https://github.com/albertin-apps/replit2coolify/tree/main/replit-skill/coolify-ready`
-ein, wähle **Preview skills** und dann **Import**
+die öffentliche Adresse dieses Ordners aus deinem Browser ein (zum Beispiel
+`https://github.com/<kit-owner>/replit2coolify/tree/main/replit-skill/coolify-ready`;
+`<kit-owner>` stellt dieses Kit bereit), wähle **Preview skills** und dann **Import**
 ([Agent Skills](https://docs.replit.com/features/agent/skills)). Wer
 Workspace-Skills verwalten darf, hängt vom Tarif ab
 ([Agent customization](https://docs.replit.com/features/agent/agent-customization)).

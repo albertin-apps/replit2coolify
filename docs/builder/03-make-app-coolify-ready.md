@@ -62,8 +62,12 @@ add it once to your workspace.
 
 1. In the Agent chat, click **+**, then **Use a skill**. The **Workspace
    Skills** picker opens.
-2. Choose **Add from GitHub** *(⚠️ Verify)* and paste this public folder address:
-   `https://github.com/albertin-apps/replit2coolify/tree/main/replit-skill/coolify-ready`
+2. Choose **Add from GitHub** *(⚠️ Verify)* and paste the public folder
+   address of this kit's skill. To get it, open this kit's
+   `replit-skill/coolify-ready` folder on GitHub and copy the address from
+   your browser. It looks like
+   `https://github.com/<kit-owner>/replit2coolify/tree/main/replit-skill/coolify-ready`,
+   where `<kit-owner>` is the account or organization that hosts the kit.
 3. Select **Preview skills**, tick **coolify-ready**, then select **Import**.
 
 The skill now appears on the **Skills** tab under the **GitHub** filter and

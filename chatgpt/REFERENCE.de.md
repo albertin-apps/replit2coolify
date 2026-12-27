@@ -88,11 +88,11 @@ Schritt 5 der Anleitung.
 
 ### Schritt 3: Skill ausführen
 
-Empfohlen: im Agent-Chat **+** → **Use a skill**, die öffentliche Ordner-URL
-`https://github.com/albertin-apps/replit2coolify/tree/main/replit-skill/coolify-ready`
-einfügen, **Preview skills**, `coolify-ready` auswählen, **Import**.
+Empfohlen: im Agent-Chat **+** → **Use a skill**, die öffentliche Ordner-URL dieses Kits, z. B.
+`https://github.com/<kit-owner>/replit2coolify/tree/main/replit-skill/coolify-ready`
+(die Person kopiert sie aus ihrem Browser), einfügen, **Preview skills**, `coolify-ready` auswählen, **Import**.
 Alternative: im Projekt `.agents/skills/coolify-ready/SKILL.md` anlegen und die
-[Skill-Datei](https://github.com/albertin-apps/replit2coolify/blob/main/replit-skill/coolify-ready/SKILL.md)
+[Skill-Datei](../replit-skill/coolify-ready/SKILL.md) (`replit-skill/coolify-ready/SKILL.md` in diesem Kit)
 einfügen. Erkennt der Agent sie nicht, bitte ihn, die Datei zu lesen, oder
 füge den Text in den Agent-Chat ein. Die Person prüft Entscheidungen zu
 Kosten, Anmeldung oder Daten, bestätigt, dass **Run** noch funktioniert, und

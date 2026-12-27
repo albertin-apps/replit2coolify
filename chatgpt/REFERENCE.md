@@ -87,11 +87,12 @@ admin). See the guide's step 5 for the reasons.
 ### Step 3: Run the skill
 
 The recommended way: in Agent chat, **+** → **Use a skill**, paste the public
-folder URL
-`https://github.com/albertin-apps/replit2coolify/tree/main/replit-skill/coolify-ready`,
+folder URL of this kit, e.g.
+`https://github.com/<kit-owner>/replit2coolify/tree/main/replit-skill/coolify-ready`
+(the user copies it from their browser),
 **Preview skills**, select `coolify-ready`, **Import**. Alternative: create
 `.agents/skills/coolify-ready/SKILL.md` in the project and paste the
-[skill file](https://github.com/albertin-apps/replit2coolify/blob/main/replit-skill/coolify-ready/SKILL.md).
+[skill file](../replit-skill/coolify-ready/SKILL.md) (`replit-skill/coolify-ready/SKILL.md` in this kit).
 If Agent doesn't detect it, ask it to read that file, or paste the text into
 Agent chat. Have the user review choices about costs, sign-in or data, confirm
 **Run** still works, and read `DEPLOY_NOTES.md`. If Docker checks were not run,
