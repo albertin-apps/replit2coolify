@@ -65,7 +65,7 @@ flowchart LR
 |---|---|
 | [Builder-Anleitung](docs/de/builder/README.md) | Schritt für Schritt: GitHub-Konto, Replit mit GitHub verbinden, Skill nutzen, in Coolify bereitstellen, Fehler beheben und Begriffe nachschlagen. |
 | [Replit-Skill](replit-skill/README.de.md) | Anleitung für den Replit Agent, damit deine App auch in Coolify läuft. |
-| [ChatGPT-Coach](chatgpt/README.de.md) | Anweisungen zum Kopieren, mit denen ChatGPT dich Schritt für Schritt durch die Builder-Anleitung begleitet. |
+| [ChatGPT-Coach](chatgpt/README.de.md) | Kurze Anweisungen zum Kopieren und eine Referenzdatei, mit denen dich ein ChatGPT-Projekt Schritt für Schritt durch die Builder-Anleitung begleitet und erledigte Schritte überspringt. |
 | [Admin-Anleitung](docs/de/admin/README.md) | Einmalige Einrichtung von Coolify sowie optionale Automatisierung per API. |
 | [Alternativen](docs/de/alternatives.md) | Andere Wege mit ihren Vor- und Nachteilen. |
 

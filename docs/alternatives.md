@@ -56,9 +56,10 @@ instructions.
   the same conversation modifies the existing one; use a separate conversation per app.
 - It can't click buttons in GitHub or Coolify for the builder. It can only explain what to
   click.
-- ⚠️ Whether it can attach to an *existing* Replit app made outside ChatGPT is unclear
-  from the docs. Don't rely on it for the builder's existing apps; open those in Replit
-  directly and use the skill there.
+- **It can't open apps you built directly in Replit**, or apps from other ChatGPT
+  conversations (Replit's "Current limitations", checked 2026-12-27). Creating an app
+  through it also publishes it on Replit. So it can't help with the builder's existing
+  apps: open those in Replit and use the skill there.
 
 | Pros | Cons |
 |---|---|
@@ -89,6 +90,28 @@ Details: [admin step 3](admin/03-github-app.md).
 | The admin can help with repos without borrowing the builder's login | Org OAuth policies may require approving Replit's access once |
 
 **Verdict:** strongly recommended. It removes the most confusing recurring step.
+
+### One repository per app
+
+Builders ask whether creating a repository for every app is necessary. In this kit,
+yes: **one private repository per app, created once** from Replit's Git pane
+([builder step 2](builder/02-connect-replit-to-github.md#3-create-or-connect-the-repository-on-github)).
+With the GitHub App on **All repositories**, there's no permission step per new
+repository. Coolify's [GitHub App docs](https://coolify.io/docs/applications/sources/github/app)
+describe the **All repositories** choice; whether new repositories show up without
+refreshing is ⚠️ Verify. Adding the app in Coolify stays a separate step.
+
+| Option | Saves | Costs |
+|---|---|---|
+| One repository per app, created in Replit (recommended) | Nothing extra to learn; Replit's Git pane connects one project to one repository | One short step per new app |
+| Admin creates the repository, builder connects it | The builder skips the create form | The builder waits for the admin |
+| Admin script, e.g. [`gh repo create example-org/example-app --private`](https://cli.github.com/manual/gh_repo_create) | Consistent names and settings | Someone has to run and maintain it; the builder still connects Replit to it |
+| [GitHub template repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) | Starts new apps with the same files | Still one repository per app; existing Replit apps don't fit it |
+| Several apps in one repository (monorepo) | Fewer repositories | Coolify needs a different **Base Directory** per app ([Coolify GitHub App](https://coolify.io/docs/applications/sources/github/app)), and Replit projects would have to share one repository. Too fiddly for a non-engineer |
+
+Neither Replit's MCP server nor ChatGPT removes this step: Replit documents MCP tools for
+Replit apps, not for creating GitHub repositories
+([Replit MCP](https://docs.replit.com/platforms/mcp-server)).
 
 ### Personal repository options
 
@@ -170,6 +193,21 @@ guidance target it.
 
 ---
 
+## 7. Optional helper tools (decide before using)
+
+Builders asked whether the coach could do more itself. None of these is needed for the
+recommended path. Each adds risk, so the admin and builder should decide first.
+
+| Tool | What it can do | What it can't do, and the risks |
+|---|---|---|
+| **GitHub app in ChatGPT** ([OpenAI](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)) | Read the repositories you authorize, so the coach can confirm a repository and its files exist. | Read-only. OpenAI points to Codex for editing and pushing. Grant only the repositories needed. |
+| **GitHub CLI (`gh`)** | Replit's docs say `gh` can be used in the Replit **Shell** ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | ChatGPT has no shell, so the coach can't run `gh`; the builder would type commands. ⚠️ Verify that `gh` is installed in your project. Signing in needs a GitHub login or a fine-grained token; a token in Replit **Secrets** may be readable by anyone with access to the project, so give it access to one repository only. Not recommended for a non-engineer. |
+| **ChatGPT cloud browser ("do it for me")** ([OpenAI](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt)) | Operate websites in its own remote browser on paid plans, for example filling in Coolify forms while you watch, with takeover and confirmation for consequential actions. | Doesn't control your own browser window. Sign-ins persist until they expire. OpenAI warns its prompt-injection safeguards "do not eliminate every risk". Websites may block it. Never let it handle passwords, 2FA, secrets, GitHub permissions or DNS. Supervised use only. |
+| **Playwright or Chrome remote debugging** | Lets a program drive a real browser. | Needs a local setup that a non-engineer shouldn't run. A program connected to a signed-in browser can do anything that account can, and saved browser state can be used to impersonate the account ([Playwright](https://playwright.dev/docs/auth)). Not recommended. |
+| **Replit MCP server** ([Replit](https://docs.replit.com/platforms/mcp-server)) | In MCP clients such as Codex or Claude Code: find, inspect, update and publish Replit apps you can edit; Replit Agent makes the changes. | Doesn't touch GitHub or Coolify. "Publish" means Replit hosting, not Coolify. The Replit app inside ChatGPT is limited to apps created in that chat ([Replit in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)). Adding a custom MCP server in ChatGPT is documented for Business, Enterprise and Edu ([OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)); ⚠️ Verify for your plan. |
+
+---
+
 ## Quick comparison
 
 | Approach | Who does the work | Builder skill needed | Admin effort | Recommended? |
@@ -181,3 +219,4 @@ guidance target it.
 | Builder adds apps in Coolify | Builder | Medium | One-time invite | ➕ Later |
 | Coolify API automation | Script/Action | Very low | High one-time + upkeep | ⚙️ Advanced only |
 | Skip GitHub | Builder/admin by hand | High | High | ❌ No |
+| Optional helper tools (section 7) | Builder, supervising a tool | Medium to high | Decision and setup | ⚙️ Decide first |

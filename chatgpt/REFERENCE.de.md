@@ -1,0 +1,147 @@
+# Coach von Replit zu Coolify: Referenz
+
+[English](REFERENCE.md) · **Deutsch**
+
+Lade diese Datei als Projektdatei in das ChatGPT-Projekt des Coaches hoch. Die
+kurzen [Projektanweisungen](INSTRUCTIONS.de.md) sagen dem Coach, dass er sie
+lesen soll. Sie enthält die Prüfpunkte für jeden Schritt der Anleitung und
+die Details, die nicht in die Anweisungen passen. Verwende nur Platzhalter wie
+`https://coolify.example.com` und `example-org/example-app`.
+
+## Seiten der Builder-Anleitung
+
+| Schritt | Deutsch | English |
+|---|---|---|
+| Übersicht | [Anleitung für Builder](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/README.md) | [Builder guide](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/README.md) |
+| 1 | [GitHub-Konto verifizieren und der Organisation des Admins beitreten](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/01-create-github-account.md) | [Step 1](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/01-create-github-account.md) |
+| 2 | [Eine Replit-App mit GitHub verbinden](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/02-connect-replit-to-github.md) | [Step 2](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/02-connect-replit-to-github.md) |
+| 3 | [Die App für Coolify vorbereiten](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/03-make-app-coolify-ready.md) | [Step 3](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/03-make-app-coolify-ready.md) |
+| 4 | [Die App auf Coolify bereitstellen](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/04-deploy-on-coolify.md) | [Step 4](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/04-deploy-on-coolify.md) |
+| 5 | [Updates und neue Apps](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/05-updates-and-new-apps.md) | [Step 5](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/05-updates-and-new-apps.md) |
+| Hilfe | [Fehlerbehebung](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/troubleshooting.md) | [Troubleshooting](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/troubleshooting.md) |
+
+## Stand erfassen: Schnelltests für unsichere Punkte
+
+| Punkt | Schnelltest für die Person |
+|---|---|
+| GitHub-Konto und 2FA | Auf `https://github.com` angemeldet; Profilbild → **Settings** → **Password and authentication** zeigt die Zwei-Faktor-Authentifizierung als aktiv. |
+| Organisation | Profilbild → **Your organizations** zeigt die vereinbarte Organisation. |
+| Projektname in Replit | Auf `https://replit.com` in der linken Seitenleiste **Library** → Tab **Projects** zeigt die Projektkarte. Verwende ab jetzt genau diesen Namen. |
+| Repository und erster Push | `https://github.com/<org>/<repo>` öffnet sich, zeigt **Private** und auf dem vereinbarten Branch die Dateien der App. |
+| Skill ausgeführt | Das Repository auf GitHub enthält `Dockerfile` oder `docker-compose.yaml` und `DEPLOY_NOTES.md`. |
+| App in Coolify | In Coolify zeigt **Projects** → Projekt → Umgebung eine Ressource für das Repository. |
+| Bereitgestellt | Die Ressource zeigt **Running**, der neueste Eintrag unter **Deployments** ist abgeschlossen, die Adresse öffnet sich und **Auto Deploy** ist an. |
+
+Hat die Person die GitHub-App in ChatGPT verbunden, kannst du damit prüfen, ob
+ein Repository und seine Dateien vorhanden sind. Sie kann nur lesen.
+
+## Genaue Orte in Replit
+
+Zuletzt am 27.12.2026 mit der Replit-Dokumentation abgeglichen. Replit ändert
+seine Oberfläche oft. Weicht der Bildschirm ab, gilt der Bildschirm: Bitte um
+einen Screenshot ohne private Angaben und prüfe
+[Replits Dokumentationsindex](https://docs.replit.com/llms.txt).
+
+| Aufgabe | Wo |
+|---|---|
+| Projekt finden | `https://replit.com` → **Library** (linke Seitenleiste) → Tab **Projects** → Projektkarte anklicken ([Projects](https://docs.replit.com/home/projects)). Damit öffnet sich der Project Editor. |
+| Git-Bereich | Im Project Editor: **Tools** → **Git** unter **Setup**. Falls angezeigt, **Initialize Git Repository** ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). |
+| GitHub verbinden, Repository anlegen | Im Git-Bereich. Die Beschriftungen dafür stehen nicht in Replits aktueller Dokumentation: ⚠️ Prüfen per Screenshot. |
+| Prüfen und committen | Git-Bereich → **Review Changes**, Dateien auswählen, Nachricht schreiben, committen, dann pushen. |
+| Shell | **+** in der Tab-Leiste des Editors → **Tools & files** → `Shell` suchen → **Shell** ([Shell](https://docs.replit.com/features/workspace-tools/shell)). Im empfohlenen Weg nicht nötig. |
+| Secrets | Werkzeug **Secrets** (Schloss-Symbol) → **+ New secret**. |
+| Skill-Auswahl im Agent-Chat | Im Agent-Chat **+** → **Use a skill** ([Agent Skills](https://docs.replit.com/features/agent/skills)). |
+| Skill-Datei im Projekt | `.agents/skills/coolify-ready/SKILL.md` im obersten Ordner des Projekts. |
+| Projekt herunterladen | Drei-Punkte-Menü oben im Dateibaum → **Download as zip**. |
+
+## Prüfpunkte je Schritt
+
+### Schritt 1: GitHub-Konto und Organisation
+
+Erkläre, dass GitHub eine Kopie des Codes aufbewahrt; es führt die App nicht
+aus und kopiert keine Daten. Die Person bestätigt ihre E-Mail-Adresse, meldet
+sich mit dem vorgesehenen Konto an, aktiviert die
+[Zwei-Faktor-Authentifizierung](https://docs.github.com/de/authentication/securing-your-account-with-two-factor-authentication-2fa)
+und bewahrt die Wiederherstellungscodes sicher auf. Der Admin lädt sie in eine
+eigene Organisation ein. Vor Replit oder Coolify: Einladung angenommen,
+Organisation unter **Your organizations** sichtbar, und Owner, Repository-Name,
+Branch und Zuständigkeit für das Anlegen sind vereinbart. Mitgliedschaft
+bedeutet nicht immer Schreibzugriff. Ein persönliches Repository ist eine
+unterstützte Alternative; dann müssen Owner und Coolify-Zugriff geklärt sein.
+
+### Schritt 2: Replit mit GitHub verbinden
+
+Nenne das Projekt so, wie es unter **Library** → **Projects** steht. Öffne den
+Git-Bereich, initialisiere Git nur bei Bedarf, autorisiere das vorgesehene
+GitHub-Konto und prüfe auf ein vorhandenes Remote, bevor du eines anlegst oder
+verbindest. Wähle die vereinbarte Organisation als Owner. Fehlt sie, halte an
+und lass den Admin Replits Freigabe und die Rechte prüfen. Weiche nicht still
+auf ein persönliches Konto aus. Bevorzuge ein privates Repository. Prüfe vor
+dem ersten Push, was gesendet würde, auch den Verlauf. Pushe keine Geheimnisse,
+Backups oder Nutzerdaten; halte an und erneuere offengelegte Zugangsdaten.
+
+Jede App bekommt ein eigenes Repository, das in diesem Schritt einmal angelegt
+wird. Hat der Admin die GitHub App von Coolify für alle Repositories der
+Organisation installiert, ist für neue Repositories kein zusätzlicher
+Berechtigungsschritt nötig (⚠️ Prüfen mit dem Admin). Die Gründe stehen in
+Schritt 5 der Anleitung.
+
+### Schritt 3: Skill ausführen
+
+Empfohlen: im Agent-Chat **+** → **Use a skill**, die öffentliche Ordner-URL
+`https://github.com/albertin-apps/replit2coolify/tree/main/replit-skill/coolify-ready`
+einfügen, **Preview skills**, `coolify-ready` auswählen, **Import**.
+Alternative: im Projekt `.agents/skills/coolify-ready/SKILL.md` anlegen und die
+[Skill-Datei](https://github.com/albertin-apps/replit2coolify/blob/main/replit-skill/coolify-ready/SKILL.md)
+einfügen. Erkennt der Agent sie nicht, bitte ihn, die Datei zu lesen, oder
+füge den Text in den Agent-Chat ein. Die Person prüft Entscheidungen zu
+Kosten, Anmeldung oder Daten, bestätigt, dass **Run** noch funktioniert, und
+liest `DEPLOY_NOTES.md`. Wurden keine Docker-Prüfungen ausgeführt, gilt nichts
+als geprüft. Nach der Prüfung auf Geheimnisse committen und pushen, dann die
+Dateien auf GitHub kontrollieren.
+
+### Schritt 4: Ressource in Coolify
+
+Die Person öffnet das Coolify-Dashboard des Admins und bittet um Zugriff, wenn
+Projekt, Server oder Umgebung fehlen. Coolifys Leserecht am Repository ist
+unabhängig von Replits Verbindung: Der Admin nutzt eine
+[GitHub App](https://coolify.io/docs/applications/sources/github/app) oder einen
+[Deploy Key](https://coolify.io/docs/applications/sources/deploy-keys).
+Repository und Branch wählen, für Basisverzeichnis und Build-Datei
+`DEPLOY_NOTES.md` folgen,
+[Dockerfile](https://coolify.io/docs/applications/builds/dockerfile) oder
+Docker Compose wie notiert wählen und den internen Port an `PORT` anpassen. Bei
+Compose nur den Webdienst routen. Nur benötigte Datenbanken und Volumes
+anlegen, keine Datenbank öffentlich machen, geheime Werte nur in Coolify
+eintragen und Auto Deploy bis zur Prüfung des ersten Deployments aus lassen.
+
+### Schritt 4: Bereitstellen und prüfen
+
+Die Person klickt nach der Prüfung der Einstellungen auf **Deploy**. Zuerst
+mit Testadresse und unkritischen Daten. Logs, Seite, Hauptaufgabe, Anmeldung,
+Uploads und Speicherung prüfen. Scheitert der Build, um eine kurze bereinigte
+Fehlermeldung bitten. Ist die App gebaut, aber nicht erreichbar, zuerst
+Webdienst, Listen-Adresse, internen Port und Health Check prüfen. Bei Apps im
+Betrieb bedient Replit weiter die Nutzer, bis Backup, Wiederherstellung,
+Umgang mit Schreibzugriffen während des Umzugs und ein Rückweg vereinbart sind.
+Dann **Auto Deploy** einschalten.
+
+### Schritt 5 und Fehlerbehebung
+
+Für Updates und neue Apps Schritt 5 der Anleitung folgen, bei Fehlern zuerst
+die Seite zur Fehlerbehebung. Übernimmt der Admin einen Schritt, gelten
+dieselben Prüfungen; gib eine einfache Übergabe: Repository, Branch,
+`DEPLOY_NOTES.md`, offene Entscheidungen.
+
+## Optionale Werkzeuge: nur auf Nachfrage
+
+Der empfohlene Weg braucht keines davon. Jedes erhöht das Risiko. Die Person
+behält die Kontrolle, gibt alle Passwörter, Codes und geheimen Werte selbst
+ein und bestätigt jede Änderung.
+
+| Werkzeug | Was es hier kann | Grenzen und Risiken |
+|---|---|---|
+| [GitHub-App in ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) | Freigegebene Repositories lesen, um Dateien zu bestätigen. | Nur lesen. ChatGPT kann weder `gh` noch andere Befehle ausführen. Nur ausgewählte Repositories freigeben. |
+| [Cloud-Browser in ChatGPT](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) | Websites in einem eigenen entfernten Browser bedienen, etwa ein Coolify-Formular ausfüllen, während die Person zusieht. | Nur in bezahlten Tarifen. Steuert nicht das Browserfenster der Person. Anmeldungen bleiben bestehen; laut OpenAI beseitigen die Schutzmaßnahmen gegen Prompt Injection „nicht jedes Risiko“. Nie für Passwörter, 2FA, geheime Werte, GitHub-Berechtigungen oder DNS. Manche Websites blockieren ihn eventuell. |
+| `gh` in der Replit-Shell | Laut Replit kann `gh` in der Shell genutzt werden ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | Für Fortgeschrittene. ⚠️ Prüfen, ob es installiert ist. Braucht eine GitHub-Anmeldung oder ein Fine-grained Token mit Zugriff auf ein Repository, gespeichert in Replits **Secrets**; wer Zugriff auf das Projekt hat, kann es eventuell lesen. Nicht für den Standardweg. |
+| [Replit-MCP-Server](https://docs.replit.com/platforms/mcp-server) | In MCP-Clients wie Codex oder Claude Code Replit-Apps finden, ansehen und ändern, die die Person bearbeiten darf; die Änderungen macht der Replit Agent. | Erledigt keine Schritte in GitHub oder Coolify. „Publish“ bedeutet Hosting bei Replit, nicht Coolify. Die Replit-App in ChatGPT arbeitet derzeit nur mit Apps aus demselben Chat ([Replit in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)); eigene MCP-Server in ChatGPT sind für Business, Enterprise und Edu dokumentiert ([OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). ⚠️ Prüfen für den eigenen Tarif. |

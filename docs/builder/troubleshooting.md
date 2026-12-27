@@ -39,7 +39,7 @@ follow GitHub's account recovery process; this can take several days.
 Replit's permission may be missing or expired, or your account may lack
 write access. This isn't the Coolify GitHub App connection.
 
-1. In the Replit **Git** tool, sign in to GitHub again
+1. In the Project Editor, select **Tools** → **Git** and sign in to GitHub again
    ([step 2, section 2](02-connect-replit-to-github.md#2-sign-in-to-github-from-replit-first-time-only)).
 2. If Replit asks to **pass GitHub credentials** or **confirm for this
    session**, accept.
@@ -76,8 +76,8 @@ Replit and Coolify.
   start of a conversation.
 - Mention it directly: *"Use the coolify-ready skill."*
 - Check the skill is really there ([step 3](03-make-app-coolify-ready.md)):
-  either switched on under **Settings → Customization → Skills** *(labels may
-  differ)*, or saved in the Repl at exactly
+  either listed in the Agent chat under **+** → **Use a skill**, or saved in
+  the project at exactly
   `.agents/skills/coolify-ready/SKILL.md`. A small spelling difference in
   that path (missing dot, `skill` instead of `skills`) means Replit won't find
   it.

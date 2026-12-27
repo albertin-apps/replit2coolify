@@ -20,7 +20,8 @@ to [step 5](05-updates-and-new-apps.md).
 
 ---
 
-## What this step does, and why
+<details>
+<summary>What this step does, and why</summary>
 
 So far your code is in GitHub. Now you tell Coolify:
 
@@ -38,6 +39,8 @@ pushes to the configured branch trigger new deployments automatically.
 > from Coolify's documentation and recent tutorials; if yours differ slightly,
 > look for the closest match. Coolify's own help is at
 > <https://coolify.io/docs>.
+
+</details>
 
 ---
 

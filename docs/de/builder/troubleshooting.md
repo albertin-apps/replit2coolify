@@ -41,7 +41,7 @@ musst du GitHubs Kontowiederherstellung nutzen. Das kann mehrere Tage dauern.
 Replits Berechtigung fehlt oder ist abgelaufen, oder dir fehlt der
 Schreibzugriff. Das hat nichts mit der Coolify GitHub App zu tun.
 
-1. Melde dich im Replit-**Git**-Werkzeug erneut bei GitHub an
+1. Wähle im Project Editor **Tools** → **Git** und melde dich erneut bei GitHub an
    ([Schritt 2, Abschnitt 2](02-connect-replit-to-github.md#2-aus-replit-bei-github-anmelden-nur-beim-ersten-mal)).
 2. Wenn Replit nach **pass GitHub credentials** oder **confirm for this
    session** fragt, bestätige das.
@@ -79,8 +79,8 @@ alten in Replit und Coolify.
 - Nenne den Skill ausdrücklich: *„Nutze den Skill coolify-ready.“*
 - Prüfe, ob der Skill tatsächlich vorhanden ist
   ([Schritt 3](03-make-app-coolify-ready.md)): Entweder ist er unter
-  **Settings → Customization → Skills** aktiviert *(Bezeichnungen können
-  abweichen)* oder er liegt im Repl genau unter
+  im Agent-Chat unter **+** → **Use a skill** aufgeführt oder er liegt im
+  Projekt genau unter
   `.agents/skills/coolify-ready/SKILL.md`. Bei einem fehlenden Punkt oder
   `skill` statt `skills` findet Replit ihn nicht.
 

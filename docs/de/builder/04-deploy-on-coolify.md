@@ -20,7 +20,8 @@ geht es mit [Schritt 5](05-updates-and-new-apps.md) weiter.
 
 ---
 
-## Was du hier tust und warum
+<details>
+<summary>Was du hier tust und warum</summary>
 
 Dein Code liegt auf GitHub. Jetzt sagst du Coolify:
 
@@ -39,6 +40,8 @@ wenn **Auto Deploy** aktiviert ist.
 > stammen aus der Coolify-Dokumentation und neueren Anleitungen. Suche
 > nach der ähnlichsten Bezeichnung, falls sie abweichen. Coolifys eigene
 > Hilfe findest du unter <https://coolify.io/docs>.
+
+</details>
 
 ---
 

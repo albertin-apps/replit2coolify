@@ -8,7 +8,19 @@ the very start (see the end of this page).
 
 ---
 
-## What this step does, and why
+> **Replit labels last checked:** 2026-12-27, against
+> [Replit's Agent Skills docs](https://docs.replit.com/features/agent/skills).
+> If your screen differs, send your
+> [ChatGPT coach](README.md#your-chatgpt-coach-optional-recommended) a
+> screenshot instead of guessing.
+
+This step gives the Replit Agent an instruction file, the **coolify-ready**
+skill, and asks it to adapt your app. The file is in this project at
+[`replit-skill/coolify-ready/SKILL.md`](../../replit-skill/coolify-ready/SKILL.md).
+More help: [Replit Skill guide](../../replit-skill/README.md).
+
+<details>
+<summary>What this step does, and why</summary>
 
 Replit runs apps in its own special way. A Coolify server runs apps in a more
 standard way, using **containers**: sealed boxes holding the app and
@@ -25,78 +37,79 @@ build and run your app, the app needs a few small changes, for example:
   login) may need swapping for standard alternatives, because they only work
   while the app runs on Replit.
 
-You don't have to make these changes yourself. This project provides an
-**instruction file for the Replit Agent** that explains them, so the Agent can
-do the work and tell you what it changed.
+You don't have to make these changes yourself. The skill explains them to the
+Agent, so the Agent can do the work and tell you what it changed. Its exact
+contents are maintained separately; follow any notes in that folder if they
+differ from this page.
 
-> **Where the instruction file is:** in this project at
-> [`replit-skill/coolify-ready/SKILL.md`](../../replit-skill/coolify-ready/SKILL.md).
-> It's a Replit **Skill** called **coolify-ready**. Its exact contents are
-> maintained separately; follow any notes in that folder if they differ from
-> this page.
-
-For more help setting it up, see the [Replit Skill guide](../../replit-skill/README.md).
+</details>
 
 ---
 
-## Choose how to give the instructions to the Replit Agent
+## 1. Open your project's Agent
+
+1. On <https://replit.com>, select **Library** in the left sidebar, then the
+   **Projects** tab.
+2. Click your app's project card, for example `recipe-finder`. The **Project
+   Editor** opens with the **Agent** chat.
+
+## 2. Add the coolify-ready skill
 
 There are two ways. **Option A is best if you'll make many apps**, because you
-set it up once.
+add it once to your workspace.
 
-### Option A: Add it as a workspace Skill (set up once, used everywhere)
+### Option A: Import it from GitHub into your workspace (once)
 
-Replit lets you add **Skills** to your workspace: reusable instructions the
-Agent loads whenever a task needs them. Once added, the Agent can use the
-Coolify instructions in **every** app, old and new.
+1. In the Agent chat, click **+**, then **Use a skill**. The **Workspace
+   Skills** picker opens.
+2. Choose **Add from GitHub** *(⚠️ Verify)* and paste this public folder address:
+   `https://github.com/albertin-apps/replit2coolify/tree/main/replit-skill/coolify-ready`
+3. Select **Preview skills**, tick **coolify-ready**, then select **Import**.
 
-1. Get the `replit-skill/coolify-ready/` folder from this project. On the
-   project's GitHub page, open the folder and download its files, or ask the
-   admin to send them to you as a `.zip` file.
-2. In Replit, open your **Settings** and find **Customization** → **Skills**
-   *(labels may differ)*.
-3. Click **Create skill**, then **Choose file or folder**, and upload the
-   `coolify-ready` folder (or the `.zip`).
-4. Make sure the skill is switched **on**.
+The skill now appears on the **Skills** tab under the **GitHub** filter and
+can be used in every project.
 
-**If you can't find Skills:** Replit is still developing this feature and what
-you can do depends on your plan. Use Option B instead.
+**If you can't import it:** who can manage workspace skills depends on your
+Replit plan ([Agent Customization](https://docs.replit.com/features/agent/agent-customization)).
+Use Option B instead.
 
-> Skills only affect **new** Agent conversations. If a chat is already open,
-> start a new one after adding the skill.
+### Option B: Put the skill file inside one project
 
-### Option B: Put the Skill inside one app (per app)
-
-Replit also picks up Skills stored inside an app, at a fixed location:
-**`.agents/skills/coolify-ready/SKILL.md`**. If the file is in exactly that
-place, the Agent finds it by itself; you don't need to point it there.
+Replit also picks up skills stored inside a project at exactly
+**`.agents/skills/coolify-ready/SKILL.md`**.
 
 1. Open
    [`replit-skill/coolify-ready/SKILL.md`](../../replit-skill/coolify-ready/SKILL.md)
    in this project and copy all of its text.
-2. In your Repl, create the file **`.agents/skills/coolify-ready/SKILL.md`**:
-   - In the **Files** panel, create a folder named `.agents`, inside it a
-     folder named `skills`, inside that a folder named `coolify-ready`, and
-     inside that a file named `SKILL.md`. Paste the text in and save.
-   - Spell it exactly as shown: the dot at the start of `.agents`, the plural
-     `skills`, and capital letters in `SKILL.md`.
-   - **Can't see the `.agents` folder after creating it?** Names starting with
-     a dot are "hidden". Look for a **Show hidden files** option in the Files
-     panel's menu *(label may differ)*. Or simply ask the Agent: *"Create the
-     file .agents/skills/coolify-ready/SKILL.md with exactly this text:"* and
-     paste the text after it.
-3. Start a **new** Agent chat so the Agent notices the new Skill.
+2. Easiest: in the Agent chat, write *"Create the file
+   .agents/skills/coolify-ready/SKILL.md with exactly this text:"* and paste
+   the text after it.
+3. Start a **new** Agent chat so the Agent notices the skill.
 
-**Fallback:** if Replit doesn't seem to pick the Skill up, you can save the
-same text as any file in your Repl (for example `coolify-ready.md`). In that
-case the Agent will **not** find it by itself: you must say in every request
-*"Read coolify-ready.md and follow it."*
+<details>
+<summary>Creating the file by hand, and a fallback</summary>
+
+In the project's file tree, create a folder named `.agents`, inside it a
+folder named `skills`, inside that a folder named `coolify-ready`, and inside
+that a file named `SKILL.md`. Paste the text and save. Spell it exactly: the
+dot at the start of `.agents`, the plural `skills`, and capitals in
+`SKILL.md`. Names starting with a dot may be hidden; look for an option to
+show hidden files in the file tree's menu *(⚠️ Verify)*.
+
+If the Agent doesn't pick the skill up, save the same text as any file in
+your project, for example `coolify-ready.md`. The Agent then **won't** find it
+by itself: say in every request *"Read coolify-ready.md and follow it."*
+
+Skills only affect **new** Agent conversations. If a chat is already open,
+start a new one after adding the skill.
+
+</details>
 
 ---
 
-## Ask the Agent to do the work
+## 3. Ask the Agent to do the work
 
-Open the **Agent** chat in your Repl and send a message like this:
+In the project's **Agent** chat, send a message like this:
 
 > Please make this app ready to deploy on Coolify. Use the coolify-ready
 > skill. Don't remove any features. When
@@ -105,8 +118,8 @@ Open the **Agent** chat in your Repl and send a message like this:
 > Coolify.
 
 **What you'll see:** the Agent reads your app, changes or adds some files
-(you'll probably see a new `Dockerfile` or `docker-compose.yaml`), may test
-the app, and then sums up what it did.
+(you'll probably see a new `Dockerfile`, `docker-compose.yaml` and
+`DEPLOY_NOTES.md`), may test the app, and then sums up what it did.
 
 > **💬 Ask your ChatGPT coach** *(optional)*. The Replit Agent changes the
 > code; the coach helps you understand and check the result:
@@ -134,13 +147,13 @@ admin) will need these details in step 4:
 
 ### Check the app still works on Replit
 
-Click **Run** in Replit and use the app as normal. The changes should not break
+Click **Run** in the Project Editor and use the app as normal. The changes should not break
 it on Replit. If something is broken, tell the Agent what's wrong, in plain
 words.
 
 ### Send the changes to GitHub
 
-Push the changes to GitHub, just as in
+In the Project Editor, select **Tools** → **Git**, then push the changes just as in
 [step 2, section 4](02-connect-replit-to-github.md#4-push-your-code-for-the-first-time):
 write a message such as `Make app Coolify-ready`, **Commit**, then **Push**.
 Review the changes for secrets and verify the agreed `owner/repo` and target
@@ -169,7 +182,7 @@ Coolify, so no data is lost.
 Make the app Coolify-ready **from the beginning**. It's much easier than fixing
 it later:
 
-- If you added the **workspace Skill** (Option A), simply include a line in
+- If you imported the skill into your **workspace** (Option A), simply include a line in
   your very first request to the Agent, for example:
 
   > Build me a recipe-finder app. It will be hosted on Coolify, so use the
@@ -177,7 +190,7 @@ it later:
   > and secrets from environment variables, and avoid Replit-only services).
 
 - If you use Option B, create `.agents/skills/coolify-ready/SKILL.md` in the
-  new Repl first, then send a request like the one above.
+  new project first, then send a request like the one above.
 
 > **Tip:** Replit also has a project file called `replit.md`, which the Agent
 > reads in every conversation about that app. You can add a line to it such
@@ -197,8 +210,7 @@ it later:
   pass the question to the admin.
 - **The app breaks on Replit after the changes:** tell the Agent exactly what
   you see (copy any red error text). You can also use Replit's **checkpoints**
-  or **rollback** feature to go back to the version before the changes
-  *(label may differ)*.
+  or **rollback** feature to go back to the version before the changes.
 
 More help: [Troubleshooting](troubleshooting.md#the-replit-agent).
 
@@ -214,6 +226,7 @@ More help: [Troubleshooting](troubleshooting.md#the-replit-agent).
 
 Next: [Step 4: Deploy the app on Coolify](04-deploy-on-coolify.md)
 
-*References: Replit documentation, "Agent Customization"
+*References: Replit documentation, "Agent Skills"
+(<https://docs.replit.com/features/agent/skills>), "Agent Customization"
 (<https://docs.replit.com/features/agent/agent-customization>) and "replit.md"
 (<https://docs.replit.com/features/project-setup/replit-dot-md>).*

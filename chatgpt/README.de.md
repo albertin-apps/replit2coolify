@@ -23,16 +23,42 @@ Minuten und erfordert ein ChatGPT-Konto.
 
 1. Lege in ChatGPT über **New project** ein neues Projekt an und nenne es
    `Replit to Coolify coach`. Lass es privat.
-2. Öffne im Projekt **⋯ → Project settings → Instructions**. Kopiere den gesamten
-   Text aus den [Coach-Anweisungen](INSTRUCTIONS.md) in dieses Feld und speichere
-   die Einstellungen. Wenn das Menü anders aussieht, hilft dir
+2. Öffne im Projekt **⋯ → Project settings → Instructions**. Kopiere den
+   gesamten Text der Coach-Anweisungen, [Deutsch](INSTRUCTIONS.de.md) oder
+   [Englisch](INSTRUCTIONS.md), in dieses Feld und speichere die
+   Einstellungen. Beide haben weniger als 5.000 Zeichen und passen in das Feld.
+3. Füge die Coach-Referenz als **Projektdatei** hinzu: Lade
+   [REFERENCE.de.md](REFERENCE.de.md) (Englisch: [REFERENCE.md](REFERENCE.md))
+   über GitHubs Schaltfläche **Download raw file** herunter und lade sie ins
+   Projekt hoch. Sie enthält die Prüfpunkte für jeden Schritt. Wenn dein Tarif
+   mehr Dateien erlaubt, kannst du zusätzlich die
+   [Seiten der Builder-Anleitung](../docs/de/builder/README.md) hochladen.
+   Wenn die Menüs anders aussehen, hilft
    [OpenAIs Anleitung zu Projekten](https://help.openai.com/en/articles/10169521-projects-in-chatgpt).
-3. Starte im Projekt einen Chat, zum Beispiel mit: **„Ich folge der
-   Builder-Anleitung und bin bei Schritt 1. Ich bin neu bei GitHub. Hilf mir
-   auf Deutsch, eine bestehende Replit-App zu Coolify umzuziehen, ohne sie
-   offline zu nehmen.“** Passe die Schrittnummer an. Öffne für jede App einen
-   eigenen Chat. Du kannst `DEPLOY_NOTES.md` teilen, nachdem du private
-   Angaben entfernt hast.
+4. Starte im Projekt einen Chat, zum Beispiel mit: **„Ich folge der
+   Builder-Anleitung. Ich bin neu bei GitHub. Hilf mir auf Deutsch, eine
+   bestehende Replit-App zu Coolify umzuziehen, ohne sie offline zu nehmen.“**
+   Der Coach fragt zuerst, welche Schritte du schon erledigt hast, und
+   überspringt sie. Öffne für jede App einen eigenen Chat. Du kannst
+   `DEPLOY_NOTES.md` teilen, nachdem du private Angaben entfernt hast.
+
+<details>
+<summary>Warum die Anweisungen aufgeteilt sind und wie du die Dateien aktuell hältst</summary>
+
+Die frühere einzelne Anweisungsdatei hatte rund 10.000 Zeichen und passte
+laut Rückmeldung von Buildern nicht in das Feld **Instructions**. OpenAI
+nennt kein Zeichenlimit für Projektanweisungen; Nutzer berichten von etwa
+8.000 Zeichen (⚠️ Prüfen). Die kurzen Anweisungen bleiben deutlich darunter,
+die ausführliche Referenz liegt in einer Projektdatei. Projekte erlauben
+5 Dateien bei Free, 25 bei Go und Plus und 40 bei Pro und Business-Tarifen
+([OpenAI-Dateilimits](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)).
+
+Projektdateien aktualisieren sich nicht von selbst. Wenn sich dieses Kit
+ändert, ersetze die Anweisungen und lade `REFERENCE.de.md` neu hoch. Der
+Coach kann auch Links zur Anleitung auf GitHub folgen, das klappt aber nicht
+immer zuverlässig.
+
+</details>
 
 Der Coach begleitet dich zuerst durch die
 [GitHub-Einrichtung](../README.de.md#hier-starten-zuerst-github-einrichten).
@@ -46,9 +72,14 @@ erteilen oder Einstellungen ändern.
 
 Der Coach funktioniert auch ohne Verbindung zu Replit. Die
 [Replit-Integration in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)
-kann Apps erstellen, verändern und prüfen, auf die sie Zugriff hat. Eine
-Verbindung allein bedeutet nicht, dass sie ein älteres Projekt öffnen kann.
-Im Zweifel öffne die App direkt im Replit-Editor. Für eine einmalige Sitzung
+arbeitet derzeit nur mit Apps, die im selben ChatGPT-Chat erstellt wurden,
+nicht mit Apps, die du in Replit gebaut hast, und veröffentlicht auf Replit.
+Nutze sie für diesen Ablauf nicht, sondern den Replit Agent in deinem Projekt.
+Optionale Werkzeuge (die GitHub-App in ChatGPT nur zum Lesen, den
+Cloud-Browser von ChatGPT, die GitHub CLI in Replits Shell, Replits
+MCP-Server) und ihre Risiken stehen in der
+[Coach-Referenz](REFERENCE.de.md#optionale-werkzeuge-nur-auf-nachfrage).
+Keines davon ist nötig. Für eine einmalige Sitzung
 ohne Projekt kannst du die Anweisungen in einen normalen Chat kopieren.
 Nutze Projects statt eines neuen eigenen GPTs: [OpenAI nennt den 11. Dezember
 2026 als regulären Einstellungstermin für eigene GPTs](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq),

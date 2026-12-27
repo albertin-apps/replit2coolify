@@ -58,9 +58,10 @@ und prüfen**, auf die es Zugriff hat. Siehe
   einen eigenen Chat.
 - ChatGPT kann nicht für dich in GitHub oder Coolify klicken, sondern nur
   erklären, was du tun kannst.
-- ⚠️ Ob ChatGPT eine **außerhalb von ChatGPT erstellte App** öffnen kann, geht
-  aus den Unterlagen nicht eindeutig hervor. Öffne bestehende Apps direkt in
-  Replit und nutze dort den Skill.
+- **Apps, die du direkt in Replit gebaut hast, kann es nicht öffnen**, ebenso
+  wenig Apps aus anderen ChatGPT-Gesprächen (Replits „Current limitations“, geprüft
+  am 27.12.2026). Eine darüber erstellte App wird außerdem auf Replit veröffentlicht.
+  Für bestehende Apps hilft es daher nicht: Öffne sie in Replit und nutze dort den Skill.
 
 | Vorteile | Nachteile |
 |---|---|
@@ -92,6 +93,28 @@ einem neuen Deployment. Siehe [Admin-Schritt 3](admin/03-github-app.md).
 | Der Admin kann helfen, ohne deine Anmeldedaten zu benötigen. | Je nach Vorgaben der Organisation muss der Admin Replits OAuth-Zugriff einmal genehmigen. |
 
 **Fazit:** Das ist der empfohlene Weg, wenn ihr regelmäßig neue Apps anlegt.
+
+### Ein Repository pro App
+
+Builder fragen, ob wirklich jede App ein eigenes Repository braucht. In diesem Kit
+ja: **ein privates Repository pro App, einmal** im Git-Bereich von Replit angelegt
+([Builder-Schritt 2](builder/02-connect-replit-to-github.md#3-repository-auf-github-erstellen-oder-verbinden)).
+Mit der GitHub App auf **All repositories** gibt es keinen Berechtigungsschritt pro
+neuem Repository. Coolifys [Doku zur GitHub App](https://coolify.io/docs/applications/sources/github/app)
+beschreibt die Auswahl **All repositories**; ob neue Repositories ohne Aktualisieren
+erscheinen, ist ⚠️ zu prüfen. Die App in Coolify anzulegen bleibt ein eigener Schritt.
+
+| Option | Spart | Kostet |
+|---|---|---|
+| Ein Repository pro App, in Replit angelegt (empfohlen) | Nichts Neues zu lernen; der Git-Bereich verbindet ein Projekt mit einem Repository | Ein kurzer Schritt pro neuer App |
+| Admin legt das Repository an, Builder verbindet es | Der Builder spart sich das Formular | Der Builder wartet auf den Admin |
+| Admin-Skript, z. B. [`gh repo create example-org/example-app --private`](https://cli.github.com/manual/gh_repo_create) | Einheitliche Namen und Einstellungen | Jemand muss es ausführen und pflegen; Replit muss trotzdem verbunden werden |
+| [GitHub-Vorlagen-Repository](https://docs.github.com/de/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) | Neue Apps starten mit denselben Dateien | Weiterhin ein Repository pro App; passt nicht zu bestehenden Replit-Apps |
+| Mehrere Apps in einem Repository (Monorepo) | Weniger Repositories | Coolify braucht pro App ein anderes **Base Directory** ([Coolify GitHub App](https://coolify.io/docs/applications/sources/github/app)), und Replit-Projekte müssten sich ein Repository teilen. Zu umständlich für Nicht-Entwickler |
+
+Weder Replits MCP-Server noch ChatGPT nehmen diesen Schritt ab: Replit dokumentiert
+MCP-Werkzeuge für Replit-Apps, nicht für das Anlegen von GitHub-Repositories
+([Replit MCP](https://docs.replit.com/platforms/mcp-server)).
 
 ### Optionen für persönliche Repositorys
 
@@ -170,6 +193,20 @@ Andere Git-Hosts wie GitLab, Gitea/Forgejo und Bitbucket funktionieren ebenfalls
 mit Coolify. Builder-Anleitung und Skill setzen für diesen Ablauf GitHub
 voraus, passend zur Replit-Integration.
 
+## 7. Optionale Hilfswerkzeuge (vorher entscheiden)
+
+Builder haben gefragt, ob der Coach mehr selbst erledigen kann. Für den empfohlenen
+Weg braucht ihr keines dieser Werkzeuge. Jedes erhöht das Risiko; Admin und Builder
+sollten vorher entscheiden.
+
+| Werkzeug | Was es kann | Was es nicht kann, und die Risiken |
+|---|---|---|
+| **GitHub-App in ChatGPT** ([OpenAI](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)) | Freigegebene Repositories lesen, damit der Coach prüfen kann, ob ein Repository und seine Dateien vorhanden sind. | Nur lesen. Zum Bearbeiten und Pushen verweist OpenAI auf Codex. Nur die nötigen Repositories freigeben. |
+| **GitHub CLI (`gh`)** | Laut Replit kann `gh` in der **Shell** von Replit genutzt werden ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | ChatGPT hat keine Shell, der Coach kann `gh` also nicht ausführen; der Builder müsste Befehle eingeben. ⚠️ Prüfe, ob `gh` in deinem Projekt installiert ist. Die Anmeldung braucht ein GitHub-Login oder ein Fine-grained Token; ein Token in Replits **Secrets** kann eventuell jeder lesen, der Zugriff auf das Projekt hat, daher nur Zugriff auf ein Repository geben. Für Nicht-Entwickler nicht empfohlen. |
+| **Cloud-Browser in ChatGPT („mach das für mich“)** ([OpenAI](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt)) | In bezahlten Tarifen Websites in einem eigenen entfernten Browser bedienen, etwa Coolify-Formulare ausfüllen, während du zusiehst, mit Übernahme und Bestätigung wichtiger Aktionen. | Steuert nicht dein eigenes Browserfenster. Anmeldungen bleiben bis zum Ablauf bestehen. Laut OpenAI beseitigen die Schutzmaßnahmen gegen Prompt Injection „nicht jedes Risiko“. Websites können ihn blockieren. Nie für Passwörter, 2FA, geheime Werte, GitHub-Berechtigungen oder DNS. Nur unter Aufsicht. |
+| **Playwright oder Chrome-Remote-Debugging** | Ein Programm steuert einen echten Browser. | Braucht eine lokale Einrichtung, die Nicht-Entwickler nicht betreiben sollten. Ein Programm mit Zugriff auf einen angemeldeten Browser kann alles, was das Konto kann, und gespeicherter Browserzustand kann zum Nachahmen des Kontos genutzt werden ([Playwright](https://playwright.dev/docs/auth)). Nicht empfohlen. |
+| **Replit-MCP-Server** ([Replit](https://docs.replit.com/platforms/mcp-server)) | In MCP-Clients wie Codex oder Claude Code Replit-Apps finden, ansehen, ändern und veröffentlichen, die du bearbeiten darfst; die Änderungen macht der Replit Agent. | Berührt weder GitHub noch Coolify. „Publish“ bedeutet Hosting bei Replit, nicht Coolify. Die Replit-App in ChatGPT ist auf Apps aus demselben Chat beschränkt ([Replit in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)). Eigene MCP-Server in ChatGPT sind für Business, Enterprise und Edu dokumentiert ([OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)); ⚠️ Prüfe das für deinen Tarif. |
+
 ## Vergleich auf einen Blick
 
 | Ansatz | Wer übernimmt es? | Aufwand für den Builder | Aufwand für den Admin | Empfehlung |
@@ -181,3 +218,4 @@ voraus, passend zur Replit-Integration.
 | Builder legt Apps in Coolify an | Builder | Mittel | Einmalige Einladung | Später möglich |
 | Coolify-API | Skript oder Action | Sehr gering | Einrichtung und Wartung | Für Fortgeschrittene |
 | GitHub weglassen | Builder oder Admin von Hand | Hoch | Hoch | Nicht empfohlen |
+| Optionale Hilfswerkzeuge (Abschnitt 7) | Builder, der ein Werkzeug beaufsichtigt | Mittel bis hoch | Entscheidung und Einrichtung | Vorher entscheiden |

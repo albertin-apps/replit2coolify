@@ -16,10 +16,12 @@ flowchart LR
     D --> E[Check the live site]
 ```
 
-1. **Make your changes** on Replit as usual, with the Agent or by hand.
-2. **Test** by clicking **Run** in Replit.
+1. **Make your changes** on Replit as usual, with the Agent or by hand. Open
+   the project from <https://replit.com> → **Library** → **Projects** → your
+   app's project card.
+2. **Test** by clicking **Run** in the Project Editor.
 3. **Send the changes to GitHub:**
-   1. Open **Tools → Git**.
+   1. In the Project Editor, select **Tools**, then **Git** under **Setup**.
    2. Write a short message about what changed, for example
       `Add a search box`.
    3. Review the changes for secrets, then click **Commit**.
@@ -31,7 +33,8 @@ flowchart LR
 5. **Check the live site** (for example `https://myapp.example.com`). You may
    need to refresh the page.
 
-### Things to know
+<details>
+<summary>Things to know about updates</summary>
 
 - **Changes need to be pushed to the deployed branch.** Changes that are
   saved in Replit but not pushed stay on Replit. If the live site hasn't
@@ -42,13 +45,15 @@ flowchart LR
   That's fine, but those commits still need to be **pushed**. In the Git tool,
   a number next to **Push** usually means there are commits waiting to be
   sent *(may differ)*.
-- **New secrets:** if you or the Agent add a new secret on Replit (for
-  example a new API key), **also add it in Coolify** under the app's
+- **New secrets:** if you or the Agent add a new secret in Replit's
+  **Secrets** tool (for example a new API key), **also add it in Coolify** under the app's
   **Environment Variables** (or ask the admin), then click **Redeploy** or
   **Restart**. Coolify can't see Replit's Secrets.
 - **Did an update go wrong?** Use Replit's rollback/checkpoint feature to go
   back to a working version. Check the changes and target before you
   **push** again. Coolify redeploys if Auto Deploy is enabled.
+
+</details>
 
 ### How to see if an update deployed
 
@@ -62,7 +67,30 @@ fails").
 
 ## Starting a brand-new app
 
-Each new app needs its own setup, but it gets quicker each time:
+Each new app needs its own setup, but it gets quicker each time. Yes, that
+includes **one new private repository per app**. It's a single form in
+Replit's Git pane ([step 2, section 3](02-connect-replit-to-github.md#3-create-or-connect-the-repository-on-github)),
+done once per app.
+
+<details>
+<summary>Why a new repository every time, and can it be automated?</summary>
+
+Coolify deploys one repository and branch per app, and a Replit project
+connects to one repository. Keeping one app per repository means one app's
+mistakes or history can't affect another.
+
+- **No new permissions each time:** if the admin installed Coolify's GitHub
+  App for **All repositories** in the organization, new repositories don't
+  need another permission step (⚠️ Verify with the admin).
+- **The admin can create it for you** and send you the URL; you then connect
+  it in step 2 instead of creating it.
+- **Automation** (an admin script, templates, several apps in one
+  repository) is possible but adds work elsewhere. ChatGPT and Replit's MCP
+  server can't create the GitHub repository for you. See
+  [Alternatives](../alternatives.md#one-repository-per-app).
+
+</details>
+
 
 1. **Before opening Replit**, confirm you're using the intended GitHub account
    and organization. Agree with the admin on the exact `owner/repo`, branch,
@@ -92,8 +120,8 @@ running until the Coolify version works properly, then:
 - once everything works, you can stop the Replit deployment to avoid paying
   for hosting twice.
 
-> **Don't delete the Repl.** It's still where you build the app. Only the
-> Replit *hosting* (Replit "Deployments") becomes unnecessary.
+> **Don't delete the Replit project.** It's still where you build the app.
+> Only the Replit *hosting* (Replit "Deployments") becomes unnecessary.
 
 ---
 

@@ -8,6 +8,13 @@
 
 ## Was GitHub ist und wofür du es brauchst
 
+GitHub bewahrt den Code deiner App zwischen Replit und Coolify auf. Du
+brauchst ein kostenloses Konto mit 2FA und die Mitgliedschaft in der
+Organisation des Admins.
+
+<details>
+<summary>Mehr über GitHub und diesen Ablauf</summary>
+
 GitHub ist eine Website, die den Code von Softwareprojekten speichert. Stell
 es dir als **Aktenschrank mit Gedächtnis** vor: GitHub behält die Versionen,
 die du dort speicherst.
@@ -26,6 +33,8 @@ noch vor Coolify. Ein persönliches Repository ist ein eigener Weg; siehe
 
 Der GitHub-Tarif **Free** reicht aus. Er enthält unbegrenzt viele **private**
 Repositories. Ein Repository ist der Ordner einer App im Aktenschrank.
+
+</details>
 
 > **💬 Frag deinen ChatGPT-Coach** *(optional)*. Wenn du den
 > [Coach vorher einrichtest](../../../chatgpt/README.de.md), begleitet er dich
@@ -92,17 +101,18 @@ du nicht.
 
 ## 4. Zwei-Faktor-Authentifizierung (2FA) aktivieren
 
-### Was 2FA bedeutet
+<details>
+<summary>Was 2FA bedeutet und warum GitHub es verlangt</summary>
 
-Bei der Anmeldung brauchst du **zwei Dinge**: dein Passwort **und** etwas,
+**Was 2FA bedeutet.** Bei der Anmeldung brauchst du **zwei Dinge**: dein Passwort **und** etwas,
 das nur du hast, meistens dein Telefon. Das Passwort allein reicht dann
 nicht, um sich anzumelden.
 
-### Warum das hier wichtig ist
-
-GitHub verlangt 2FA von Personen, die Code veröffentlichen. Das gilt auch
+**Warum das hier wichtig ist.** GitHub verlangt 2FA von Personen, die Code veröffentlichen. Das gilt auch
 für deinen App-Code. GitHub zeigt dir unter Umständen einen Hinweis mit
 einer Frist für die Aktivierung. Richte 2FA lieber gleich in Ruhe ein.
+
+</details>
 
 ### Empfehlung: Authenticator-App verwenden
 

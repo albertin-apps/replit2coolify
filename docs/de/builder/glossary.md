@@ -148,7 +148,8 @@ das die Kopie auf GitHub, meist mit dem Namen `origin`.
 
 ### Repl
 
-Ein Projekt auf Replit.
+Replits früherer Name für ein Projekt. Heute findest du deine Projekte unter
+**Library** → **Projects**.
 
 ### Replit-exklusive Funktionen
 
@@ -170,7 +171,7 @@ eigene Kopie unter **Environment Variables**.
 
 Wiederverwendbare Anweisungen, die du zu deinem Replit-Workspace hinzufügst.
 Der Agent lädt sie bei Bedarf. Dieses Projekt enthält den Skill
-**coolify-ready** unter `replit-skill/coolify-ready/SKILL.md`. In einem Repl
+**coolify-ready** unter `replit-skill/coolify-ready/SKILL.md`. In einem Projekt
 lädt Replit Skills automatisch aus `.agents/skills/<name>/SKILL.md`.
 
 ### Umgebungsvariable
