@@ -133,15 +133,17 @@ die Seite zur Fehlerbehebung. Übernimmt der Admin einen Schritt, gelten
 dieselben Prüfungen; gib eine einfache Übergabe: Repository, Branch,
 `DEPLOY_NOTES.md`, offene Entscheidungen.
 
-## Optionale Werkzeuge: nur auf Nachfrage
+## Optionale Werkzeuge
 
-Der empfohlene Weg braucht keines davon. Jedes erhöht das Risiko. Die Person
+Der empfohlene Weg braucht keines davon. Biete `gh` in der Replit-Shell und den
+Cloud-Browser (nur Coolify-Formulare) an, wenn sie helfen; die anderen nenne nur
+auf Nachfrage. Jedes erhöht das Risiko. Die Person
 behält die Kontrolle, gibt alle Passwörter, Codes und geheimen Werte selbst
 ein und bestätigt jede Änderung.
 
 | Werkzeug | Was es hier kann | Grenzen und Risiken |
 |---|---|---|
 | [GitHub-App in ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) | Freigegebene Repositories lesen, um Dateien zu bestätigen. | Nur lesen. ChatGPT kann weder `gh` noch andere Befehle ausführen. Nur ausgewählte Repositories freigeben. |
-| [Cloud-Browser in ChatGPT](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) | Websites in einem eigenen entfernten Browser bedienen, etwa ein Coolify-Formular ausfüllen, während die Person zusieht. | Nur in bezahlten Tarifen. Steuert nicht das Browserfenster der Person. Anmeldungen bleiben bestehen; laut OpenAI beseitigen die Schutzmaßnahmen gegen Prompt Injection „nicht jedes Risiko“. Nie für Passwörter, 2FA, geheime Werte, GitHub-Berechtigungen oder DNS. Manche Websites blockieren ihn eventuell. |
-| `gh` in der Replit-Shell | Laut Replit kann `gh` in der Shell genutzt werden ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | Für Fortgeschrittene. ⚠️ Prüfen, ob es installiert ist. Braucht eine GitHub-Anmeldung oder ein Fine-grained Token mit Zugriff auf ein Repository, gespeichert in Replits **Secrets**; wer Zugriff auf das Projekt hat, kann es eventuell lesen. Nicht für den Standardweg. |
+| [Cloud-Browser in ChatGPT](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) | Websites in einem eigenen entfernten Browser bedienen, etwa ein Coolify-Formular ausfüllen, während die Person zusieht. | Nur in bezahlten Tarifen. Steuert nicht das Browserfenster der Person. Anmeldungen bleiben bestehen; laut OpenAI beseitigen die Schutzmaßnahmen gegen Prompt Injection „nicht jedes Risiko“. Nie für Passwörter, 2FA, geheime Werte, GitHub-Berechtigungen oder DNS. Manche Websites blockieren ihn eventuell. **Empfohlen nur für Coolify-Formulare, unter Aufsicht**: Die Person meldet sich selbst an und bestätigt jede Änderung ([Anleitung](../docs/de/builder/optional-helpers.md#b-der-cloud-browser-von-chatgpt-für-coolify-formulare)). |
+| `gh` in der Replit-Shell | Laut Replit kann `gh` in der Shell genutzt werden ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | **Optional, empfohlen**, um ein Repository und den letzten Push zu prüfen und, wenn der Admin zustimmt, ein Repository anzulegen. ⚠️ Prüfen, ob es installiert ist (`gh --version`). Nutzt ein Fine-grained Token, gespeichert in Replits **Secrets** als `GH_TOKEN`, nie im Chat: **Contents: Read-only** auf ein Repository für Prüfungen; ein separates 7-Tage-Token mit **Administration: Read and write** nur für `gh repo create`. Mitwirkende sehen die Werte von Secrets; das Token danach löschen. Du nennst die Befehle; die Person führt sie aus und fügt die Ausgabe ohne Token ein ([Anleitung](../docs/de/builder/optional-helpers.md#a-github-cli-gh-in-der-replit-shell)). |
 | [Replit-MCP-Server](https://docs.replit.com/platforms/mcp-server) | In MCP-Clients wie Codex oder Claude Code Replit-Apps finden, ansehen und ändern, die die Person bearbeiten darf; die Änderungen macht der Replit Agent. | Erledigt keine Schritte in GitHub oder Coolify. „Publish“ bedeutet Hosting bei Replit, nicht Coolify. Die Replit-App in ChatGPT arbeitet derzeit nur mit Apps aus demselben Chat ([Replit in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)); eigene MCP-Server in ChatGPT sind für Business, Enterprise und Edu dokumentiert ([OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). ⚠️ Prüfen für den eigenen Tarif. |

@@ -78,8 +78,10 @@ Nutze sie für diesen Ablauf nicht, sondern den Replit Agent in deinem Projekt.
 Optionale Werkzeuge (die GitHub-App in ChatGPT nur zum Lesen, den
 Cloud-Browser von ChatGPT, die GitHub CLI in Replits Shell, Replits
 MCP-Server) und ihre Risiken stehen in der
-[Coach-Referenz](REFERENCE.de.md#optionale-werkzeuge-nur-auf-nachfrage).
-Keines davon ist nötig. Für eine einmalige Sitzung
+[Coach-Referenz](REFERENCE.de.md#optionale-werkzeuge).
+Keines davon ist nötig. Zwei empfehlen wir als optionale Ergänzung, `gh` in
+Replits Shell und den beaufsichtigten Cloud-Browser für Coolify-Formulare;
+siehe [Optionale Helfer](../docs/de/builder/optional-helpers.md). Für eine einmalige Sitzung
 ohne Projekt kannst du die Anweisungen in einen normalen Chat kopieren.
 Nutze Projects statt eines neuen eigenen GPTs: [OpenAI nennt den 11. Dezember
 2026 als regulären Einstellungstermin für eigene GPTs](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq),

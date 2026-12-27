@@ -114,6 +114,9 @@ Hilfeseiten:
 - [Glossar](glossary.md): Technische Begriffe einfach erklärt.
 - [ChatGPT-Coach](../../../chatgpt/README.de.md): Optional, parallel zu
   Schritt 1 einrichten und dann in der ganzen Anleitung nutzen.
+- [Optionale Helfer](optional-helpers.md): Repositorys mit `gh` in Replit
+  prüfen und Coolify-Formulare unter Aufsicht mit dem Cloud-Browser von
+  ChatGPT ausfüllen.
 - [Alternativen](../alternatives.md): Persönliche Repositories und andere
   Abläufe sind vom empfohlenen Organisations-Setup getrennt.
 
@@ -143,7 +146,10 @@ dich ist.
   sich anmelden oder Einstellungen ändern. Klicken musst du selbst. Die
   Replit-Verbindung von ChatGPT arbeitet nur mit Apps, die in diesem
   ChatGPT-Chat erstellt wurden. Ändere deine App daher mit dem Replit Agent in
-  deinem Projekt. Optionale Extras und ihre Risiken stehen unter
+  deinem Projekt. Zwei optionale Helfer, `gh` in Replit und den
+  beaufsichtigten Cloud-Browser von ChatGPT, erklärt
+  [Optionale Helfer](optional-helpers.md). Weitere Extras und ihre Risiken
+  stehen unter
   [Alternativen](../alternatives.md#7-optionale-hilfswerkzeuge-vorher-entscheiden).
 - **Füge niemals** Passwörter, 2FA- oder Wiederherstellungscodes,
   API-Schlüssel, Token oder andere geheime Werte in ChatGPT ein. Teile nur die

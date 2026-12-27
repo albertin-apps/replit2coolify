@@ -86,8 +86,10 @@ mistakes or history can't affect another.
   it in step 2 instead of creating it.
 - **Automation** (an admin script, templates, several apps in one
   repository) is possible but adds work elsewhere. ChatGPT and Replit's MCP
-  server can't create the GitHub repository for you. See
-  [Alternatives](../alternatives.md#one-repository-per-app).
+  server can't create the GitHub repository for you. If your admin agrees,
+  you can create it with one `gh` command in Replit's Shell; see
+  [Optional helpers](optional-helpers.md#a4-create-a-new-repository-only-if-your-admin-agrees).
+  See also [Alternatives](../alternatives.md#one-repository-per-app).
 
 </details>
 

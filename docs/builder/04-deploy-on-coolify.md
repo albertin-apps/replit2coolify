@@ -65,7 +65,9 @@ pushes to the configured branch trigger new deployments automatically.
 > [names only]. Walk me through adding the app, one screen at a time."*
 >
 > The coach can't click in Coolify for you. Never paste your Coolify password
-> or secret values; enter those only in Coolify.
+> or secret values; enter those only in Coolify. Optional: ChatGPT's cloud
+> browser can fill in these forms while you watch and confirm each change; see
+> [Optional helpers](optional-helpers.md#b-chatgpts-cloud-browser-for-coolify-forms).
 
 ---
 

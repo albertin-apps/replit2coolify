@@ -113,6 +113,8 @@ Help pages:
 - [Glossary](glossary.md): plain-language meanings of the technical words.
 - [ChatGPT coach](../../chatgpt/README.md): optional, set up alongside step 1,
   then used throughout the guide.
+- [Optional helpers](optional-helpers.md): checking repositories with `gh` in
+  Replit, and supervised form filling in Coolify with ChatGPT's cloud browser.
 - [Alternatives](../alternatives.md): personal repositories and other
   workflows are separate from the recommended organization-based setup.
 
@@ -139,7 +141,9 @@ need it, but it helps if you're new to GitHub.
 - **What it can't do:** it can't click, sign in, or change settings in GitHub
   or Coolify. You do the clicking. ChatGPT's Replit connection only works on
   apps created in that ChatGPT chat, so use the Replit Agent inside your
-  project to change your app. Optional extras and their risks are in
+  project to change your app. Two optional helpers, `gh` in Replit and
+  ChatGPT's supervised cloud browser, are explained in
+  [Optional helpers](optional-helpers.md). Other extras and their risks are in
   [Alternatives](../alternatives.md#7-optional-helper-tools-decide-before-using).
 - **Never paste** passwords, 2FA or recovery codes, API keys, tokens or other
   secret values into ChatGPT. Share variable *names* and error text with

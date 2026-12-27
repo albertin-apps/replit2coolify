@@ -131,15 +131,17 @@ before suggesting other fixes. If the admin takes over a step, keep the same
 checks and give a plain handoff: repository, branch, `DEPLOY_NOTES.md`, open
 decisions.
 
-## Optional tools: only if the user asks
+## Optional tools
 
-The recommended path needs none of these. Each one adds risk; the user stays
+The recommended path needs none of these. Offer `gh` in the Replit Shell and
+the cloud browser (Coolify forms only) when they would help; mention the others
+only if the user asks. Each one adds risk; the user stays
 in control, enters every password, code and secret personally, and confirms
 every change.
 
 | Tool | What it can do here | Limits and risks |
 |---|---|---|
 | [GitHub app in ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) | Read authorized repositories to confirm files exist. | Read-only. ChatGPT can't run `gh` or other commands. Grant access to selected repositories only. |
-| [Cloud browser in ChatGPT](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) | Operate websites in its own remote browser, for example filling in a Coolify form while the user watches. | Paid plans only. It doesn't control the user's own browser window. Sign-in sessions persist; OpenAI says prompt-injection safeguards "do not eliminate every risk". Never use it for passwords, 2FA, secrets, GitHub permissions or DNS. Some sites may block it. |
-| `gh` in the Replit Shell | Replit's docs say `gh` can be used in the Shell ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | Advanced. ⚠️ Verify it's installed. Needs a GitHub login or a fine-grained token with access to one repository, stored in Replit **Secrets**; anyone with access to the project may be able to read it. Not for the default path. |
+| [Cloud browser in ChatGPT](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) | Operate websites in its own remote browser, for example filling in a Coolify form while the user watches. | Paid plans only. It doesn't control the user's own browser window. Sign-in sessions persist; OpenAI says prompt-injection safeguards "do not eliminate every risk". Never use it for passwords, 2FA, secrets, GitHub permissions or DNS. Some sites may block it. **Recommended for Coolify forms only, supervised**: the user signs in personally and confirms each change ([how-to](../docs/builder/optional-helpers.md#b-chatgpts-cloud-browser-for-coolify-forms)). |
+| `gh` in the Replit Shell | Replit's docs say `gh` can be used in the Shell ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | **Optional, recommended** for checking a repository and the latest push, and for creating a repository if the admin agrees. ⚠️ Verify it's installed (`gh --version`). Uses a fine-grained token stored in Replit **Secrets** as `GH_TOKEN`, never pasted in chat: **Contents: Read-only** on one repository for checks; a separate 7-day token with **Administration: Read and write** only for `gh repo create`. Collaborators can see secret values; delete the token when done. You give the commands; the user runs them and pastes the output, with no token in it ([how-to](../docs/builder/optional-helpers.md#a-github-cli-gh-in-the-replit-shell)). |
 | [Replit MCP server](https://docs.replit.com/platforms/mcp-server) | In MCP clients such as Codex or Claude Code, find, inspect and update Replit apps the user can edit; Replit Agent makes the changes. | Doesn't do GitHub or Coolify steps. Its "publish" is Replit hosting, not Coolify. The Replit app in ChatGPT currently works only on apps created in that chat ([Replit in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)); custom MCP servers in ChatGPT are documented for Business, Enterprise and Edu ([OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). ⚠️ Verify for the user's plan. |

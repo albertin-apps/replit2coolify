@@ -69,6 +69,9 @@ wenn **Auto Deploy** aktiviert ist.
 >
 > Der Coach kann in Coolify nicht für dich klicken. Füge niemals dein
 > Coolify-Passwort oder geheime Werte ein; diese gibst du nur in Coolify ein.
+> Optional: Der Cloud-Browser von ChatGPT kann diese Formulare ausfüllen,
+> während du zusiehst und jede Änderung bestätigst; siehe
+> [Optionale Helfer](optional-helpers.md#b-der-cloud-browser-von-chatgpt-für-coolify-formulare).
 
 ---
 

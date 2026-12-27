@@ -90,7 +90,10 @@ sorgt dafür, dass Fehler oder Verlauf einer App keine andere betreffen.
 - **Automatisierung** (Admin-Skript, Vorlagen, mehrere Apps in einem
   Repository) ist möglich, verursacht aber an anderer Stelle Aufwand. ChatGPT
   und Replits MCP-Server können das GitHub-Repository nicht für dich anlegen.
-  Siehe [Alternativen](../alternatives.md#ein-repository-pro-app).
+  Wenn dein Admin zustimmt, legst du es mit einem `gh`-Befehl in Replits Shell
+  an; siehe
+  [Optionale Helfer](optional-helpers.md#a4-ein-neues-repository-anlegen-nur-wenn-dein-admin-zustimmt).
+  Siehe auch [Alternativen](../alternatives.md#ein-repository-pro-app).
 
 </details>
 
