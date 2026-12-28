@@ -5,16 +5,46 @@
 Kläre den Repository-Eigentümer und bestätige den Zugriff des Builders in
 [Schritt 0](00-github-organization.md), bevor du hier beginnst.
 
+## Vor dem Kauf oder der Installation entscheiden
+
+1. **Ein Host, der Admin legt Apps an.** Installiere Coolify und betreibe Apps
+   auf demselben Host (`localhost`). Der Admin legt jede App an und aktiviert
+   GitHub Auto Deploy. Der Builder pusht Änderungen und braucht weder ein
+   Coolify-Konto noch einen zweiten VPS.
+2. **Getrennte Hosts, der Builder legt Apps selbst an.** Das Dashboard läuft auf
+   einem Verwaltungsserver, die Apps auf einem separat registrierten Host
+   oder einer VM. Der Admin richtet Team, Deployment-Server und GitHub-Quelle ein.
+   Ein eingeladener **Member** mit den [nötigen Rechten](04-builder-access.md)
+   kann dann Apps anlegen und bereitstellen.
+
+<details>
+<summary>Sicherheit, Ressourcen und laufende Kosten</summary>
+
+Teams trennen die Zuständigkeit für Ressourcen, nicht die Betriebssysteme.
+Linux-Benutzer oder Docker-Container auf einem Host schaffen keine getrennten
+OS-/VM-Grenzen für Verwaltung und Apps. Getrennte Hosts senken das Risiko eines
+gemeinsamen Hosts, isolieren aber keine nicht vertrauenswürdigen Nutzer: Coolify
+behält privilegierten SSH-Zugriff auf verbundene Hosts. Führe nur vertrauenswürdigen
+Code und Deployment-Konfigurationen aus. Gib Buildern nicht pauschal Hostzugriff,
+privilegierte Container oder den Docker-Socket. Siehe Coolifys
+[Sicherheitsmodell](https://coolify.io/docs/core/security-model).
+
+Plane laufende Kosten pro Host und die Domain-Verlängerung ein. Externer
+Backup-Speicher und eine dedizierte oder statische öffentliche Adresse können
+bei Bedarf extra kosten. Eine Anbieter-API ist optional zur Automatisierung,
+keine Voraussetzung für Deployments per SSH.
+
+</details>
+
 ## Voraussetzungen
 
 - **Ein Linux-Server, den du verwaltest.** Ein VPS bei einem beliebigen Anbieter
   oder ein Rechner zu Hause reicht. Das Kit setzt keinen bestimmten Anbieter voraus.
-  - Offizielle Mindestanforderungen: **2 CPU-Kerne, 2 GB RAM, 10 GB freier
-    Speicherplatz**, auf amd64 oder arm64. Coolify läuft eventuell auch mit
-    weniger, die Dokumentation empfiehlt das aber nicht.
-  - Mehrere kleine Replit-Apps und ihre Builds brauchen mehr Ressourcen.
-    **4 GB RAM und 40 GB Speicherplatz** sind ein guter Start. Wird der Server
-    langsam, kannst du ihn später aufrüsten.
+  - Offizielles Minimum für den Verwaltungsserver: **2 CPU-Kerne, 2 GB RAM,
+    10 GB freier Speicherplatz**, auf amd64 oder arm64. Für das Dashboard kann
+    der günstigere Rechner reichen.
+  - Plane Ressourcen für Builds, Apps und Datenbanken separat ein. Nutze dafür
+    den größeren Rechner oder plane bei einem Host Kapazität für beide Rollen ein.
   - Zu den unterstützten Systemfamilien zählen Debian/Ubuntu (LTS),
     RHEL-basierte Systeme, SUSE, Arch, Alpine und Raspberry Pi OS (64 Bit).
     Die aktuelle Liste steht unter <https://coolify.io/docs/start-with-self-hosted>.
@@ -35,6 +65,9 @@ Kläre den Repository-Eigentümer und bestätige den Zugriff des Builders in
 Nutze den offiziellen Ein-Befehl-Installer: <https://coolify.io/docs/start-with-self-hosted>.
 Kopiere den Befehl nicht aus Anleitungen Dritter (auch nicht dieser hier).
 Auf der offiziellen Seite bekommst du die aktuelle Version.
+
+Nutze einen frischen Host. Wenn bereits Apps laufen, stoppe hier und verwende
+einen separat geprüften [Migrationsplan](05-operations.md#eine-bestehende-installation-umziehen).
 
 Nach der Installation:
 
@@ -58,6 +91,20 @@ Nach der Installation:
 
 ⚠️ Prüfen: Der Menüpunkt für die Instanz-Domain (derzeit unter **Settings**) hat
 sich zwischen Versionen geändert.
+
+## Deployment-Ziel vorbereiten
+
+1. **Ein Host:** Nutze als Admin im Standardteam `localhost`. Prüfe, dass Coolify
+   den Host per SSH erreicht und dass er für Deployments validiert ist.
+2. **Getrennte Hosts:** Lege zuerst das vorgesehene Builder-Team an und wechsle
+   dorthin. Registriere dort den Deployment-Host per SSH gemäß
+   [Add a server](https://coolify.io/docs/core/infrastructure/servers/add-server).
+   Prüfe den SSH-Zugriff vom Verwaltungsserver aus und validiere den Host in Coolify.
+   **⚠️ Prüfen:** Die Validierung kann Software installieren oder Docker neu
+   starten. Nutze einen frischen Host oder kläre vorher die Folgen für laufende Apps.
+3. Prüfe, dass das Ziel **Apps bereitstellen** kann und nicht **Builds only** ist.
+   App-DNS zeigt auf den Deployment-Host, Dashboard-DNS auf den Verwaltungsserver
+   (bei nur einem Host ist das derselbe Rechner).
 
 ## Vor dem nächsten Schritt
 

@@ -5,14 +5,41 @@
 Agree on repository ownership and confirm the builder's access in
 [step 0](00-github-organization.md) before starting here.
 
+## Choose before buying or installing
+
+1. **One host, admin-managed creation.** Install Coolify and run apps on the same
+   host (`localhost`). The admin adds every app and enables GitHub auto-deploy.
+   The builder pushes updates; they do not need a Coolify account or a second VPS.
+2. **Separate hosts, builder self-service.** Run the dashboard on a management
+   host and deploy on a separately registered host/VM. The admin prepares the
+   builder's team, deployment server and GitHub source. An invited **Member**
+   with the [required access](04-builder-access.md) can then create and deploy apps.
+
+<details>
+<summary>Security, sizing and recurring costs</summary>
+
+Teams separate resource ownership, not operating systems. Linux users or Docker
+containers on one host don't give management and workloads separate OS/VM
+boundaries. Separate hosts reduce shared-host risk, but don't isolate untrusted
+tenants: Coolify retains privileged SSH access to connected hosts. Only run
+trusted code and deployment configurations; don't hand arbitrary builders host
+access, privileged containers, or the Docker socket. See Coolify's
+[security model](https://coolify.io/docs/core/security-model).
+
+Budget for each host and domain renewals; off-host backup storage and a
+dedicated/static public address may cost extra if needed. A provider API is
+optional automation, not a prerequisite for normal SSH-based deployment.
+
+</details>
+
 ## Prerequisites
 
 - **A Linux server you control.** Any VPS provider or a machine at home will do.
   This kit doesn't need any particular hosting company.
-  - Official minimum: **2 CPU cores, 2 GB RAM, 10 GB free disk**, on amd64 or arm64.
-    Coolify can run on less, but the docs don't recommend it.
-  - Several small Replit apps plus their builds will want more. **4 GB RAM and 40 GB disk**
-    is a comfortable start; resize the server later if it gets slow.
+  - Official management-host minimum: **2 CPU cores, 2 GB RAM, 10 GB free disk**,
+    on amd64 or arm64. A less expensive machine can run the dashboard.
+  - Size builds, apps and databases separately. Reserve the larger machine for
+    workloads, or budget for both roles together on a single host.
   - Supported OS families include Debian/Ubuntu (LTS), RHEL-family, SUSE, Arch, Alpine and
     64-bit Raspberry Pi OS. Check the current list:
     <https://coolify.io/docs/start-with-self-hosted>.
@@ -31,6 +58,9 @@ Agree on repository ownership and confirm the builder's access in
 Follow the official one-command installer: <https://coolify.io/docs/start-with-self-hosted>.
 Don't copy the command from third-party guides (including this one); use the official page
 so you get the current version.
+
+Use a fresh host. If you already have workloads, stop and use a separately
+reviewed [migration plan](05-operations.md#migrate-an-existing-setup) instead.
 
 After installing:
 
@@ -52,6 +82,20 @@ After installing:
 
 ⚠️ Verify: the exact menu label for the instance domain (currently under **Settings**) has
 moved between releases.
+
+## Prepare the deployment target
+
+1. **One host:** use `localhost` in the default team as the admin. Check that
+   Coolify can reach it over SSH and that it is validated for deployments.
+2. **Separate hosts:** create and switch to the intended builder team first.
+   Follow [Add a server](https://coolify.io/docs/core/infrastructure/servers/add-server)
+   to register the deployment host over SSH in that team. Verify SSH reachability
+   from the management host, then validate the server in Coolify.
+   **⚠️ Verify:** validation can install software or restart Docker. Use a fresh
+   deployment host, or review the impact before validating an existing one.
+3. Check that the target is usable for **application deployments**, not
+   **Builds only**. Point app DNS at the deployment host and dashboard DNS at the
+   management host (the same host in the single-host path).
 
 ## Before you continue
 

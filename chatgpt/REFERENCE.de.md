@@ -102,8 +102,19 @@ Dateien auf GitHub kontrollieren.
 
 ### Schritt 4: Ressource in Coolify
 
-Die Person öffnet das Coolify-Dashboard des Admins und bittet um Zugriff, wenn
-Projekt, Server oder Umgebung fehlen. Coolifys Leserecht am Repository ist
+Bei einem Host legt der Admin jede App auf `localhost` an. Der Builder schickt
+Repository, Branch und Deployment-Notizen. Für selbstständiges Anlegen nimmt der
+Builder die Einladung an, wechselt zum genannten Team und nutzt den separat
+registrierten Deployment-Host. ⚠️ Prüfen: Für neue private Apps unter v4.7.13
+deckt teamweites Write als Member im eigenen Team Umgebungs-Write, Platzierung
+auf dem regulären Server und die GitHub App des Teams ab. Deploy ist enthalten;
+Admin/Owner im Standardteam ist nicht nötig. Projekt-Write allein öffnet
+weder `localhost` noch einen leeren Server. Fehlt der Server, prüfe mit dem Admin
+aktives Team, Zuordnung, Validierung, Builds only und Platzierung. Blockiert
+Coolify-2FA die Anmeldung, gib einen gespeicherten Code selbst ein oder
+[frage den Admin](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/admin/07-reset-builder-2fa.md).
+
+Coolifys Leserecht am Repository ist
 unabhängig von Replits Verbindung: Der Admin nutzt eine
 [GitHub App](https://coolify.io/docs/applications/sources/github/app) oder einen
 [Deploy Key](https://coolify.io/docs/applications/sources/deploy-keys).

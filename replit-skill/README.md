@@ -4,6 +4,10 @@
 
 This skill tells Replit Agent how to prepare your app for another host without breaking the **Run** button you already use. It does not publish to GitHub, move your live data, or deploy the app. Try it on one app first.
 
+After the skill runs, send the repository, branch and `DEPLOY_NOTES.md` to
+the admin. You add the app yourself only if the admin has set up
+[self-service on a separate deployment host](../docs/admin/04-builder-access.md).
+
 If you're following the kit's recommended automated workflow for the first time, finish
 the [GitHub handoff](../README.md#start-here-get-github-ready-first) before starting in Replit.
 

@@ -17,6 +17,10 @@ to GitHub, and let Coolify redeploy if auto-deploy is enabled.
 
 ## Who does what
 
+Before buying or installing, ask whether the builder needs to add apps or
+just update them. Choose [one host with admin-created apps or separate hosts
+for builder self-service](01-server-and-coolify.md#choose-before-buying-or-installing).
+
 | Task | Admin | Builder |
 |---|---|---|
 | Prepare the GitHub organization and agree who creates private repos | ✅ | ✅ (accept the invitation and confirm access) |
@@ -25,18 +29,19 @@ to GitHub, and let Coolify redeploy if auto-deploy is enabled.
 | Connect Coolify to GitHub (GitHub App) | ✅ | |
 | Create a personal GitHub account | help if needed | ✅ ([builder step 1](../builder/01-create-github-account.md)) |
 | Make a Replit app "Coolify-ready" and push it to GitHub | | ✅ (with the [Replit skill](../../replit-skill/README.md)) |
-| Add each new app in Coolify | ✅ | ✅ if invited; see [Builder access](04-builder-access.md) |
+| Add each new app in Coolify | On the single-host path | On the self-service path after team, server, source and access checks |
 | Redeploy after changes | automatic when enabled | push to the configured branch on GitHub |
 
 ## Checklist
 
 0. [GitHub organization and builder handoff](00-github-organization.md): decide who owns the repositories, confirm the builder's access, and share who will create them.
-1. [Server and Coolify install](01-server-and-coolify.md): prerequisites, install, dashboard domain and HTTPS.
+1. [Server and Coolify install](01-server-and-coolify.md): choose a host layout, install, configure HTTPS and validate the deployment target.
 2. [DNS for apps](02-dns.md): wildcard (recommended) or one record per app.
 3. [GitHub App and repository access](03-github-app.md): all repos, selected repos, or a shared GitHub organization.
-4. [Builder access](04-builder-access.md): invite the builder to Coolify, or keep Coolify admin-only.
+4. [Builder access](04-builder-access.md): provision apps or set up builder self-service; test a first deploy and a push.
 5. [Operations](05-operations.md): resource limits, backups, updates.
 6. *(Optional, advanced)* [Automating "add new app" with the Coolify API](06-api-automation.md).
+7. *(Recovery)* [Reset a builder's Coolify 2FA](07-reset-builder-2fa.md) when they're locked out.
 
 ## How this was verified
 
@@ -44,6 +49,9 @@ Checked against the official Coolify documentation (<https://coolify.io/docs>) i
 December 2026. Coolify changes fast, and menu labels in particular move between
 releases. Wherever a page says **⚠️ Verify**, read the linked official page before
 relying on it. Corrections are welcome.
+
+Team/server and private-source permissions: tested on Coolify v4.7.13,
+2026-12-28 (source review). Live builder UAT is pending.
 
 Official pages used:
 

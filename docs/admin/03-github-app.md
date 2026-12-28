@@ -35,6 +35,13 @@ auto-deploy is enabled, and GitHub's webhook reaches Coolify.
 
 ## Create the GitHub App from Coolify
 
+Use the default team for admin-managed `localhost` apps and the dedicated
+builder team for self-service. Register the source in that team; a new team
+doesn't inherit another team's GitHub App or SSH credentials.
+**⚠️ Verify:** In v4.7.13 a Member needs team-wide **Write** to select a team
+GitHub App for a new resource. Updating an existing app with its source
+unchanged is different. See [Builder access](04-builder-access.md).
+
 ### Fill in the New GitHub App dialog
 
 1. In the Coolify team that will deploy the apps, open **Sources → + Add → GitHub App**

@@ -110,8 +110,9 @@ sorgt dafür, dass Fehler oder Verlauf einer App keine andere betreffen.
    Prüfe Replits Berechtigung und kontrolliere Owner und Branch vor dem Push.
 4. **Kläre mit dem Admin, ob Coolify bereit ist**, einschließlich der
    Berechtigung der separaten Coolify GitHub App für das neue Repository.
-   [Füge die App in Coolify hinzu](04-deploy-on-coolify.md) oder gib die
-   Angaben an den Admin weiter. Ein Push fügt die App nicht in Coolify hinzu.
+   Bei einem Host gib die Angaben an den Admin weiter. Hat er einen separaten
+   Deployment-Host für dein Team eingerichtet, [lege die App dort an](04-deploy-on-coolify.md).
+   Ein Push fügt die App nicht in Coolify hinzu.
 
 Danach gilt die Update-Routine von oben.
 

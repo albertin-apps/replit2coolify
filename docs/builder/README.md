@@ -78,9 +78,10 @@ place where you build.
 | Make changes and send them to GitHub | **You** | Whenever you like |
 | Redeploy after changes | **Automatic** | After the app is added and Auto Deploy is enabled |
 
-The admin may prefer to add each app in Coolify for you. That's fine. Just tell
-them the full repository name (`owner/repo`) and branch. A push to GitHub
-doesn't create a Coolify resource.
+On one host, the admin adds every app. Send them the repository name
+(`owner/repo`) and branch. You add apps yourself only if the admin set up
+your team and a separate deployment host. A push to GitHub doesn't create
+a Coolify resource.
 
 ---
 

@@ -3,7 +3,9 @@
 [English](../../builder/04-deploy-on-coolify.md) · [← Zur Übersicht](README.md)
 
 **Zeitaufwand:** etwa 15–30 Minuten pro App, einschließlich Wartezeit
-beim ersten Build. **Wer macht das:** du **oder der Admin**. Wenn der Admin
+beim ersten Build. **Wer macht das:** Bei einem Host legt der Admin jede App
+auf `localhost` an. Folge den Schritten selbst nur, wenn der Admin dafür
+einen separaten Deployment-Host eingerichtet hat. Wenn der Admin
 die Einrichtung übernimmt, nenne ihm:
 
 - den **vollständigen GitHub-Repository-Namen** (etwa
@@ -78,8 +80,8 @@ wenn **Auto Deploy** aktiviert ist.
 ## 1. Bei Coolify anmelden
 
 1. Öffne deine Coolify-Adresse (z. B. `https://coolify.example.com`).
-2. Melde dich mit der E-Mail-Adresse und dem Passwort an, die der Admin
-   dir gegeben hat.
+2. Nimm die Einladung an und melde dich mit deinem eigenen Konto an. Wechsle
+   zum Coolify-Team, das dir der Admin genannt hat.
 
 **Was du siehst:** das Coolify-Dashboard. Links stehen unter anderem
 **Dashboard**, **Projects** und **Servers**.
@@ -88,16 +90,13 @@ wenn **Auto Deploy** aktiviert ist.
 sage es dem Admin. Gib auf keiner Seite mit Sicherheitswarnung dein
 Passwort ein.
 
-## 2. Projekt öffnen oder erstellen
+## 2. Projekt deines Teams öffnen
 
 Ein **Projekt** ist in Coolify ein Ordner für zusammengehörige Apps.
 
 1. Klicke links auf **Projects**.
-2. Öffne das Projekt, das der Admin eingerichtet hat, **oder** klicke auf
-   **+ Add** / **New Project** *(Bezeichnung kann abweichen)*. Wähle einen
-   Namen wie `my-apps` und klicke auf **Continue** oder **Create**.
-3. Wenn Coolify nach einer **Umgebung** fragt, klicke auf die passende.
-   Sie heißt normalerweise `production`.
+2. Öffne das Projekt, das der Admin eingerichtet hat, und wähle die
+   vereinbarte **Umgebung**, etwa `production`.
 
 ## 3. App als neue Ressource hinzufügen
 
@@ -105,9 +104,13 @@ Ein **Projekt** ist in Coolify ein Ordner für zusammengehörige Apps.
 2. Wähle unter **Git Based** den Eintrag **Private Repository (with GitHub App)**.
    - Wähle **Public Repository** nur, wenn dein Repository öffentlich ist
      (empfohlen ist privat).
+   - **⚠️ Prüfen:** Wähle bei der Serverabfrage das vom Admin genannte
+     Deployment-Ziel, nicht `localhost`. Fehlt es, siehe
+     [Kein Deployment-Server](troubleshooting.md#kein-deployment-server-wird-angezeigt).
 3. Wähle die **GitHub App** des Admins. Meist gibt es nur eine.
 4. **Repository:** Wähle das Repository der App aus der Liste.
-   - **Wenn es fehlt:** Coolify hat keinen Zugriff darauf. Siehe
+   - **Wenn es fehlt:** Prüfe aktives Team, Rechte für die Quelle und
+     Repository-Zugriff der GitHub App. Siehe
      [Fehlerbehebung](troubleshooting.md#mein-repository-fehlt-in-coolify).
 5. **Branch:** der vereinbarte Branch, auf den du in Schritt 2 gepusht hast
    (meist `main`).

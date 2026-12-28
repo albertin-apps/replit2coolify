@@ -78,9 +78,10 @@ gebunden. Replit bleibt deine Werkstatt.
 | Änderungen vornehmen und an GitHub senden | **Du** | Wann immer du möchtest |
 | App nach Änderungen erneut bereitstellen | **Automatisch** | Sobald die App hinzugefügt und Auto Deploy aktiviert ist |
 
-Der Admin kann jede App für dich in Coolify hinzufügen. Nenne ihm dazu den
-vollständigen Repository-Namen (`owner/repo`) und den Branch. Ein Push zu
-GitHub legt keine Coolify-Ressource an.
+Bei einem Host legt der Admin jede App an. Nenne ihm Repository (`owner/repo`)
+und Branch. Du legst Apps nur selbst an, wenn der Admin dein Team und einen
+separaten Deployment-Host dafür eingerichtet hat. Ein Push zu GitHub legt keine
+Coolify-Ressource an.
 
 ---
 

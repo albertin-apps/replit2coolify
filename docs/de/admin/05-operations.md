@@ -45,6 +45,19 @@ weshalb dieses Kit GitHub als Zwischenschritt nutzt.
 Teste die Wiederherstellung mindestens einmal. Erst dann weißt du, ob das
 Backup funktioniert.
 
+Das Coolify-Instanzbackup enthält keine App-Datenbanken oder persistenten
+Volumes. Sichere sie separat und teste ihre Wiederherstellung.
+
+## Eine bestehende Installation umziehen
+
+Nutze die Schritte für eine Neuinstallation nicht auf einem Host mit laufenden
+Apps. Prüfe vor dem Wechsel Coolifys separate Anleitungen zum
+[Wiederherstellen der Instanz](https://coolify.io/docs/core/backup-and-recovery/instance-restore)
+und zum [Umzug von Apps](https://coolify.io/docs/applications/operations/migrate-between-instances)
+für deine Version und deinen Aufbau. Plane Datenkopie, Test-Wiederherstellung,
+Umschaltung und Rückweg, bevor du DNS änderst oder den alten Controller ersetzt.
+Lass die alte Umgebung bestehen, bis die neue geprüft ist.
+
 ## Updates
 
 - Coolify kann sich über das Dashboard aktualisieren, auf Wunsch auch

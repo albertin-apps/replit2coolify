@@ -117,9 +117,24 @@ There are two kinds of log in Coolify:
 In both, the useful part is usually at the **bottom**. Copy the last 20–30
 lines and give them to the Replit Agent, or to the admin.
 
+### No deployment server is listed
+
+**⚠️ Verify:** Start in the Coolify team the admin named, using your own account.
+If the server still doesn't appear, ask the admin to check these in order:
+
+1. **Wrong team or no server registered:** the intended team must own the
+   deployment server; a new team doesn't inherit `localhost`.
+2. **Server unusable:** check SSH reachability and Coolify validation.
+3. **Builds only:** a build-only server can't host the app.
+4. **Placement denied:** `localhost` is for the admin on the single-host
+   path. On the separate host, the admin should check your Member access
+   and the first-app rules in [Builder access](../admin/04-builder-access.md),
+   not promote you just to fill the list.
+
 ### My repository isn't listed in Coolify
 
-Coolify hasn't been given permission to see that repository.
+Check the active team and ask the admin to confirm you can select that
+team's GitHub App and that its installation can read the repository.
 
 - If your apps live in the **admin's organization**: check the repository
   was created in the organization, not in your personal account (the
@@ -170,7 +185,10 @@ Coolify hasn't been given permission to see that repository.
 
 ### I can't log in to Coolify
 
-Ask the admin. Only they can reset Coolify accounts.
+**Locked out by Coolify 2FA?** Try a saved recovery code yourself. If that
+doesn't work, ask your admin to follow the [Coolify account recovery guide](../admin/07-reset-builder-2fa.md).
+Never send anyone your password or a code. For other sign-in errors, tell the
+admin what you see without sharing secrets.
 
 ---
 

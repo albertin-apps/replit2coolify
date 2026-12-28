@@ -101,8 +101,18 @@ check the files on GitHub.
 
 ### Step 4: Coolify resource
 
-The user opens the admin's Coolify dashboard; ask the admin for access if the
-project, server or environment is missing. Coolify's permission to read the
+On one host, the admin adds every app on `localhost`; the builder sends the
+repo, branch and deploy notes. For self-service, the builder accepts the invite,
+switches to the named team and uses the separately registered deployment host.
+⚠️ Verify: for a new private app on v4.7.13, team-wide Write as a Member in the
+dedicated team covers environment Write, ordinary-server placement and use of
+the team GitHub App. It includes Deploy; no default-team Admin/Owner role is
+needed. Project Write alone doesn't open `localhost` or an empty server.
+If the server is missing, check active team, ownership, validation, Builds only
+and placement with the admin. If locked out by Coolify 2FA, try a saved code
+privately or [ask the admin](https://github.com/albertin-apps/replit2coolify/blob/main/docs/admin/07-reset-builder-2fa.md).
+
+Coolify's permission to read the
 repository is separate from Replit's: the admin uses a
 [GitHub App](https://coolify.io/docs/applications/sources/github/app) or a
 [deploy key](https://coolify.io/docs/applications/sources/deploy-keys).
