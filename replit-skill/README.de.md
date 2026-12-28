@@ -12,7 +12,9 @@ Wenn du dem empfohlenen automatisierten Ablauf zum ersten Mal folgst, schließe
 die [GitHub-Einrichtung](../README.de.md#hier-starten-zuerst-github-einrichten) ab,
 bevor du in Replit loslegst.
 
-1. Öffne die App im Replit-Editor. Wird sie bereits genutzt, lass die
+1. Wähle auf `https://replit.com` in der linken Seitenleiste **Library**, dann
+   den Tab **Projects**, und klicke auf die Projektkarte deiner App, um sie im
+   Project Editor zu öffnen. Wird sie bereits genutzt, lass die
    veröffentlichte Version weiterlaufen und arbeite auf einem Branch oder in
    einer Kopie. Sichere Datenbank und hochgeladene Dateien separat: Eine Kopie
    des Codes ist keine Datensicherung.
@@ -38,7 +40,7 @@ bevor du in Replit loslegst.
 > zuerst, wovon sie abhängt und ob ich vor Änderungen etwas entscheiden muss.
 > Die App soll in Replit weiter funktionieren. Ändere die veröffentlichte App nicht.
 
-**Neue App** (nachdem du ihr Projekt im Replit-Editor geöffnet hast)
+**Neue App** (nachdem du ihr Projekt über **Library** → **Projects** geöffnet hast)
 
 > Nutze beim Erstellen dieser App den Skill `coolify-ready`. Die App soll mit
 > Replit Run und in Coolify laufen. Frag mich, bevor du einen kostenpflichtigen
@@ -46,11 +48,14 @@ bevor du in Replit loslegst.
 > gespeichert werden. Veröffentliche die App noch nicht und stell sie noch nicht bereit.
 
 Für mehrere Projekte bleibt `replit-skill/coolify-ready/SKILL.md` in diesem
-Repository die Quelldatei. In Replit kannst du über
-[Agent Skills](https://docs.replit.com/features/agent/skills) eine öffentliche
-GitHub-URL importieren. Je nach Tarif und Berechtigungen kannst du auch unter
-**Workspace Settings → Customization → Skills → Create skill** den Ordner
-`coolify-ready` hochladen ([Agent customization](https://docs.replit.com/features/agent/agent-customization)).
+Repository die Quelldatei. In Replit kannst du ihn einmalig in deinen Workspace
+importieren: Wähle im Agent-Chat **+** → **Use a skill**, füge
+die öffentliche Adresse dieses Ordners aus deinem Browser ein (zum Beispiel
+`https://github.com/<kit-owner>/replit2coolify/tree/main/replit-skill/coolify-ready`;
+`<kit-owner>` stellt dieses Kit bereit), wähle **Preview skills** und dann **Import**
+([Agent Skills](https://docs.replit.com/features/agent/skills)). Wer
+Workspace-Skills verwalten darf, hängt vom Tarif ab
+([Agent customization](https://docs.replit.com/features/agent/agent-customization)).
 Replit nutzt außerdem eine [`replit.md` im Projektordner](https://docs.replit.com/features/project-setup/replit-dot-md)
 als Projektkontext. Für diese wiederverwendbare Anleitung ist der Skill-Ordner
 vorgesehen. Wenn du die Datei per Kopieren einrichtest, brauchst du dafür weder

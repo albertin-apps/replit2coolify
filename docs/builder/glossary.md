@@ -138,7 +138,7 @@ website can still be public.
 ### Pull
 
 Fetch changes from GitHub into Replit. Needed only if the code was changed
-somewhere other than your Repl.
+somewhere other than your Replit project.
 
 ### Push
 
@@ -157,7 +157,8 @@ on GitHub. "Origin" is the usual name for it.
 
 ### Repl
 
-A project on Replit.
+Replit's older name for a project. Replit now lists your projects under
+**Library** → **Projects**.
 
 ### Replit-only features
 
@@ -179,7 +180,7 @@ keeps its own separate copy, under **Environment Variables**.
 A reusable set of instructions you add to your Replit workspace. The Agent
 loads it when a task needs it. This project provides one for making apps
 Coolify-ready, called **coolify-ready**, at
-`replit-skill/coolify-ready/SKILL.md`. Inside a Repl, Replit loads skills
+`replit-skill/coolify-ready/SKILL.md`. Inside a project, Replit loads skills
 automatically from `.agents/skills/<name>/SKILL.md`.
 
 ### Two-factor authentication (2FA)

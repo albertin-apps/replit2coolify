@@ -9,10 +9,21 @@ This guide is for **the person who builds apps on Replit**. We call you the
 - **why** it matters, and
 - **what to do if your screen looks different**.
 
-> Websites rename buttons and move menus from time to time. If a button in this
-> guide has a slightly different name on your screen, look for the closest
-> match. Where we're unsure of an exact label, we mark it with
-> *(label may differ)*.
+**Short version first.** Each step shows the actions to take. Background and
+"why" explanations are folded away in sections like the one below; click the
+▶ arrow to open one when you want more detail.
+
+<details>
+<summary>When a button on your screen looks different</summary>
+
+Websites rename buttons and move menus from time to time. If a button in this
+guide has a slightly different name on your screen, look for the closest
+match. Where we're unsure of an exact label, we mark it with
+*(label may differ)* or **⚠️ Verify**. The Replit steps say when their labels
+were last checked. If you're unsure, send your ChatGPT coach a screenshot
+(with private details hidden) instead of guessing.
+
+</details>
 
 ---
 
@@ -42,9 +53,14 @@ flowchart LR
 3. **Coolify** is the server software. It picks up your code from GitHub, turns
    it into a running app and gives it a web address.
 
-**Why not just host on Replit?** With everything on one server, there's one
-place to look after, costs are predictable, and your apps aren't tied to a
-single platform. Replit stays the place where you build.
+<details>
+<summary>Why not just host on Replit?</summary>
+
+With everything on one server, there's one place to look after, costs are
+predictable, and your apps aren't tied to a single platform. Replit stays the
+place where you build.
+
+</details>
 
 ---
 
@@ -97,6 +113,8 @@ Help pages:
 - [Glossary](glossary.md): plain-language meanings of the technical words.
 - [ChatGPT coach](../../chatgpt/README.md): optional, set up alongside step 1,
   then used throughout the guide.
+- [Optional helpers](optional-helpers.md): checking repositories with `gh` in
+  Replit, and supervised form filling in Coolify with ChatGPT's cloud browser.
 - [Alternatives](../alternatives.md): personal repositories and other
   workflows are separate from the recommended organization-based setup.
 
@@ -114,14 +132,19 @@ need it, but it helps if you're new to GitHub.
   troubleshooting.
 - **How:** it takes about five minutes and requires a ChatGPT account. Follow
   [Set up a ChatGPT deployment coach](../../chatgpt/README.md): create a
-  private Project, paste in the coach instructions, and start a new chat for
-  each app.
+  private Project, paste in the short coach instructions, upload the coach
+  reference file, and start a new chat for each app.
+- **Picks up where you left off:** at the start of each chat, the coach asks
+  which steps you've already done and skips them.
 - **Where it helps:** look for **💬 Ask your ChatGPT coach** boxes on each
   step. Each one has an example message you can copy and adapt.
 - **What it can't do:** it can't click, sign in, or change settings in GitHub
-  or Coolify. You do the clicking. ChatGPT's Replit connection may be able to
-  inspect a Replit app it can access, but use the Replit editor and the
-  Replit Agent to change your app.
+  or Coolify. You do the clicking. ChatGPT's Replit connection only works on
+  apps created in that ChatGPT chat, so use the Replit Agent inside your
+  project to change your app. Two optional helpers, `gh` in Replit and
+  ChatGPT's supervised cloud browser, are explained in
+  [Optional helpers](optional-helpers.md). Other extras and their risks are in
+  [Alternatives](../alternatives.md#7-optional-helper-tools-decide-before-using).
 - **Never paste** passwords, 2FA or recovery codes, API keys, tokens or other
   secret values into ChatGPT. Share variable *names* and error text with
   secrets removed.

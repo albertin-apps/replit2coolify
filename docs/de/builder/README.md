@@ -10,10 +10,21 @@ erklärt dir:
 - **warum** das wichtig ist und
 - **was du tun kannst, wenn dein Bildschirm anders aussieht**.
 
-> Websites benennen Schaltflächen um und verschieben Menüs. Wenn eine
-> Schaltfläche bei dir etwas anders heißt, suche nach der ähnlichsten
-> Bezeichnung. Wo die genaue Aufschrift unklar ist, steht *(Bezeichnung
-> kann abweichen)*.
+**Erst die Kurzfassung.** Jeder Schritt zeigt die nötigen Handgriffe.
+Hintergründe und Erklärungen zum „Warum“ sind in Abschnitten wie dem folgenden
+eingeklappt. Klicke auf den Pfeil ▶, wenn du mehr wissen willst.
+
+<details>
+<summary>Wenn eine Schaltfläche bei dir anders aussieht</summary>
+
+Websites benennen Schaltflächen um und verschieben Menüs. Wenn eine
+Schaltfläche bei dir etwas anders heißt, suche nach der ähnlichsten
+Bezeichnung. Wo die genaue Aufschrift unklar ist, steht *(Bezeichnung kann
+abweichen)* oder **⚠️ Prüfen**. Die Replit-Schritte nennen, wann ihre
+Bezeichnungen zuletzt geprüft wurden. Im Zweifel schicke deinem ChatGPT-Coach
+einen Screenshot (private Angaben verdeckt), statt zu raten.
+
+</details>
 
 ---
 
@@ -42,9 +53,14 @@ flowchart LR
 3. **Coolify** ist die Serversoftware. Sie holt den Code von GitHub, baut
    daraus eine lauffähige App und stellt sie unter einer Webadresse bereit.
 
-**Warum nicht direkt auf Replit hosten?** Bei einem gemeinsamen Server musst
-du dich nur um einen Ort kümmern. Die Kosten sind planbar, und deine Apps
-sind nicht an eine einzelne Plattform gebunden. Replit bleibt deine Werkstatt.
+<details>
+<summary>Warum nicht direkt auf Replit hosten?</summary>
+
+Bei einem gemeinsamen Server musst du dich nur um einen Ort kümmern. Die
+Kosten sind planbar, und deine Apps sind nicht an eine einzelne Plattform
+gebunden. Replit bleibt deine Werkstatt.
+
+</details>
 
 ---
 
@@ -98,6 +114,9 @@ Hilfeseiten:
 - [Glossar](glossary.md): Technische Begriffe einfach erklärt.
 - [ChatGPT-Coach](../../../chatgpt/README.de.md): Optional, parallel zu
   Schritt 1 einrichten und dann in der ganzen Anleitung nutzen.
+- [Optionale Helfer](optional-helpers.md): Repositorys mit `gh` in Replit
+  prüfen und Coolify-Formulare unter Aufsicht mit dem Cloud-Browser von
+  ChatGPT ausfüllen.
 - [Alternativen](../alternatives.md): Persönliche Repositories und andere
   Abläufe sind vom empfohlenen Organisations-Setup getrennt.
 
@@ -116,16 +135,22 @@ dich ist.
   Coolify bereitstellst und Fehler behebst.
 - **Wie:** Das dauert etwa fünf Minuten und erfordert ein ChatGPT-Konto. Folge
   der Anleitung [ChatGPT-Coach einrichten](../../../chatgpt/README.de.md):
-  privates Projekt anlegen, Coach-Anweisungen einfügen und für jede App einen
-  neuen Chat starten.
+  privates Projekt anlegen, die kurzen Coach-Anweisungen einfügen, die
+  Coach-Referenz als Datei hochladen und für jede App einen neuen Chat starten.
+- **Macht dort weiter, wo du warst:** Zu Beginn jedes Chats fragt der Coach,
+  welche Schritte du schon erledigt hast, und überspringt sie.
 - **Wo er hilft:** Achte auf die Kästen **💬 Frag deinen ChatGPT-Coach** in
   den einzelnen Schritten. Jeder enthält eine Beispielnachricht zum Kopieren
   und Anpassen.
 - **Was er nicht kann:** Er kann in GitHub oder Coolify weder klicken noch
   sich anmelden oder Einstellungen ändern. Klicken musst du selbst. Die
-  Replit-Verbindung von ChatGPT kann eventuell eine Replit-App prüfen, auf die
-  sie Zugriff hat. Ändere deine App aber im Replit-Editor und mit dem Replit
-  Agent.
+  Replit-Verbindung von ChatGPT arbeitet nur mit Apps, die in diesem
+  ChatGPT-Chat erstellt wurden. Ändere deine App daher mit dem Replit Agent in
+  deinem Projekt. Zwei optionale Helfer, `gh` in Replit und den
+  beaufsichtigten Cloud-Browser von ChatGPT, erklärt
+  [Optionale Helfer](optional-helpers.md). Weitere Extras und ihre Risiken
+  stehen unter
+  [Alternativen](../alternatives.md#7-optionale-hilfswerkzeuge-vorher-entscheiden).
 - **Füge niemals** Passwörter, 2FA- oder Wiederherstellungscodes,
   API-Schlüssel, Token oder andere geheime Werte in ChatGPT ein. Teile nur die
   *Namen* von Variablen und Fehlermeldungen ohne geheime Werte.

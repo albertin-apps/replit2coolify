@@ -20,7 +20,8 @@ to [step 5](05-updates-and-new-apps.md).
 
 ---
 
-## What this step does, and why
+<details>
+<summary>What this step does, and why</summary>
 
 So far your code is in GitHub. Now you tell Coolify:
 
@@ -38,6 +39,8 @@ pushes to the configured branch trigger new deployments automatically.
 > from Coolify's documentation and recent tutorials; if yours differ slightly,
 > look for the closest match. Coolify's own help is at
 > <https://coolify.io/docs>.
+
+</details>
 
 ---
 
@@ -62,7 +65,9 @@ pushes to the configured branch trigger new deployments automatically.
 > [names only]. Walk me through adding the app, one screen at a time."*
 >
 > The coach can't click in Coolify for you. Never paste your Coolify password
-> or secret values; enter those only in Coolify.
+> or secret values; enter those only in Coolify. Optional: ChatGPT's cloud
+> browser can fill in these forms while you watch and confirm each change; see
+> [Optional helpers](optional-helpers.md#b-chatgpts-cloud-browser-for-coolify-forms).
 
 ---
 

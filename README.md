@@ -59,7 +59,7 @@ flowchart LR
 |---|---|
 | [`docs/builder/`](docs/builder/README.md) | Step-by-step beginner guide: GitHub account, Replit → GitHub, using the skill, deploying in Coolify, troubleshooting, glossary |
 | [`replit-skill/`](replit-skill/README.md) | A Replit Agent skill that makes an app Coolify-ready |
-| [`chatgpt/`](chatgpt/README.md) | Paste-in instructions to use ChatGPT (with its Replit integration) as a patient coach that follows the builder guide step by step |
+| [`chatgpt/`](chatgpt/README.md) | Short paste-in instructions plus a reference file that turn a ChatGPT Project into a patient coach that follows the builder guide step by step and skips steps you've done |
 | [`docs/admin/`](docs/admin/README.md) | One-time Coolify setup for the server owner, plus optional API automation |
 | [`docs/alternatives.md`](docs/alternatives.md) | Other ways to do this, with honest pros and cons |
 

@@ -17,9 +17,11 @@ flowchart LR
 ```
 
 1. **Ändere die App** ganz normal in Replit, mit dem Agent oder von Hand.
-2. **Teste** sie mit **Run**.
+   Öffne das Projekt über <https://replit.com> → **Library** → **Projects**
+   → Projektkarte deiner App.
+2. **Teste** sie mit **Run** im Project Editor.
 3. **Sende die Änderungen an GitHub:**
-   1. Öffne **Tools → Git**.
+   1. Wähle im Project Editor **Tools** und dann **Git** unter **Setup**.
    2. Schreibe eine kurze Nachricht zu den Änderungen, etwa `Add a search box`.
    3. Prüfe die Änderungen auf geheime Werte und klicke auf **Commit**.
    4. Prüfe vor **Push** das vereinbarte `owner/repo` und den Branch, von
@@ -31,7 +33,8 @@ flowchart LR
 5. **Prüfe die Live-Website**, etwa `https://myapp.example.com`. Lade die
    Seite bei Bedarf neu.
 
-### Was du wissen solltest
+<details>
+<summary>Was du über Updates wissen solltest</summary>
 
 - **Änderungen müssen auf den für die Bereitstellung verwendeten Branch
   gepusht werden.** Was du in Replit speicherst, aber nicht pushst, bleibt
@@ -42,7 +45,7 @@ flowchart LR
 - **Der Replit Agent kann automatisch Commits anlegen** (Replit speichert
   „checkpoints“). Diese Commits müssen trotzdem **gepusht** werden. Eine
   Zahl neben **Push** zeigt meist wartende Commits an *(kann abweichen)*.
-- **Neue Secrets:** Wenn du oder der Agent in Replit ein neues Secret
+- **Neue Secrets:** Wenn du oder der Agent im Replit-Werkzeug **Secrets** ein neues Secret
   anlegt, etwa einen API-Schlüssel, füge es **auch in Coolify** unter
   **Environment Variables** hinzu oder bitte den Admin darum. Klicke dann
   auf **Redeploy** oder **Restart**. Coolify sieht Replits Secrets nicht.
@@ -50,6 +53,8 @@ flowchart LR
   Checkpoint-Funktion zu einem funktionierenden Stand zurück. Prüfe die
   Änderungen und das Ziel vor dem nächsten **Push**. Wenn Auto Deploy
   aktiviert ist, stellt Coolify die App erneut bereit.
+
+</details>
 
 ### Prüfen, ob ein Update bereitgestellt wurde
 
@@ -64,7 +69,34 @@ sollte deine Commit-Nachricht und einen Status wie **Finished** zeigen. Bei
 ## Eine ganz neue App starten
 
 Jede neue App braucht ihre eigene Einrichtung, aber mit der Zeit geht es
-schneller:
+schneller. Dazu gehört tatsächlich **ein neues privates Repository pro App**.
+Das ist ein einziges Formular im Git-Bereich von Replit
+([Schritt 2, Abschnitt 3](02-connect-replit-to-github.md#3-repository-auf-github-erstellen-oder-verbinden)),
+einmal pro App.
+
+<details>
+<summary>Warum jedes Mal ein neues Repository, und lässt sich das automatisieren?</summary>
+
+Coolify stellt pro App ein Repository mit einem Branch bereit, und ein
+Replit-Projekt ist mit einem Repository verbunden. Ein Repository pro App
+sorgt dafür, dass Fehler oder Verlauf einer App keine andere betreffen.
+
+- **Keine neuen Berechtigungen jedes Mal:** Hat der Admin die GitHub App von
+  Coolify für **All repositories** der Organisation installiert, brauchen
+  neue Repositories keinen weiteren Berechtigungsschritt (⚠️ Prüfen mit dem
+  Admin).
+- **Der Admin kann es für dich anlegen** und dir die URL schicken; du
+  verbindest es dann in Schritt 2, statt es anzulegen.
+- **Automatisierung** (Admin-Skript, Vorlagen, mehrere Apps in einem
+  Repository) ist möglich, verursacht aber an anderer Stelle Aufwand. ChatGPT
+  und Replits MCP-Server können das GitHub-Repository nicht für dich anlegen.
+  Wenn dein Admin zustimmt, legst du es mit einem `gh`-Befehl in Replits Shell
+  an; siehe
+  [Optionale Helfer](optional-helpers.md#a4-ein-neues-repository-anlegen-nur-wenn-dein-admin-zustimmt).
+  Siehe auch [Alternativen](../alternatives.md#ein-repository-pro-app).
+
+</details>
+
 
 1. **Bevor du Replit öffnest**, prüfe das vorgesehene GitHub-Konto und die
    Organisation. Vereinbare mit dem Admin das genaue `owner/repo`, den
@@ -94,8 +126,8 @@ bis die Coolify-Version zuverlässig funktioniert. Dann:
 - Sobald alles funktioniert, kannst du das Deployment auf Replit stoppen.
   So bezahlst du nicht doppelt für das Hosting.
 
-> **Lösche nicht das Repl.** Dort baust du die App weiter. Nur das
-> Replit-*Hosting* (Replit „Deployments“) wird überflüssig.
+> **Lösche nicht das Replit-Projekt.** Dort baust du die App weiter. Nur
+> das Replit-*Hosting* (Replit „Deployments“) wird überflüssig.
 
 ---
 

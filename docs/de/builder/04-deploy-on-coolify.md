@@ -20,7 +20,8 @@ geht es mit [Schritt 5](05-updates-and-new-apps.md) weiter.
 
 ---
 
-## Was du hier tust und warum
+<details>
+<summary>Was du hier tust und warum</summary>
 
 Dein Code liegt auf GitHub. Jetzt sagst du Coolify:
 
@@ -39,6 +40,8 @@ wenn **Auto Deploy** aktiviert ist.
 > stammen aus der Coolify-Dokumentation und neueren Anleitungen. Suche
 > nach der ähnlichsten Bezeichnung, falls sie abweichen. Coolifys eigene
 > Hilfe findest du unter <https://coolify.io/docs>.
+
+</details>
 
 ---
 
@@ -66,6 +69,9 @@ wenn **Auto Deploy** aktiviert ist.
 >
 > Der Coach kann in Coolify nicht für dich klicken. Füge niemals dein
 > Coolify-Passwort oder geheime Werte ein; diese gibst du nur in Coolify ein.
+> Optional: Der Cloud-Browser von ChatGPT kann diese Formulare ausfüllen,
+> während du zusiehst und jede Änderung bestätigst; siehe
+> [Optionale Helfer](optional-helpers.md#b-der-cloud-browser-von-chatgpt-für-coolify-formulare).
 
 ---
 
