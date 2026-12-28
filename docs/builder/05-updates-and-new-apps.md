@@ -105,9 +105,10 @@ mistakes or history can't affect another.
    repository ([step 2](02-connect-replit-to-github.md)). Confirm Replit's
    authorization and check the owner and branch before pushing.
 4. **Confirm Coolify is ready** with the admin, including the separate
-   Coolify GitHub App's access to the new repository. **Add the app in
-   Coolify** ([step 4](04-deploy-on-coolify.md)), or send the details to the
-   admin and ask them to do it. Pushing doesn't add the app in Coolify.
+   Coolify GitHub App's access to the new repository. On one host, send
+   the details to the admin to add the app. If the admin set up self-service
+   on a separate deployment host, [add it in your team](04-deploy-on-coolify.md).
+   Pushing doesn't add the app in Coolify.
 
 That's it. From then on, it's the update routine above.
 

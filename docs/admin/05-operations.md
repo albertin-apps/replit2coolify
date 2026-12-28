@@ -36,6 +36,18 @@ GitHub as the middle step.
 
 Test a restore at least once. A backup you've never restored isn't proven to work.
 
+The Coolify instance backup does not include workload databases or persistent
+volumes. Back them up and test restoration separately.
+
+## Migrate an existing setup
+
+Don't run the fresh-install steps on a host with workloads. Before changing
+hosts, review Coolify's separate [instance restore](https://coolify.io/docs/core/backup-and-recovery/instance-restore)
+and [application migration](https://coolify.io/docs/applications/operations/migrate-between-instances)
+procedures against your version and layout. Plan data copies, a test restore,
+cutover and rollback before changing DNS or replacing the old controller.
+Keep the old environment intact until the replacement is verified.
+
 ## Updates
 
 - Coolify can update itself from the dashboard (and optionally automatically; see

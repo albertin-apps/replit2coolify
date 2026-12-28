@@ -2,56 +2,75 @@
 
 [English](../../admin/04-builder-access.md) · [Admin-Checkliste](README.md)
 
-Entscheide, wer eine neue App in Coolify anlegt (**„add new app“**). Diese
-Entscheidung betrifft nur das erstmalige Anlegen jeder App. Danach führen
-Pushes in den konfigurierten Branch bei aktiviertem **Auto deploy** zur erneuten
-Bereitstellung.
+Muss der Builder neue Apps anlegen oder nur vorhandene aktualisieren?
+Wähle den [Serveraufbau](01-server-and-coolify.md) vor der Einladung. In beiden
+Fällen stellt Coolify bei aktiviertem **Auto deploy** eine vorhandene App nach
+einem Push in den konfigurierten Branch erneut bereit.
 
 ## Option A: Der Admin legt jede App an (am einfachsten für den Builder)
 
-Der Builder schickt dir eine Nachricht wie „Neues Repository:
-`family-apps/recipes`“. Dann gehst du so vor:
+Bei einem Host schickt dir der Builder Repository (`<org>/recipes`), Branch
+und Deployment-Notizen. Als Admin des Standardteams:
 
-1. **Project → + New → Private Repository (with GitHub App)** → Repository auswählen.
+1. **Project → + New → Private Repository (with GitHub App)** → Repository und
+   das validierte Ziel `localhost` auswählen.
 2. Prüfe die Build-Einstellungen anhand der Checkliste unten und setze die Domain.
 3. Trage alle Umgebungsvariablen und Secrets ein, die dir der Builder über einen
    **vertraulichen Kanal** schickt, niemals in einem öffentlich geteilten Chat.
-4. Stelle die App bereit und schick dem Builder den Link.
+4. Führe die Deployment-Prüfungen unten durch und schick dem Builder den Link.
 
 Vorteil: Der Builder braucht keinen Coolify-Zugriff. Nachteil: Jede neue App
 wartet auf dich. Wird der Aufwand zu groß, siehe [API-Automatisierung](06-api-automation.md).
 
-## Option B: Den Builder als Coolify-Teammitglied einladen
+## Option B: Der Builder legt Apps auf einem separaten Deployment-Host an
 
-1. Öffne in Coolify **Teams → Members → Invite** und gib die E-Mail-Adresse
-   des Builders ein. Je nach Einrichtung schickt Coolify eine Einladung per
-   E-Mail (dafür muss E-Mail/SMTP in den Coolify-Einstellungen eingerichtet
-   sein) oder zeigt einen **Einladungslink**, den du selbst verschicken kannst.
-   ⚠️ Prüfe den genauen Einladungsablauf für deine Version.
-2. Wähle eine Rolle. Laut der offiziellen Dokumentation zu den Rollen
-   (<https://coolify.io/docs/core/team/roles-and-permissions>):
-   - **Member** hat standardmäßig nur Lesezugriff auf Teamressourcen. Du kannst
-     Zugriff auf bestimmte Projekte, Umgebungen oder Ressourcen gewähren.
-   - **Admin** kann Ressourcen bereitstellen und betreiben, Server und
-     Zugangsdaten verwalten und **Members** und **Admins** einladen.
-   - **Owner** bestimmt zusätzlich, wer sonst noch **Owner** sein darf.
-3. Empfehlung für Builder ohne technischen Hintergrund:
-   - Lege ein eigenes **Projekt** an (zum Beispiel `Family apps`) und weise
-     dem Builder die Rolle **Member** mit Zugriff auf dieses Projekt zu.
-     So kann er dort Apps anlegen und bereitstellen, ohne Server oder
-     Instanzeinstellungen zu ändern. ⚠️ Prüfe, ob deine Coolify-Version
-     den projektbezogenen Zugriff für **Members** unterstützt und die
-     gewährte Berechtigung das Anlegen von Anwendungen erlaubt. Falls nicht,
-     richte ein **separates Team** ein, in dem der Builder **Admin** ist.
-     Teile dort nur die GitHub-Quelle und den Server, die für ihn bestimmt sind.
-   - Vergib keine **Admin**- oder **Owner**-Rolle im **Standardteam (root)**.
-     Bei selbst gehostetem Coolify können Admins und Owners des Standardteams
-     Einstellungen für die gesamte Instanz ändern.
+1. Lege ein eigenes Team an und wechsle dorthin. Ein Team besitzt seine
+   Ressourcen selbst und erbt weder Server noch Git-Zugangsdaten des
+   Standardteams. Prüfe, dass der [validierte Deployment-Server](01-server-and-coolify.md)
+   dem Team gehört. Richte SSH-Zugangsdaten, [GitHub-App-Quelle](03-github-app.md),
+   Projekt und Umgebung in diesem Team ein.
+2. Lade den Builder unter **Teams → Members → Invite** als **Member** ein.
+   **⚠️ Prüfen:** Je nach Version gibt es eine E-Mail (SMTP erforderlich) oder
+   einen Einladungslink. Member dürfen standardmäßig nur lesen. Damit der Builder
+   private Apps selbst anlegen kann, gewähre in diesem eigenen Team **teamweites
+   Write**. Damit darf er in der Umgebung schreiben, Apps auf dem regulären
+   Deployment-Server anlegen und die GitHub-App-Quelle des Teams nutzen.
+   Prüfe für (erneute) Deployments, ob **Deploy** wirksam ist (in dieser
+   Version schließt Write Deploy ein). Mit Write kann der Builder auch
+   Secrets der Teamressourcen lesen. Halte andere Apps und Zugangsdaten
+   aus diesem Team heraus.
+3. Bitte den Builder, die Einladung anzunehmen, sich mit seinem Konto anzumelden
+   und zum genannten Team zu wechseln. Er soll Umgebung, verfügbaren Server und
+   privates Repository auswählen, eine Test-App anlegen und die Prüfungen unten
+   durchführen. Prüfe, dass sein Member-Konto weder Instanzeinstellungen ändern
+   noch Server verwalten kann.
 
-Vorteil: Der Builder kann vollständig selbstständig arbeiten. Nachteil: Ein
-weiteres Konto und eine weitere Oberfläche. Die
-[Builder-Anleitung](../builder/README.md) erklärt die Coolify-Schritte in
-einfacher Sprache.
+<details>
+<summary>⚠️ Prüfen: Serverauswahl, erste App und engere Berechtigungen</summary>
+
+Geprüft für Coolify v4.7.13 am 2026-12-28 (Quellcode-Review). Der Live-Test
+mit einem Builder steht aus. Gleiche [Serverauswahl](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ServerPolicy.php)
+und [Nutzung von Zugangsdaten](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ResourceCreatePolicy.php)
+mit deiner Version ab.
+
+- Für `localhost` sind Admin-Rechte zur Platzierung nötig. Projektbezogenes
+  Write macht ihn für reguläre Builder nicht verfügbar.
+- Ein normaler Server erfordert teamweites Write **oder** Write auf einer
+  Ressource, die bereits darauf läuft. Projektbezogenes Write allein reicht
+  auf einem leeren Server nicht. Ist teamweites Write zu weitreichend, lege
+  als Admin die ersten Ressourcen an und vergib gezielten Zugriff für den
+  Betrieb (einschließlich Deploy). Auch mit Platzierungsrecht braucht die Auswahl
+  einer GitHub App des Teams für eine neue Ressource teamweites Write. Der
+  Betrieb einer vorhandenen App mit unveränderter Quelle ist etwas anderes.
+- Vergib kein **Owner/Admin** im Standardteam (root). Diese Rollen dürfen die
+  selbst gehostete Instanz verwalten. Admins eines separaten Teams haben diese
+  Instanzrechte nicht, können aber Server und Zugangsdaten ihres Teams verwalten.
+  Das ist keine eingeschränkte App-Rolle.
+- Server fehlt? Prüfe aktives Team, Zuordnung und Registrierung, SSH und
+  Validierung, **Builds only**, dann das Platzierungsrecht. Gib nicht allein
+  wegen einer leeren Liste mehr Rechte. Siehe [Fehlerhilfe](../builder/troubleshooting.md).
+
+</details>
 
 ## Build-Checkliste (für die Person, die die App anlegt)
 
@@ -73,7 +92,17 @@ vorbereiten, dass diese Standardeinstellungen funktionieren. Prüfe Folgendes:
 - **Datenbanken:** Hat die App die integrierte Replit-Datenbank/Postgres
   verwendet, lege in Coolify eine Datenbank an (**+ New → Database**) und
   setze `DATABASE_URL`. Die Datenmigration ist ein eigener, manueller Schritt.
-- **Auto deploy:** Mit einer GitHub App als Quelle standardmäßig aktiviert.
-  Lass die Einstellung eingeschaltet.
+- **Auto deploy:** Prüfe, dass es für die App und den vorgesehenen Branch aktiv ist.
+
+## Beide Wege prüfen
+
+1. Prüfe, dass das Ziel für Deployments validiert ist und die GitHub App das
+   Repository lesen kann. Richte Laufzeit-Secrets, persistente Volumes und
+   Datenbankzugriff vor dem Deployment ein. Sichere [App-Daten separat](05-operations.md#backups):
+   Ein Coolify-Backup enthält keine App-Daten.
+2. Stelle eine Test-App bereit. Öffne ihre URL und prüfe, dass DNS auf den
+   Deployment-Host zeigt und HTTPS gültig ist.
+3. Pushe eine sichtbare Änderung in den konfigurierten Branch. Prüfe den neuen
+   Eintrag unter **Deployments** und die aktualisierte Seite unter derselben URL.
 
 Weiter: [Betrieb](05-operations.md)

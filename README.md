@@ -67,12 +67,15 @@ flowchart LR
 
 1. **Builder and admin:** finish the [GitHub handoff](#start-here-get-github-ready-first) above.
 2. **Admin:** follow the rest of the [admin guide](docs/admin/README.md) to set up
-   the server and domain, install the GitHub App, and test repository access.
+   Coolify. Before buying or installing, [choose a host setup](docs/admin/01-server-and-coolify.md#choose-before-buying-or-installing):
+   one host where the admin adds every app, or separate management and deployment
+   hosts where an authorized builder can add apps. Then set up DNS, install the
+   GitHub App in the deployment team and test repository access.
 3. **Builder:** [connect Replit to the agreed GitHub owner](docs/builder/02-connect-replit-to-github.md),
    install the [Replit skill](replit-skill/README.md), and ask the Agent to
    prepare an app, then push it to GitHub.
-4. **Admin or builder:** add the app in Coolify, verify the first deployment, and
-   enable or confirm auto-deploy for the configured branch.
+4. **Whoever adds apps on your chosen path:** add the app in Coolify, verify
+   the first deployment, then push a change to test auto-deploy.
 5. Stuck? Ask your [ChatGPT coach](chatgpt/README.md) (set up alongside the builder's
    GitHub step) or use the builder guide's troubleshooting section.
 

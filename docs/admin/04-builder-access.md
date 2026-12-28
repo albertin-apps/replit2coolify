@@ -2,50 +2,74 @@
 
 [Deutsch](../de/admin/04-builder-access.md) · [Admin checklist](README.md)
 
-Decide who clicks **"add new app"** in Coolify. This choice only covers creating
-each app the first time; after that, pushes to the configured branch redeploy it
-if auto-deploy is enabled.
+Does the builder need to create new apps, or only update existing ones?
+Choose the [server setup](01-server-and-coolify.md) before inviting them.
+In either path, pushes to the configured branch redeploy an existing app
+when **Auto deploy** is enabled.
 
 ## Option A: admin adds each app (simplest for the builder)
 
-The builder messages you "new repo: `family-apps/recipes`" and you:
+On one host, the builder sends you the repository (`<org>/recipes`), branch
+and deploy notes. As the default-team admin:
 
-1. **Project → + New → Private Repository (with GitHub App)** → pick the repo.
+1. **Project → + New → Private Repository (with GitHub App)** → pick the repo
+   and the validated `localhost` target.
 2. Check the build settings (see the checklist below) and set the domain.
 3. Add any environment variables / secrets the builder sends you **through a private
    channel**, never in a chat that gets shared publicly.
-4. Deploy, then send the builder the link.
+4. Run the deployment checks below, then send the builder the link.
 
-Pros: the builder never sees Coolify. Cons: every new app waits for you.
+The builder doesn't need Coolify access. Every new app waits for you.
 If this becomes a chore, see [API automation](06-api-automation.md).
 
-## Option B: invite the builder as a Coolify team member
+## Option B: builder self-service on a separate deployment host
 
-1. In Coolify open **Teams → Members → Invite** and enter the builder's email.
-   Depending on your setup, Coolify either emails an invitation (requires email/SMTP set
-   up in Coolify settings) or shows an **invitation link** you can send yourself.
-   ⚠️ Verify the exact invite flow for your version.
-2. Choose a role. From the official roles page
-   (<https://coolify.io/docs/core/team/roles-and-permissions>):
-   - **Member** is read-only for team resources by default. You can grant access to
-     specific projects, environments or resources.
-   - **Admin** can deploy and operate resources, manage servers and credentials, and
-     invite Members/Admins.
-   - **Owner** additionally controls who else is an Owner.
-3. Recommended for a non-engineer:
-   - Create a dedicated **project** (for example `Family apps`) and give the builder a
-     **Member** role with access granted to that project, so they can create and deploy
-     apps there without touching servers or instance settings.
-     ⚠️ Verify that your Coolify version supports per-project access for Members and that
-     the granted level allows creating applications. If it doesn't, use a **separate team**
-     for the builder where they are Admin, with only the GitHub source and server
-     you've chosen to share.
-   - Avoid giving them Admin/Owner on your **default (root) team**. On self-hosted Coolify,
-     Admins/Owners of the default team can change instance-wide settings.
+1. Create a dedicated team and switch to it. A team owns its own resources;
+   it does not inherit the default team's server or Git credentials. Confirm the
+   team owns the [validated deployment server](01-server-and-coolify.md) and
+   configure its SSH credentials, [GitHub App source](03-github-app.md),
+   project and environment in that team.
+2. Invite the builder as a **Member** under **Teams → Members → Invite**.
+   **⚠️ Verify:** your release may send email (requires SMTP) or show an invite
+   link. Member access is read-only by default. For private GitHub App
+   self-service, grant **team-wide Write** in this dedicated team. It covers
+   environment Write, placement on the team's ordinary deployment server and
+   use of the team GitHub source. For deploy/redeploy actions, verify that
+   **Deploy** access is effective (Write includes Deploy in this release).
+   Write also lets the builder read team resource secrets; keep unrelated
+   workloads and credentials out of the team.
+3. Ask the builder to accept the invite, sign in with their own account and
+   switch to the named team. Have them confirm they can select the intended
+   environment, eligible server and private repo, then create a disposable app
+   and run the deployment checks below. Confirm that their Member account
+   cannot change instance settings or manage servers.
 
-Pros: the builder is fully self-service. Cons: one more account and UI to learn.
-The builder docs ([`docs/builder/`](../builder/README.md)) explain the Coolify steps in plain
-language.
+<details>
+<summary>⚠️ Verify: placement, first app and narrower access</summary>
+
+Tested on Coolify v4.7.13, 2026-12-28 (source review). Live builder UAT is pending.
+Recheck [placement](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ServerPolicy.php)
+and [credential use](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ResourceCreatePolicy.php)
+against your version.
+
+- `localhost` requires administrative placement permission. Project Write
+  does not make it eligible for a regular builder.
+- An ordinary server requires team-wide Write **or** Write on a resource
+  already on that server. Project Write alone does not open an empty server.
+  If team-wide Write is too broad, have the admin create the initial resources
+  and grant narrowly scoped access for operating them (including Deploy).
+  Even where placement is allowed, choosing a team GitHub App for a new
+  resource requires team-wide Write. Operating an existing app that retains
+  its source is different.
+- Keep builders out of **Owner/Admin** in the default (root) team; those
+  roles can administer the self-hosted instance. Admin in a separate team
+  avoids those instance powers but can still manage that team's servers and
+  credentials; it is not a limited app role.
+- Missing server? Check active team, ownership/registration, SSH and validation,
+  **Builds only**, then placement permissions. Don't promote the builder to fix
+  an empty list. See [builder troubleshooting](../builder/troubleshooting.md).
+
+</details>
 
 ## Build settings checklist (for whoever adds the app)
 
@@ -64,6 +88,17 @@ where these defaults work. Check that:
 - **Databases:** if the app used Replit's built-in database/Postgres, create a database in
   Coolify (**+ New → Database**) and set `DATABASE_URL`. Data migration is a separate,
   manual step.
-- **Auto deploy:** on by default with a GitHub App source. Leave it on.
+- **Auto deploy:** confirm it is enabled for the app and the intended branch.
+
+## Verify either path
+
+1. Confirm the intended target is validated for deployments and the GitHub
+   App can read the repository. Set runtime secrets, persistent volumes and
+   database access before deploying. Plan separate [workload backups](05-operations.md#backups):
+   backing up Coolify itself does not back up app data.
+2. Deploy a disposable app. Open its app URL and confirm DNS points at the
+   deployment host and HTTPS is valid.
+3. Push a visible change to the configured branch. Confirm a new entry under
+   **Deployments** and the updated page at the same URL.
 
 Next: [Operations](05-operations.md)

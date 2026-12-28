@@ -123,9 +123,25 @@ Bei beiden steht der wichtigste Teil normalerweise **ganz unten**. Kopiere
 die letzten 20–30 Zeilen ohne geheime Werte und gib sie dem Replit Agent
 oder dem Admin.
 
+### Kein Deployment-Server wird angezeigt
+
+**⚠️ Prüfen:** Wechsle mit deinem eigenen Konto zum Coolify-Team, das dir
+der Admin genannt hat. Fehlt der Server weiter, bitte den Admin, der Reihe
+nach Folgendes zu prüfen:
+
+1. **Falsches Team oder kein Server registriert:** Der Deployment-Server muss
+   dem vorgesehenen Team gehören. Ein neues Team erbt `localhost` nicht.
+2. **Server nicht nutzbar:** SSH-Erreichbarkeit und Validierung in Coolify prüfen.
+3. **Builds only:** Ein reiner Build-Server kann die App nicht betreiben.
+4. **Platzierung verweigert:** Bei einem Host nutzt der Admin `localhost`.
+   Bei einem separaten Host soll der Admin deine Member-Rechte und die Regeln
+   für die erste App im [Builder-Zugriff](../admin/04-builder-access.md) prüfen,
+   statt allein wegen der leeren Liste mehr Rechte zu vergeben.
+
 ### Mein Repository fehlt in Coolify
 
-Coolify hat keine Berechtigung für dieses Repository.
+Prüfe das aktive Team. Der Admin soll bestätigen, dass du dessen GitHub App
+auswählen kannst und dass die Installation das Repository lesen darf.
 
 - Wenn deine Apps in der **Organisation des Admins** liegen, prüfe, ob das
   Repository wirklich dort und nicht in deinem persönlichen Konto angelegt
@@ -177,7 +193,11 @@ Coolify hat keine Berechtigung für dieses Repository.
 
 ### Ich kann mich nicht bei Coolify anmelden
 
-Frage den Admin. Nur er kann Coolify-Konten zurücksetzen.
+**Durch Coolify-2FA ausgesperrt?** Probiere selbst einen gespeicherten
+Wiederherstellungscode. Hilft das nicht, bitte den Admin, die
+[Anleitung zur Kontowiederherstellung](../admin/07-reset-builder-2fa.md) zu nutzen.
+Sende niemandem dein Passwort oder einen Code. Beschreibe andere Anmeldefehler
+dem Admin, ohne geheime Werte weiterzugeben.
 
 ---
 

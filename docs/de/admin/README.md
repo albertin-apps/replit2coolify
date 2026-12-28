@@ -19,6 +19,10 @@ Alltag so aus: Der Builder arbeitet in Replit und pusht zu GitHub. Wenn
 
 ## Wer macht was?
 
+Kläre vor dem Kauf oder der Installation, ob der Builder Apps anlegen oder nur
+aktualisieren soll. Wähle [einen Host mit App-Einrichtung durch den Admin oder
+getrennte Hosts für den Builder](01-server-and-coolify.md#vor-dem-kauf-oder-der-installation-entscheiden).
+
 | Aufgabe | Admin | Builder |
 |---|---|---|
 | GitHub-Organisation vorbereiten und vereinbaren, wer private Repositorys anlegt | ✅ | ✅ (Einladung annehmen und Zugriff bestätigen) |
@@ -27,18 +31,19 @@ Alltag so aus: Der Builder arbeitet in Replit und pusht zu GitHub. Wenn
 | Coolify mit GitHub verbinden (GitHub App) | ✅ | |
 | Persönliches GitHub-Konto erstellen | bei Bedarf helfen | ✅ ([Builder-Schritt 1](../builder/01-create-github-account.md)) |
 | Replit-App für Coolify vorbereiten und zu GitHub pushen | | ✅ (mit dem [Replit-Skill](../../../replit-skill/README.de.md)) |
-| Jede neue App in Coolify anlegen | ✅ | ✅ nach Einladung; siehe [Builder-Zugriff](04-builder-access.md) |
+| Jede neue App in Coolify anlegen | Bei nur einem Host | Bei getrennten Hosts nach Prüfung von Team, Server, Quelle und Rechten |
 | App nach Änderungen erneut bereitstellen | automatisch, wenn aktiviert | in den konfigurierten Branch auf GitHub pushen |
 
 ## Checkliste
 
 0. [GitHub-Organisation und Übergabe an den Builder](00-github-organization.md): Repository-Eigentümer festlegen, Zugriff des Builders prüfen und mitteilen, wer Repositorys anlegt.
-1. [Server und Coolify-Installation](01-server-and-coolify.md): Voraussetzungen, Installation, Dashboard-Domain und HTTPS.
+1. [Server und Coolify-Installation](01-server-and-coolify.md): Serveraufbau wählen, installieren, HTTPS einrichten und Deployment-Ziel validieren.
 2. [DNS für Apps](02-dns.md): Wildcard (empfohlen) oder ein Eintrag pro App.
 3. [GitHub App und Repository-Zugriff](03-github-app.md): alle Repositorys, ausgewählte Repositorys oder eine gemeinsame GitHub-Organisation.
-4. [Builder-Zugriff](04-builder-access.md): den Builder zu Coolify einladen oder Coolify nur als Admin nutzen.
+4. [Builder-Zugriff](04-builder-access.md): Apps anlegen oder den Zugriff für den Builder einrichten; erstes Deployment und Push testen.
 5. [Betrieb](05-operations.md): Ressourcenlimits, Backups, Updates.
 6. *(Optional, für Fortgeschrittene)* [Neue Apps mit der Coolify-API anlegen](06-api-automation.md).
+7. *(Kontowiederherstellung)* [2FA für einen Builder zurücksetzen](07-reset-builder-2fa.md), wenn er sich nicht mehr anmelden kann.
 
 ## Wie diese Anleitung geprüft wurde
 
@@ -47,6 +52,9 @@ Die Anleitung wurde im Dezember 2026 mit der offiziellen Coolify-Dokumentation
 Menüs können je nach Version anders heißen oder an einer anderen Stelle stehen.
 Wenn du den Hinweis **⚠️ Prüfen** siehst, lies zuerst die verlinkte offizielle
 Dokumentation. Korrekturen sind willkommen.
+
+Team-, Server- und private Quellrechte: geprüft für Coolify v4.7.13 am
+2026-12-28 (Quellcode-Review). Der Live-Test mit einem Builder steht aus.
 
 Verwendete offizielle Dokumentation:
 

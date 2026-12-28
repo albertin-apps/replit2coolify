@@ -2,9 +2,10 @@
 
 [Deutsch](../de/builder/04-deploy-on-coolify.md) · [← Back to the overview](README.md)
 
-**Time needed:** about 15–30 minutes per app, including waiting for the first
-build. **Who does this:** you, **or the admin may do it for you.** If the admin
-prefers to do it, send them:
+**Time needed:** about 15–30 minutes per app, including the first build.
+**Who does this:** on one host, the admin adds each app on `localhost`.
+Follow the steps yourself only if the admin set up self-service on a
+separate deployment host. If the admin is adding the app, send them:
 
 - the full **GitHub repository name** (for example `your-org/recipe-finder`)
   and the **target branch**,
@@ -74,7 +75,8 @@ pushes to the configured branch trigger new deployments automatically.
 ## 1. Log in to Coolify
 
 1. Open the Coolify address in your browser (e.g. `https://coolify.example.com`).
-2. Log in with the email and password the admin gave you.
+2. Accept the invitation and sign in with your own account. Switch to the
+   Coolify team the admin named.
 
 **What you'll see:** the Coolify **dashboard**, with a menu on the left
 (**Dashboard**, **Projects**, **Servers**, and more).
@@ -82,16 +84,13 @@ pushes to the configured branch trigger new deployments automatically.
 **If the browser warns that the site isn't secure:** stop and tell the admin.
 Don't type your password into a page with a security warning.
 
-## 2. Open (or create) a project
+## 2. Open your team's project
 
 In Coolify, a **project** is just a folder that groups related apps.
 
 1. Click **Projects** in the left menu.
-2. Click an existing project the admin set up for you, **or** click
-   **+ Add** / **New Project** *(label may differ)*, give it a name (for
-   example `my-apps`) and click **Continue** or **Create**.
-3. Coolify may ask you to choose an **environment**, usually called
-   `production`. Click it.
+2. Open the project the admin set up and select the agreed **environment**,
+   such as `production`.
 
 ## 3. Add your app as a new resource
 
@@ -99,9 +98,12 @@ In Coolify, a **project** is just a folder that groups related apps.
 2. Under **Git Based**, choose **Private Repository (with GitHub App)**.
    - Choose **Public Repository** only if your repository is public (we
      recommend private).
+   - **⚠️ Verify:** when asked for a server, choose the deployment target the
+     admin named, not `localhost`. If it isn't listed, see [No deployment server](troubleshooting.md#no-deployment-server-is-listed).
 3. Choose the **GitHub App** the admin set up (there's probably only one).
 4. **Repository:** pick your app's repository from the list.
-   - **If it isn't listed,** Coolify hasn't been given access to it. See
+   - **If it isn't listed,** check the active team, source permissions and the
+     GitHub App's repository access. See
      [Troubleshooting](troubleshooting.md#my-repository-isnt-listed-in-coolify).
 5. **Branch:** the agreed branch you pushed to in step 2 (usually `main`).
 6. **Build Pack:** Coolify suggests **Nixpacks** by default. Change it to

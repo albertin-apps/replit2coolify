@@ -37,6 +37,13 @@ aktiviert ist und der GitHub-Webhook Coolify erreicht.
 
 ## GitHub App in Coolify erstellen
 
+Nutze für vom Admin angelegte `localhost`-Apps das Standardteam, für
+selbstständige Builder das eigene Builder-Team. Registriere die Quelle dort:
+Ein neues Team erbt weder GitHub Apps noch SSH-Zugangsdaten eines anderen Teams.
+**⚠️ Prüfen:** In v4.7.13 braucht ein Member teamweites **Write**, um für eine
+neue Ressource eine GitHub App des Teams zu wählen. Eine vorhandene App mit
+unveränderter Quelle zu aktualisieren ist etwas anderes. Siehe [Builder-Zugriff](04-builder-access.md).
+
 ### Den Dialog New GitHub App ausfüllen
 
 1. Öffne im Coolify-Team, das die Apps bereitstellen soll, **Sources → + Add → GitHub App**.
