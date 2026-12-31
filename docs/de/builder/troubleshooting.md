@@ -140,8 +140,10 @@ nach Folgendes zu prüfen:
 
 ### Mein Repository fehlt in Coolify
 
-Prüfe das aktive Team. Der Admin soll bestätigen, dass du dessen GitHub App
-auswählen kannst und dass die Installation das Repository lesen darf.
+**⚠️ Prüfen:** Bei einem neuen Repository klicke in der Auswahl auf **Refresh**,
+falls vorhanden. Sonst lade die Seite neu und öffne den GitHub-App-Assistenten
+erneut. Fehlt es weiterhin, prüfe das aktive Team und ob du seine GitHub App
+auswählen kannst. Lass den Admin bei Bedarf den Zugriff der Installation prüfen.
 
 - Wenn deine Apps in der **Organisation des Admins** liegen, prüfe, ob das
   Repository wirklich dort und nicht in deinem persönlichen Konto angelegt

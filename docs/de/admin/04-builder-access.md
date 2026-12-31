@@ -3,32 +3,21 @@
 [English](../../admin/04-builder-access.md) · [Admin-Checkliste](README.md)
 
 Muss der Builder neue Apps anlegen oder nur vorhandene aktualisieren?
-Wähle den [Serveraufbau](01-server-and-coolify.md) vor der Einladung. In beiden
-Fällen stellt Coolify bei aktiviertem **Auto deploy** eine vorhandene App nach
-einem Push in den konfigurierten Branch erneut bereit.
+Wähle den [Serveraufbau](01-server-and-coolify.md) vor der Einladung. Für
+selbstständige Builder empfehlen wir getrennte Hosts. Ein Host mit Einrichtung
+durch den Admin ist die Alternative. In beiden Fällen stellt Coolify bei
+aktiviertem **Auto deploy** die App nach einem Push in den konfigurierten
+Branch erneut bereit.
 
-## Option A: Der Admin legt jede App an (am einfachsten für den Builder)
-
-Bei einem Host schickt dir der Builder Repository (`<org>/recipes`), Branch
-und Deployment-Notizen. Als Admin des Standardteams:
-
-1. **Project → + New → Private Repository (with GitHub App)** → Repository und
-   das validierte Ziel `localhost` auswählen.
-2. Prüfe die Build-Einstellungen anhand der Checkliste unten und setze die Domain.
-3. Trage alle Umgebungsvariablen und Secrets ein, die dir der Builder über einen
-   **vertraulichen Kanal** schickt, niemals in einem öffentlich geteilten Chat.
-4. Führe die Deployment-Prüfungen unten durch und schick dem Builder den Link.
-
-Vorteil: Der Builder braucht keinen Coolify-Zugriff. Nachteil: Jede neue App
-wartet auf dich. Wird der Aufwand zu groß, siehe [API-Automatisierung](06-api-automation.md).
-
-## Option B: Der Builder legt Apps auf einem separaten Deployment-Host an
+## Empfohlen: Der Builder legt Apps auf einem separaten Deployment-Host an
 
 1. Lege ein eigenes Team an und wechsle dorthin. Ein Team besitzt seine
    Ressourcen selbst und erbt weder Server noch Git-Zugangsdaten des
    Standardteams. Prüfe, dass der [validierte Deployment-Server](01-server-and-coolify.md)
    dem Team gehört. Richte SSH-Zugangsdaten, [GitHub-App-Quelle](03-github-app.md),
-   Projekt und Umgebung in diesem Team ein.
+   Projekt und Umgebung in diesem Team ein. Nutze die Installation für
+   **All repositories** der eigenen Organisation. So brauchen neue private
+   Repositorys keine einzelne Freigabe pro App.
 2. Lade den Builder unter **Teams → Members → Invite** als **Member** ein.
    **⚠️ Prüfen:** Je nach Version gibt es eine E-Mail (SMTP erforderlich) oder
    einen Einladungslink. Member dürfen standardmäßig nur lesen. Damit der Builder
@@ -48,8 +37,8 @@ wartet auf dich. Wird der Aufwand zu groß, siehe [API-Automatisierung](06-api-a
 <details>
 <summary>⚠️ Prüfen: Serverauswahl, erste App und engere Berechtigungen</summary>
 
-Geprüft für Coolify v4.7.13 am 2026-12-28 (Quellcode-Review). Der Live-Test
-mit einem Builder steht aus. Gleiche [Serverauswahl](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ServerPolicy.php)
+Berechtigungen am 31.12.2026 im Quellcode von Coolify v4.7.13 geprüft.
+Gleiche [Serverauswahl](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ServerPolicy.php)
 und [Nutzung von Zugangsdaten](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ResourceCreatePolicy.php)
 mit deiner Version ab.
 
@@ -71,6 +60,21 @@ mit deiner Version ab.
   wegen einer leeren Liste mehr Rechte. Siehe [Fehlerhilfe](../builder/troubleshooting.md).
 
 </details>
+
+## Alternative: Der Admin legt jede App auf einem Host an
+
+Der Builder schickt dir Repository (`<org>/recipes`), Branch und
+Deployment-Notizen. Als Admin des Standardteams:
+
+1. **⚠️ Prüfen:** Wähle im Projekt **+ New → Git Repository (with GitHub App)**,
+   dann das validierte Ziel `localhost` und das Repository.
+2. Prüfe die Build-Einstellungen unten und setze die Domain.
+3. Trage Umgebungsvariablen und Secrets ein, die dir der Builder über einen
+   **vertraulichen Kanal** schickt, niemals in einem öffentlich geteilten Chat.
+4. Führe die Deployment-Prüfungen unten durch und schick dem Builder den Link.
+
+Der Builder braucht keinen Coolify-Zugriff. Jede neue App wartet auf den Admin.
+[API-Automatisierung](06-api-automation.md) ist optional und gibt dem Builder keinen selbstständigen Zugriff.
 
 ## Build-Checkliste (für die Person, die die App anlegt)
 
@@ -104,5 +108,19 @@ vorbereiten, dass diese Standardeinstellungen funktionieren. Prüfe Folgendes:
    Deployment-Host zeigt und HTTPS gültig ist.
 3. Pushe eine sichtbare Änderung in den konfigurierten Branch. Prüfe den neuen
    Eintrag unter **Deployments** und die aktualisierte Seite unter derselben URL.
+
+<details>
+<summary>Live-Test mit Builder: Coolify v4.7.13, 31.12.2026</summary>
+
+Der Builder legte ein privates Repository in der Organisation an. Nach
+Aktualisieren des GitHub-App-Assistenten erschien es in der Auswahl. Eine
+Test-App lief mit HTTPS auf einem separaten Deployment-Host. Ein GitHub-Push
+löste ein neues Deployment aus. Die geprüften Änderungen an Instanzeinstellungen
+und Serververwaltung waren dem Builder nicht erlaubt.
+
+**Für die erste echte App noch offen:** erster Push aus dem Replit-Git-Bereich,
+Vorbereitung mit dem Skill, Docker-Build und erstes Deployment.
+
+</details>
 
 Weiter: [Betrieb](05-operations.md)

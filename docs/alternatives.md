@@ -7,9 +7,10 @@ written with a **non-engineer builder** in mind. The kit's recommended setup com
 several of them; they aren't mutually exclusive.
 
 **Recommended combination:**
-Replit Agent skill (does the code changes) **+** shared GitHub organization with Coolify
-auto-deploy (no per-app permissions) **+** either the admin or the builder adds each app in
-Coolify. ChatGPT is an optional coach on top.
+The Replit Agent prepares the app. The builder creates a private repo in a
+dedicated GitHub organization and adds the app in Coolify on a separate
+deployment host. Coolify's GitHub App covers **All repositories** in the
+organization, so new apps need no per-app admin approval. ChatGPT is an optional coach.
 
 Facts below were checked against official Replit and Coolify docs in December 2026. Both
 products change quickly; re-check anything that matters to you.
@@ -57,7 +58,7 @@ instructions.
 - It can't click buttons in GitHub or Coolify for the builder. It can only explain what to
   click.
 - **It can't open apps you built directly in Replit**, or apps from other ChatGPT
-  conversations (Replit's "Current limitations", checked 2026-12-27). Creating an app
+  conversations (Replit's "Current limitations", checked 2026-12-31). Creating an app
   through it also publishes it on Replit. So it can't help with the builder's existing
   apps: open those in Replit and use the skill there.
 
@@ -135,10 +136,10 @@ See [GitHub App and repository access](admin/03-github-app.md) and Coolify's
 
 ---
 
-## 4. Admin handles everything in Coolify
+## 4. Alternative: admin adds apps on a single host
 
 **What it is:** the builder only works in Replit and GitHub. When a new repo is ready they
-send the admin a message, and the admin adds it in Coolify, sets the domain and secrets,
+send the admin a message, and the admin adds it on `localhost`, sets the domain and secrets,
 and replies with the link. Details: [admin step 4](admin/04-builder-access.md).
 
 | Pros | Cons |
@@ -147,8 +148,10 @@ and replies with the link. Details: [admin step 4](admin/04-builder-access.md).
 | Fewer accounts and permissions to manage | Secrets have to be passed to the admin privately |
 | The admin catches misconfigurations early | Doesn't scale if the builder makes apps very frequently |
 
-**Verdict:** best starting point. Switch to inviting the builder into Coolify later if
-they want independence.
+**Verdict:** choose this only if waiting for the admin on every new app is acceptable.
+An invitation doesn't make `localhost` eligible for regular members. For
+self-service, choose the [separate-host setup](admin/01-server-and-coolify.md)
+before installing.
 
 ---
 
@@ -218,8 +221,8 @@ least-privilege token, and the cloud browser for Coolify forms under supervision
 | Replit Agent skill | Replit Agent | Low (ask the Agent) | None | ✅ Core |
 | ChatGPT + Replit integration | Builder, coached | Low | None | ➕ Optional coach |
 | GitHub org + auto-deploy | Coolify (automatic) | Very low (push) | One-time | ✅ Yes |
-| Admin adds apps in Coolify | Admin | None | Per new app | ✅ To start |
-| Builder adds apps in Coolify | Builder | Medium | One-time invite | ➕ Later |
+| Builder adds apps on a separate host | Builder | Medium | Initial team, server and source setup | ✅ Recommended |
+| Admin adds apps on a single host | Admin | None | Per new app | Alternative |
 | Coolify API automation | Script/Action | Very low | High one-time + upkeep | ⚙️ Advanced only |
 | Skip GitHub | Builder/admin by hand | High | High | ❌ No |
 | Optional helper tools (section 7) | Builder, supervising a tool | Medium to high | Decision and setup | ⚙️ Decide first |

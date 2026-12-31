@@ -56,9 +56,9 @@ flowchart LR
 <details>
 <summary>Warum nicht direkt auf Replit hosten?</summary>
 
-Bei einem gemeinsamen Server musst du dich nur um einen Ort kümmern. Die
-Kosten sind planbar, und deine Apps sind nicht an eine einzelne Plattform
-gebunden. Replit bleibt deine Werkstatt.
+Auf einem Host unter eurer Kontrolle lassen sich die Hosting-Kosten besser
+planen. Deine Apps sind nicht an eine einzelne Plattform gebunden. Replit
+bleibt deine Werkstatt.
 
 </details>
 
@@ -71,17 +71,19 @@ gebunden. Replit bleibt deine Werkstatt.
 | GitHub-Organisation einrichten und verwalten, dich als Mitglied einladen und Repository-Zugriff bestätigen | **Admin** | Vor der Einrichtung von Coolify |
 | GitHub-Konto verifizieren, der Organisation beitreten und Zugriff prüfen | **Du** | Bevor du Replit öffnest |
 | ChatGPT-Coach einrichten (optional, empfohlen) | **Du** | Einmalig, parallel zu Schritt 1 |
-| Coolify-Server, Webadresse, HTTPS und GitHub-Verbindung einrichten | **Admin** | Einmalig, nach der GitHub-Einrichtung |
-| Replit-App mit GitHub verbinden | **Du** | Einmal pro App |
+| Coolify, separaten Deployment-Host, dein Team, Domains, HTTPS und GitHub App einrichten | **Admin** | Einmalig, nach der GitHub-Einrichtung |
+| Privates Repository anlegen und die Replit-App damit verbinden | **Du** | Einmal pro App |
 | App mit dem Replit Agent für Coolify vorbereiten | **Du** | Einmal pro App |
-| App in Coolify hinzufügen | **Du** *oder* der **Admin** | Einmal pro App |
+| App in Coolify hinzufügen | **Du** beim empfohlenen Weg | Einmal pro App |
 | Änderungen vornehmen und an GitHub senden | **Du** | Wann immer du möchtest |
 | App nach Änderungen erneut bereitstellen | **Automatisch** | Sobald die App hinzugefügt und Auto Deploy aktiviert ist |
 
-Bei einem Host legt der Admin jede App an. Nenne ihm Repository (`owner/repo`)
-und Branch. Du legst Apps nur selbst an, wenn der Admin dein Team und einen
-separaten Deployment-Host dafür eingerichtet hat. Ein Push zu GitHub legt keine
-Coolify-Ressource an.
+**Empfohlen: Apps selbst anlegen.** Nach der einmaligen Einrichtung legst du
+private Repositorys und Apps in deinem Coolify-Team auf dem separaten
+Deployment-Host an. Ein Push zu GitHub legt keine Coolify-Ressource an.
+
+**Alternative mit einem Host:** Der Admin legt jede App an. Nenne ihm
+Repository (`owner/repo`) und Branch.
 
 ---
 
@@ -104,8 +106,7 @@ ungefähr 10 bis 30 Minuten.
    Einmal pro App.
 3. [Die App für Coolify vorbereiten](03-make-app-coolify-ready.md).
    Einmal pro App, mit der Anleitungsdatei aus diesem Projekt.
-4. [Die App auf Coolify bereitstellen](04-deploy-on-coolify.md). Einmal pro
-   App, durch dich oder den Admin.
+4. [Die App auf Coolify bereitstellen](04-deploy-on-coolify.md). Einmal pro App.
 5. [Updates und neue Apps](05-updates-and-new-apps.md). Deine Routine für
    den Alltag.
 
@@ -169,11 +170,11 @@ dich ist.
       Organisationsmitgliedschaft. Kläre den genauen Owner und wer das
       Repository anlegt ([Schritt 1](01-create-github-account.md)).
 - [ ] Für Schritt 2 kannst du dich bei **Replit** anmelden.
-- [ ] Vor Schritt 4 bestätigt der Admin, dass Coolify bereit ist. Er gibt dir:
+- [ ] Vor Schritt 4 prüfst du, dass die einmalige Einrichtung steht. Der Admin nennt dir:
   - die **Coolify-Adresse**, beispielsweise `https://coolify.example.com`
     (deine Adresse ist eine andere),
-  - einen **Coolify-Zugang**, falls du selbst Apps hinzufügst, und
-  - die Bestätigung, dass Coolifys GitHub App dein Repository lesen kann.
+  - die **Coolify-Einladung**, dein Team, Projekt, Umgebung und Deployment-Host und
+  - die Bestätigung, dass Coolifys GitHub App **All repositories** der Organisation abdeckt.
 
 > **Halte Adressen und Passwörter privat.** Hier stehen erfundene Beispiele wie
 > `coolify.example.com` und `myapp.example.com`. Veröffentliche deine echte

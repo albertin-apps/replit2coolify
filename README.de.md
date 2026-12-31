@@ -12,8 +12,15 @@ eine erreichbare Website mit HTTPS.
 
 ## Hier starten: zuerst GitHub einrichten
 
-Für den empfohlenen automatisierten Ablauf klärt ihr die folgenden Punkte, bevor
-ihr mit der Einrichtung von Replit oder Coolify beginnt:
+**Empfohlen: Der Builder legt Repositorys und Apps selbst an.** Der Admin
+richtet Coolify auf einem Verwaltungsserver ein und registriert einen separaten
+Deployment-Host. Danach kann der Builder private Repositorys anlegen und neue
+Apps bereitstellen, ohne dass der Admin jede App freigibt.
+Wenn der Builder nur Änderungen pushen soll, ist
+[ein Host mit App-Einrichtung durch den Admin](docs/de/admin/01-server-and-coolify.md#vor-dem-kauf-oder-der-installation-entscheiden)
+eine Alternative.
+
+Klärt diese Punkte auf GitHub, bevor ihr Replit oder Coolify einrichtet:
 
 1. **Builder (du erstellst die Apps):** [Erstelle oder prüfe dein persönliches
    GitHub-Konto](docs/de/builder/01-create-github-account.md), sichere es mit
@@ -22,12 +29,14 @@ ihr mit der Einrichtung von Replit oder Coolify beginnt:
    damit er dich durch diesen und alle weiteren Builder-Schritte begleitet.
 2. **Admin (du betreibst den Server):** [Erstelle oder nutze eine eigene
    GitHub-Organisation](docs/de/admin/00-github-organization.md) für die Apps und
-   lade den Builder als Mitglied ein. Prüfe, ob er dort private Repositorys erstellen
-   darf. Falls nicht, lege das private Repository an und gib ihm Schreibzugriff.
+   lade den Builder als Mitglied ein. Erlaube Mitgliedern, private Repositorys
+   anzulegen. Installiere beim Verbinden von Coolify dessen GitHub App für
+   **All repositories** in dieser eigenen Organisation.
 3. **Gemeinsam:** Der Builder nimmt die Einladung an und prüft, ob die Organisation
-   unter **Your organizations** erscheint. Legt fest, wem die Repositorys gehören
-   und wer sie anlegt. Hat der Admin das Repository bereits erstellt, prüft ihr,
-   ob der Builder es mit dem vorgesehenen Konto öffnen kann und Schreibzugriff hat.
+   unter **Your organizations** erscheint. Prüft, dass der Builder beim Anlegen
+   eines privaten Repositorys die Organisation als **Owner** wählen kann.
+   Falls stattdessen der Admin die Repositorys anlegt, prüft den Schreibzugriff
+   auf das zugewiesene Repository.
 
 Eine Organisation ist Voraussetzung **für diesen empfohlenen Weg**, nicht für jedes
 Deployment. Wenn ihr ein persönliches Repository nutzt, klärt vorher, wem es gehört
@@ -38,7 +47,7 @@ und wie Coolify darauf zugreifen soll. Siehe
 
 | Rolle | Deine Aufgaben | Einstieg |
 |---|---|---|
-| **Builder:** Du erstellst Apps in Replit, auch ohne Programmiererfahrung. | GitHub-Konto einrichten und der Organisation beitreten, Replit mit GitHub verbinden, Apps vom Replit Agent vorbereiten lassen und Änderungen an GitHub senden. | [Anleitung für Builder](docs/de/builder/README.md) |
+| **Builder:** Du erstellst Apps in Replit, auch ohne Programmiererfahrung. | Private Repositorys anlegen, Apps vom Replit Agent vorbereiten lassen, in Coolify bereitstellen und Änderungen pushen. | [Anleitung für Builder](docs/de/builder/README.md) |
 | **Admin:** Du betreibst den Coolify-Server. | GitHub-Organisation und Zugriff einrichten, Coolify installieren, Domains und HTTPS konfigurieren und Coolify mit GitHub verbinden. | [Anleitung für Admins](docs/de/admin/README.md) |
 
 ## So funktioniert es
@@ -53,9 +62,8 @@ flowchart LR
 1. **Replit:** Du erstellst deine App wie gewohnt. Eine Anleitung für den Replit Agent,
    ein sogenannter **Skill**, passt die App so an, dass sie auch außerhalb von Replit
    läuft: mit passendem Port, Umgebungsvariablen und ohne Zugangsdaten im Code.
-2. **GitHub:** Du sendest den Code an ein GitHub-Repository. So hast du eine Kopie des
-   Codes samt Versionsverlauf, und Coolify weiß, wo es den Code findet.
-3. **Coolify:** Jemand legt jede App einmalig in Coolify an und prüft das erste
+2. **GitHub:** Das private Repository enthält Code und Versionsverlauf, keine App-Daten.
+3. **Coolify:** Der Builder legt die App an und prüft das erste
    Deployment. Ist die automatische Bereitstellung aktiviert, stellt Coolify die App
    bei Änderungen am eingestellten Branch erneut bereit.
 
@@ -74,13 +82,13 @@ flowchart LR
 1. **Builder und Admin:** Schließt zuerst die [GitHub-Einrichtung](#hier-starten-zuerst-github-einrichten) oben ab.
 2. **Admin:** Folge der restlichen [Admin-Anleitung](docs/de/admin/README.md), um
    Coolify einzurichten. [Wähle vor Kauf oder Installation den Serveraufbau](docs/de/admin/01-server-and-coolify.md#vor-dem-kauf-oder-der-installation-entscheiden):
-   einen Host, auf dem der Admin jede App anlegt, oder getrennte Verwaltungs-
-   und Deployment-Hosts, auf denen berechtigte Builder Apps anlegen können.
-   Richte dann DNS ein, installiere die GitHub App im Deployment-Team und teste den Zugriff.
+   getrennte Hosts für selbstständige Builder oder einen Host für Apps, die der
+   Admin anlegt. Richte DNS ein, konfiguriere die GitHub-App-Quelle im Team,
+   das die Apps bereitstellt, und teste den Repository-Zugriff.
 3. **Builder:** [Verbinde Replit mit dem vereinbarten GitHub-Konto oder der Organisation](docs/de/builder/02-connect-replit-to-github.md),
    installiere den [Replit-Skill](replit-skill/README.de.md), lass deine App vom Agent
    vorbereiten und sende sie dann an GitHub.
-4. **Wer beim gewählten Weg Apps anlegt:** Lege die App in Coolify an, prüfe
+4. **Builder (bei einem Host: Admin):** Lege die App in Coolify an, prüfe
    das erste Deployment und teste danach Auto Deploy mit einem Push.
 5. Du kommst nicht weiter? Frag deinen [ChatGPT-Coach](chatgpt/README.de.md)
    (parallel zum GitHub-Schritt des Builders eingerichtet) oder nutze die

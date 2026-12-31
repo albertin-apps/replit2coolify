@@ -7,15 +7,16 @@ Kläre den Repository-Eigentümer und bestätige den Zugriff des Builders in
 
 ## Vor dem Kauf oder der Installation entscheiden
 
-1. **Ein Host, der Admin legt Apps an.** Installiere Coolify und betreibe Apps
-   auf demselben Host (`localhost`). Der Admin legt jede App an und aktiviert
-   GitHub Auto Deploy. Der Builder pusht Änderungen und braucht weder ein
-   Coolify-Konto noch einen zweiten VPS.
-2. **Getrennte Hosts, der Builder legt Apps selbst an.** Das Dashboard läuft auf
-   einem Verwaltungsserver, die Apps auf einem separat registrierten Host
-   oder einer VM. Der Admin richtet Team, Deployment-Server und GitHub-Quelle ein.
+1. **Empfohlen: getrennte Hosts für selbstständige Builder.** Coolify läuft auf
+   einem Verwaltungsserver, Apps auf einem separat registrierten Host oder
+   einer VM. Der Admin richtet Team, Server und GitHub-Quelle einmalig ein.
    Ein eingeladener **Member** mit den [nötigen Rechten](04-builder-access.md)
-   kann dann Apps anlegen und bereitstellen.
+   kann danach neue Apps ohne Admin anlegen und bereitstellen.
+2. **Alternative: ein Host, der Admin legt Apps an.** Coolify und Apps laufen
+   auf `localhost`. Der Admin legt jede App an und aktiviert GitHub Auto Deploy.
+   Der Builder kann Änderungen pushen, ohne ein Coolify-Konto oder einen
+   zweiten VPS zu brauchen. **⚠️ Prüfen:** Reguläre Mitglieder können in
+   v4.7.13 keine Apps auf `localhost` anlegen. Eine Einladung ändert das nicht.
 
 <details>
 <summary>Sicherheit, Ressourcen und laufende Kosten</summary>
@@ -73,10 +74,10 @@ Nach der Installation:
 
 1. Öffne `http://<server-ip>:8000` und **erstelle sofort das erste Konto**.
    Wer sich zuerst registriert, wird Admin der Instanz.
-2. **Sichere `/data/coolify/source/.env`** an einem sicheren Ort außerhalb des
-   Servers. Die Datei enthält vertrauliche Werte wie `APP_KEY`, mit dem Coolify
-   Werte in seiner Datenbank verschlüsselt. Ohne die Datei kannst du ein Backup
-   nicht wiederherstellen.
+2. **Sichere `/data/coolify/source/.env`** verschlüsselt außerhalb des Servers.
+   Der enthaltene `APP_KEY` entschlüsselt Werte im passenden Backup der
+   Instanzdatenbank. Bewahre Schlüssel und Wiederherstellungszugänge getrennt
+   vom Datenbank-Backup auf. Secrets und Datenbank-Dumps gehören nie in Git.
 
 ## Domain und HTTPS für das Dashboard einrichten
 
@@ -94,22 +95,24 @@ sich zwischen Versionen geändert.
 
 ## Deployment-Ziel vorbereiten
 
-1. **Ein Host:** Nutze als Admin im Standardteam `localhost`. Prüfe, dass Coolify
-   den Host per SSH erreicht und dass er für Deployments validiert ist.
-2. **Getrennte Hosts:** Lege zuerst das vorgesehene Builder-Team an und wechsle
+1. **Getrennte Hosts (empfohlen):** Lege zuerst das vorgesehene Builder-Team an und wechsle
    dorthin. Registriere dort den Deployment-Host per SSH gemäß
    [Add a server](https://coolify.io/docs/core/infrastructure/servers/add-server).
    Prüfe den SSH-Zugriff vom Verwaltungsserver aus und validiere den Host in Coolify.
    **⚠️ Prüfen:** Die Validierung kann Software installieren oder Docker neu
    starten. Nutze einen frischen Host oder kläre vorher die Folgen für laufende Apps.
-3. Prüfe, dass das Ziel **Apps bereitstellen** kann und nicht **Builds only** ist.
+2. **Ein Host (Alternative):** Nutze als Admin im Standardteam `localhost`. Prüfe,
+   dass Coolify den Host per SSH erreicht und dass er für Deployments validiert ist.
+3. **⚠️ Prüfen (beide Wege):** Das Ziel muss **Apps bereitstellen** können und darf nicht **Builds only** sein.
    App-DNS zeigt auf den Deployment-Host, Dashboard-DNS auf den Verwaltungsserver
    (bei nur einem Host ist das derselbe Rechner).
 
 ## Vor dem nächsten Schritt
 
 - [ ] Das Dashboard ist unter `https://coolify.example.com` mit einem gültigen Zertifikat erreichbar.
-- [ ] `.env` ist außerhalb des Servers gesichert.
+- [ ] Verschlüsselte externe Backups für Coolifys Datenbank und App-Daten sind
+  eingeplant. Die passende `.env` und Wiederherstellungszugänge liegen getrennt.
+  Ein Konfigurations-Repository ist kein Backup. [Teste die Wiederherstellung aus dem externen Speicher](05-operations.md#backups).
 - [ ] Dein Admin-Konto ist mit einem starken Passwort geschützt (und mit 2FA, falls deine Version das unterstützt).
 
 Weiter: [DNS für Apps](02-dns.md)

@@ -20,24 +20,34 @@ keep the server healthy.
 
 ## Backups
 
-What to back up, from most to least important:
+1. **Back up the Coolify instance database** (projects, settings, sources).
+   **⚠️ Verify** the backup option in your version's instance settings.
+2. **Back up app databases and persistent volumes separately.** The instance
+   backup doesn't include them.
+3. **Keep encrypted copies off-host.** Store the matching `APP_KEY` from
+   `/data/coolify/source/.env` and the recovery credentials securely and
+   separately from the backup archive. Never put secrets or database dumps in Git.
+4. **Test a restore from off-host storage** to a separate recovery host. Use
+   the matching key and verify that Coolify can decrypt restored settings and
+   that you can recover app databases and volume contents independently.
 
-1. **`/data/coolify/source/.env`**: secrets needed to restore Coolify (see install page).
-2. **Application databases** created in Coolify: each database has a **Backups** tab with
-   scheduled backups, optionally to S3-compatible storage. Configure an off-server S3
-   destination (any S3-compatible provider) under the team's **S3 storages**.
-3. **Coolify's own database** (your projects, settings, sources): the instance settings
-   include a backup option for it. ⚠️ Verify location/name in your version.
-4. **Persistent volumes** used by apps (uploads etc.): not covered by database backups. Use
-   your server provider's snapshots or a volume backup tool.
+<details>
+<summary>Backup storage and recovery credentials</summary>
 
-The **code itself** is safe in GitHub, which is one of the main reasons this kit insists on
-GitHub as the middle step.
+**⚠️ Verify:** Coolify-managed databases offer scheduled backups under
+**Backups**, with an off-host S3-compatible destination under the team's
+**S3 storages**. For persistent volumes (uploads, for example), use a volume
+backup tool or export provider snapshots to encrypted off-host storage.
 
-Test a restore at least once. A backup you've never restored isn't proven to work.
+Keep an encrypted off-host copy of `.env` in restricted secret storage, along
+with access to the backup store, decryption keys and any SSH credentials
+needed for recovery. Confirm authorized admins can retrieve them if the
+original host is gone. See [Coolify's restore instructions](https://coolify.io/docs/core/backup-and-recovery/instance-restore).
 
-The Coolify instance backup does not include workload databases or persistent
-volumes. Back them up and test restoration separately.
+An infrastructure or configuration repository and the app source in GitHub
+help you rebuild, but neither backs up the Coolify database or app state.
+
+</details>
 
 ## Migrate an existing setup
 

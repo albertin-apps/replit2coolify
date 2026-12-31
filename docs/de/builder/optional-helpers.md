@@ -110,14 +110,15 @@ eine kurze Laufzeit, und lösche es, sobald du es nicht mehr brauchst.
 4. Die **Ausgabe** kannst du deinem Coach zeigen. Prüfe vorher, dass sie kein
    Token, Passwort oder private Daten enthält.
 
-### A4. Ein neues Repository anlegen (nur wenn dein Admin zustimmt)
+### A4. Ein privates Repository anlegen
 
-Zum Anlegen von Repositorys brauchst du ein **eigenes**, mächtigeres Token,
-also nur mit kurzer Laufzeit. Vielleicht legt dein Admin das Repository
-lieber für dich an.
+Nutze `gh` nur, wenn du das Repository lieber so statt im Browser oder im
+Git-Bereich anlegst. Dafür brauchst du ein **eigenes**, mächtigeres Token
+mit kurzer Laufzeit.
 
-1. Frag deinen Admin, ob Mitglieder in der Organisation Repositorys anlegen
-   dürfen und ob das neue Repository privat sein soll.
+1. Nutze die Organisation, in der du das Anlegen privater Repositorys in
+   [Schritt 1](01-create-github-account.md) bestätigt hast. Schränkt sie den
+   Token-Zugriff ein, nutze die GitHub-Website. `gh` umgeht keine Richtlinien.
 2. Erstelle ein zweites Fine-grained Token wie in A1, mit diesen Änderungen:
 
    | Feld | Wert |

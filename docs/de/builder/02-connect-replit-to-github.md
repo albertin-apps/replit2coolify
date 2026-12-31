@@ -10,10 +10,10 @@ genügen ein paar Klicks, um Änderungen zu senden (siehe
 ab. Halte den vereinbarten **Owner** (Organisation), den **Repository-Namen**
 und den **Branch** bereit.
 
-> **Replit-Bezeichnungen zuletzt geprüft:** 27.12.2026, anhand von
+> **Replit-Bezeichnungen zuletzt geprüft:** 31.12.2026, anhand von
 > [Replits Dokumentation zum Git pane](https://docs.replit.com/features/workspace-tools/git-interface).
-> Mit **⚠️ Prüfen** markierte Bezeichnungen stehen nicht in Replits
-> Dokumentation. Sieht dein Bildschirm anders aus, schicke deinem
+> **⚠️ Prüfen:** Abfragen und Beschriftungen können abweichen.
+> Sieht dein Bildschirm anders aus, schicke deinem
 > [ChatGPT-Coach](README.md#dein-chatgpt-coach-optional-empfohlen) einen
 > Screenshot (private Angaben verdeckt), statt zu raten.
 
@@ -66,8 +66,8 @@ fehlt die Schaltfläche manchmal.
 
 ## 2. Aus Replit bei GitHub anmelden (nur beim ersten Mal)
 
-1. Klicke im Git-Bereich auf die Schaltfläche zum Verbinden mit GitHub, etwa
-   **Connect to GitHub** *(⚠️ Prüfen)*.
+1. Wähle im Git-Bereich **Connect** und dann GitHub
+   *(⚠️ Prüfen: Auswahl des Anbieters)*.
 2. Ein GitHub-Fenster öffnet sich. Prüfe, ob dort das Konto aus Schritt 1
    angezeigt wird. Melde dich bei Bedarf an und bestätige 2FA. Wechsle das
    Konto vor der Freigabe, falls es nicht das richtige ist.
@@ -114,17 +114,16 @@ für Replit gibt Coolify keinen Zugriff und legt dort keine App an.
 
 ## 3. Repository auf GitHub erstellen oder verbinden
 
-**Wenn der Admin ein vorhandenes Repository zugewiesen hat:** Wähle im
-Git-Bereich die Option zum Verbinden eines vorhandenen Repositorys
-*(⚠️ Prüfen)* und gib die vereinbarte URL an, etwa
-`https://github.com/example-org/recipe-finder`. Lege kein zweites an. Zeigt
-der Git-Bereich bereits einen Repository-Link, prüfe ihn zuerst; frage den
-Admin, wenn er woandershin zeigt.
+Zeigt der Git-Bereich bereits einen Repository-Link, prüfe ihn zuerst.
+Wenn du oder der Admin das vorgesehene Repository schon angelegt habt,
+wähle **Connect Existing** und gib die URL an, etwa
+`https://github.com/example-org/recipe-finder`. Lege kein zweites an und
+pushe nicht zu einem unerwarteten Ziel.
 
-**Wenn du das Repository anlegst:**
+**Empfohlen: Lege ein privates Repository für deine App an.**
 
-1. Klicke im Git-Bereich auf die Schaltfläche zum Anlegen eines Repositorys
-   auf GitHub, etwa **Create Repository on GitHub** *(⚠️ Prüfen)*.
+1. Wähle im Git-Bereich **Create Remote**. Wähle GitHub, falls du gefragt
+   wirst *(⚠️ Prüfen: Auswahl des Anbieters)*.
 2. Fülle diese Felder aus:
    - **Owner:** genau die vereinbarte Organisation. Fehlt sie in der Liste,
      halte an und prüfe mit dem Admin Mitgliedschaft, Rechte und Replits
@@ -132,7 +131,9 @@ Admin, wenn er woandershin zeigt.
    - **Repository name:** kurz, kleingeschrieben, ohne Leerzeichen, etwa
      `recipe-finder`. Derselbe Name wie das Replit-Projekt hilft.
    - **Description:** optional.
-   - **Private:** **wähle Private.**
+   - **Sichtbarkeit:** **Wähle Private.** Kann Replit das Repository nicht
+     in der vereinbarten Organisation anlegen, erstelle es mit deinem
+     eigenen Konto privat auf GitHub und wähle in Replit **Connect Existing**.
 3. Bestätige mit der Schaltfläche zum Anlegen.
 
 **Was du siehst:** Der Git-Bereich zeigt einen Link zum neuen Repository,
@@ -146,11 +147,9 @@ Coolify beobachtet pro App ein Repository (und einen Branch), und der
 Git-Bereich von Replit verbindet ein Projekt mit einem Repository. Danach ist
 jedes Update nur noch Commit und Push ([Schritt 5](05-updates-and-new-apps.md)).
 
-Du musst nicht jedes Mal Berechtigungen anfragen, wenn der Admin die GitHub
-App von Coolify für **All repositories** der Organisation installiert hat.
-Dann sollten neue Repositories ohne weiteren Berechtigungsschritt in Coolify
-erscheinen (⚠️ Prüfen mit dem Admin; vielleicht hat er bewusst nur
-ausgewählte Repositories freigegeben). Die App in Coolify anzulegen
+Ist die Coolify GitHub App für **All repositories** in der eigenen
+Organisation installiert, brauchen neue Repositorys keine separate
+Coolify-Freigabe. Die App in Coolify selbst anzulegen
 ([Schritt 4](04-deploy-on-coolify.md)) bleibt ein eigener Schritt pro App.
 
 Andere Wege, etwa mehrere Apps in einem Repository oder vom Admin per Skript
@@ -166,13 +165,13 @@ kannst du es als *GitHub* lesen.
 
 „Pushen“ heißt: **eine Kopie deines neuesten Codes an GitHub senden**.
 
-1. Prüfe im Git-Bereich die geänderten Dateien und wähle nur die aus, die du
-   senden willst. Lass Passwörter, API-Schlüssel, `.env`-Dateien mit
-   Geheimnissen und private Daten weg.
-2. Schreibe ins **Nachrichtenfeld** eine kurze Notiz, zum Beispiel
-   `First version`.
-3. Klicke auf **Commit** *(⚠️ Prüfen)*. Verwende **Stage and commit all
-   changes** *(⚠️ Prüfen)* nur, wenn du jede geänderte Datei geprüft hast.
+1. Prüfe unter **Review Changes** die geänderten Dateien. Markiere mit **+**
+   nur die Dateien, die du senden willst. Lass Passwörter, API-Schlüssel,
+   `.env`-Dateien mit Geheimnissen und private Daten weg.
+2. Schreibe unter **Message** eine kurze Notiz, zum Beispiel `First version`.
+3. Klicke auf **Commit N staged changes**. `N` ist die Zahl der markierten
+   Dateien. Nutze **Stage and commit all changes** nur, wenn du jede
+   geänderte Datei geprüft hast.
 4. **Vor dem Klick auf Push** prüfst du, ob der Repository-Link das
    vereinbarte `owner/repo` nennt, das Repository **Private** ist und der
    Branch stimmt. Replit zeigt eventuell **Push branch as origin/main**

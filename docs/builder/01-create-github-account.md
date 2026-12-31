@@ -193,13 +193,11 @@ the intended account. Don't fall back to a personal repository by accident.
 
 ## 7. Check readiness before opening Replit
 
-Agree on the exact GitHub **Owner** (the organization's name), repository
-name and target branch with the admin. Decide who creates the private
-repository: the admin confirms either that you can create it in the
-organization, or that they will create or assign it and grant you **write**
-access. For an assigned repository, open its GitHub page and confirm access
-with the intended account. This is a readiness check only: you don't need
-to open Replit, create a test repository, or push anything.
+Agree on the GitHub **Owner** (the organization's name), repository name
+and target branch. On the recommended path, confirm that you can create
+**private** repositories there. If the admin creates them instead, open the
+assigned repository in GitHub and confirm **write** access. You don't need
+to open Replit, create a test repository, or push anything yet.
 
 ## Done? Check:
 
@@ -209,8 +207,8 @@ to open Replit, create a test repository, or push anything.
 - [ ] Your recovery codes are saved somewhere safe.
 - [ ] You accepted the invitation and see the expected organization under
       your profile picture → **Your organizations**.
-- [ ] You agreed on the exact owner, repository name, branch and who creates
-      the repository. The admin has confirmed creation rights or write access.
+- [ ] You know the owner, repository name and branch. You can create a private
+      repo there or, on the alternative path, write to the assigned repo.
 
 No coach yet? Now is a good time to
 [set up your ChatGPT coach](README.md#your-chatgpt-coach-optional-recommended)

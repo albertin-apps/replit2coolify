@@ -3,10 +3,15 @@
 [English](../../builder/04-deploy-on-coolify.md) · [← Zur Übersicht](README.md)
 
 **Zeitaufwand:** etwa 15–30 Minuten pro App, einschließlich Wartezeit
-beim ersten Build. **Wer macht das:** Bei einem Host legt der Admin jede App
-auf `localhost` an. Folge den Schritten selbst nur, wenn der Admin dafür
-einen separaten Deployment-Host eingerichtet hat. Wenn der Admin
-die Einrichtung übernimmt, nenne ihm:
+beim ersten Build.
+**Empfohlener Weg:** Folge den Schritten selbst in deinem Coolify-Team auf
+dem separaten Deployment-Host, den der Admin eingerichtet hat.
+
+<details>
+<summary>Alternative: Der Admin legt die App auf einem Host an</summary>
+
+Habt ihr einen Host gewählt, legt der Admin jede App auf `localhost` an.
+Nenne ihm:
 
 - den **vollständigen GitHub-Repository-Namen** (etwa
   `your-org/recipe-finder`) und den **Zielbranch**,
@@ -19,6 +24,8 @@ die Einrichtung übernimmt, nenne ihm:
 
 Sobald der Admin bestätigt, dass die App läuft und Auto Deploy funktioniert,
 geht es mit [Schritt 5](05-updates-and-new-apps.md) weiter.
+
+</details>
 
 ---
 
@@ -39,7 +46,7 @@ lösen Pushes auf den konfigurierten Branch automatisch Deployments aus,
 wenn **Auto Deploy** aktiviert ist.
 
 > **Zu den Schaltflächen:** Coolify wird oft aktualisiert. Die Namen
-> stammen aus der Coolify-Dokumentation und neueren Anleitungen. Suche
+> stammen aus der Coolify-Dokumentation und dem Quellcode von v4.7.13. Suche
 > nach der ähnlichsten Bezeichnung, falls sie abweichen. Coolifys eigene
 > Hilfe findest du unter <https://coolify.io/docs>.
 
@@ -100,22 +107,22 @@ Ein **Projekt** ist in Coolify ein Ordner für zusammengehörige Apps.
 
 ## 3. App als neue Ressource hinzufügen
 
-1. Klicke auf **+ New** oder **Add Resource** *(Bezeichnung kann abweichen)*.
-2. Wähle unter **Git Based** den Eintrag **Private Repository (with GitHub App)**.
-   - Wähle **Public Repository** nur, wenn dein Repository öffentlich ist
-     (empfohlen ist privat).
+1. **⚠️ Prüfen:** Klicke im Projekt auf **+ New** oder **Add Resource**.
+2. Wähle in v4.7.13 **Git Repository (with GitHub App)**.
+   **⚠️ Prüfen:** In anderen Versionen kann der Eintrag **Private Repository (with GitHub App)** heißen.
    - **⚠️ Prüfen:** Wähle bei der Serverabfrage das vom Admin genannte
      Deployment-Ziel, nicht `localhost`. Fehlt es, siehe
      [Kein Deployment-Server](troubleshooting.md#kein-deployment-server-wird-angezeigt).
 3. Wähle die **GitHub App** des Admins. Meist gibt es nur eine.
-4. **Repository:** Wähle das Repository der App aus der Liste.
-   - **Wenn es fehlt:** Prüfe aktives Team, Rechte für die Quelle und
-     Repository-Zugriff der GitHub App. Siehe
+4. **Repository:** Wähle das Repository der App, dann **Load repository**,
+   falls angezeigt (⚠️ Prüfen).
+   - **Wenn ein neues Repository fehlt:** Klicke in der Auswahl auf **Refresh**,
+     falls vorhanden (⚠️ Prüfen). Sonst lade die Seite neu und öffne den
+     GitHub-App-Assistenten erneut. Fehlt es weiterhin, siehe
      [Fehlerbehebung](troubleshooting.md#mein-repository-fehlt-in-coolify).
 5. **Branch:** der vereinbarte Branch, auf den du in Schritt 2 gepusht hast
    (meist `main`).
-6. **Build Pack:** Coolify schlägt standardmäßig **Nixpacks** vor. Stelle
-   stattdessen ein, was der Agent genannt hat:
+6. **Build Pack:** Wähle, was der Agent in `DEPLOY_NOTES.md` festgehalten hat:
    - **Dockerfile**, wenn die App eine Datei namens `Dockerfile` hat, oder
    - **Docker Compose** bei einer `docker-compose.yaml` (oder `.yml`).
 7. **Port / Ports Exposes:** Wenn Coolify jetzt danach fragt, trage den Port

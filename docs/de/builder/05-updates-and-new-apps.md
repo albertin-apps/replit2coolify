@@ -69,10 +69,8 @@ sollte deine Commit-Nachricht und einen Status wie **Finished** zeigen. Bei
 ## Eine ganz neue App starten
 
 Jede neue App braucht ihre eigene Einrichtung, aber mit der Zeit geht es
-schneller. Dazu gehört tatsächlich **ein neues privates Repository pro App**.
-Das ist ein einziges Formular im Git-Bereich von Replit
-([Schritt 2, Abschnitt 3](02-connect-replit-to-github.md#3-repository-auf-github-erstellen-oder-verbinden)),
-einmal pro App.
+schneller. Dazu gehört **ein neues privates Repository pro App**. Beim
+empfohlenen Weg legst du das Repository und die Coolify-App selbst an.
 
 <details>
 <summary>Warum jedes Mal ein neues Repository, und lässt sich das automatisieren?</summary>
@@ -81,38 +79,34 @@ Coolify stellt pro App ein Repository mit einem Branch bereit, und ein
 Replit-Projekt ist mit einem Repository verbunden. Ein Repository pro App
 sorgt dafür, dass Fehler oder Verlauf einer App keine andere betreffen.
 
-- **Keine neuen Berechtigungen jedes Mal:** Hat der Admin die GitHub App von
-  Coolify für **All repositories** der Organisation installiert, brauchen
-  neue Repositories keinen weiteren Berechtigungsschritt (⚠️ Prüfen mit dem
-  Admin).
-- **Der Admin kann es für dich anlegen** und dir die URL schicken; du
-  verbindest es dann in Schritt 2, statt es anzulegen.
+- **Keine einzelne Coolify-Freigabe pro App:** Die GitHub-App-Installation
+  deckt **All repositories** in der eigenen Organisation ab.
+- **Alternative:** Legt der Admin das Repository an, verbinde die URL aus
+  seiner Nachricht in Schritt 2, statt ein neues Repository anzulegen.
 - **Automatisierung** (Admin-Skript, Vorlagen, mehrere Apps in einem
   Repository) ist möglich, verursacht aber an anderer Stelle Aufwand. ChatGPT
   und Replits MCP-Server können das GitHub-Repository nicht für dich anlegen.
-  Wenn dein Admin zustimmt, legst du es mit einem `gh`-Befehl in Replits Shell
-  an; siehe
-  [Optionale Helfer](optional-helpers.md#a4-ein-neues-repository-anlegen-nur-wenn-dein-admin-zustimmt).
+  Statt des Git-Bereichs kannst du `gh` in Replits Shell nutzen. Siehe
+  [Optionale Helfer](optional-helpers.md#a4-ein-privates-repository-anlegen).
   Siehe auch [Alternativen](../alternatives.md#ein-repository-pro-app).
 
 </details>
 
 
-1. **Bevor du Replit öffnest**, prüfe das vorgesehene GitHub-Konto und die
-   Organisation. Vereinbare mit dem Admin das genaue `owner/repo`, den
-   Branch und wer das private Repository anlegt. Kläre das Erstellungsrecht
-   oder den Schreibzugriff ([Schritt 1](01-create-github-account.md)).
+1. **Bevor du Replit öffnest**, nutze dein verifiziertes GitHub-Konto, die
+   vereinbarte Organisation und den vorgesehenen Branch. Die Berechtigung
+   zum Anlegen privater Repositorys hast du in [Schritt 1](01-create-github-account.md) geprüft.
 2. **Baue in Replit** und erwähne gleich in der ersten Anfrage an den Agent,
    dass die App auf Coolify laufen wird
    ([Schritt 3, „Neue Apps“](03-make-app-coolify-ready.md#neue-apps-von-grund-auf)).
-3. **Verbinde Replit mit GitHub** und erstelle oder verbinde das
-   vereinbarte **private Repository** ([Schritt 2](02-connect-replit-to-github.md)).
-   Prüfe Replits Berechtigung und kontrolliere Owner und Branch vor dem Push.
-4. **Kläre mit dem Admin, ob Coolify bereit ist**, einschließlich der
-   Berechtigung der separaten Coolify GitHub App für das neue Repository.
-   Bei einem Host gib die Angaben an den Admin weiter. Hat er einen separaten
-   Deployment-Host für dein Team eingerichtet, [lege die App dort an](04-deploy-on-coolify.md).
-   Ein Push fügt die App nicht in Coolify hinzu.
+3. **Verbinde Replit mit GitHub** und erstelle ein **privates Repository**
+   in der Organisation oder verbinde ein vom Admin zugewiesenes Repo
+   ([Schritt 2](02-connect-replit-to-github.md)). Prüfe Replits Berechtigung
+   und kontrolliere Owner und Branch vor dem Push.
+4. **Lege die App in Coolify an**: in deinem Team auf dem separaten
+   Deployment-Host ([Schritt 4](04-deploy-on-coolify.md)). Ein Push fügt sie
+   nicht hinzu. Bei der Alternative mit einem Host schickst du Repository,
+   Branch und Deployment-Notizen an den Admin.
 
 Danach gilt die Update-Routine von oben.
 

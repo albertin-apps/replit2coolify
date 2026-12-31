@@ -199,14 +199,12 @@ Repository aus.
 
 ## 7. Vor dem Öffnen von Replit prüfen, ob alles bereit ist
 
-Vereinbare mit dem Admin den genauen GitHub-**Owner** (den Namen der
-Organisation), den Repository-Namen und den Zielbranch. Klärt, wer das
-private Repository anlegt: Der Admin bestätigt entweder, dass du ein
-Repository in der Organisation anlegen darfst, oder er legt es an bzw.
-weist es dir zu und gibt dir **Schreibzugriff**. Falls dir ein Repository
-zugewiesen wurde, öffne dessen GitHub-Seite und prüfe den Zugriff mit dem
-vorgesehenen Konto. Das ist nur eine Vorabprüfung: Du brauchst weder Replit
-zu öffnen noch ein Test-Repository anzulegen oder etwas zu pushen.
+Vereinbare den GitHub-**Owner** (den Namen der Organisation), den
+Repository-Namen und den Zielbranch. Prüfe beim empfohlenen Weg, dass du
+dort **private** Repositorys anlegen darfst. Legt stattdessen der Admin die
+Repositorys an, öffne das zugewiesene Repository in GitHub und prüfe deinen
+**Schreibzugriff**. Du brauchst noch weder Replit zu öffnen noch ein
+Test-Repository anzulegen oder etwas zu pushen.
 
 ## Fertig? Prüfe:
 
@@ -217,9 +215,8 @@ zu öffnen noch ein Test-Repository anzulegen oder etwas zu pushen.
 - [ ] Die Wiederherstellungscodes sind sicher aufbewahrt.
 - [ ] Du hast die Einladung angenommen und siehst die erwartete Organisation
       unter deinem Profilbild → **Your organizations**.
-- [ ] Owner, Repository-Name, Branch und die Zuständigkeit für das Anlegen
-      sind vereinbart. Der Admin hat das Erstellungsrecht oder den
-      Schreibzugriff bestätigt.
+- [ ] Du kennst Owner, Repository-Namen und Branch. Du darfst dort ein privates
+      Repository anlegen oder beim alternativen Weg ins zugewiesene Repository schreiben.
 
 Noch kein Coach? Jetzt ist ein guter Zeitpunkt, deinen
 [ChatGPT-Coach einzurichten](README.md#dein-chatgpt-coach-optional-empfohlen)

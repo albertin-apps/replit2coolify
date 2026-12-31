@@ -26,27 +26,36 @@ später nicht jedes neue Repository einzeln für Coolify freigeben.
    **People**, ob der Builder als aktiver **Member** geführt wird und die Einladung
    nicht mehr aussteht.
 
-## Festlegen, wer die privaten Repositorys anlegt
+## Anlegen privater Repositorys erlauben (empfohlen)
 
-- **Der Builder legt sie an:** Prüfe unter **Organization settings → Member privileges**,
-  ob Mitglieder **private** Repositorys anlegen dürfen. Prüfe gemeinsam mit dem
-  Builder, ob er mit seinem Konto beim Anlegen eines privaten Repositorys auf
-  GitHub die Organisation als **Owner** auswählen kann.
-- **Der Admin legt sie an:** Wenn die Organisationsrichtlinie Mitgliedern das
-  Anlegen privater Repositorys nicht erlaubt, lege für jede App ein privates
-  Repository an und gib dem Builder **Write**-Zugriff darauf, entweder direkt
-  oder über ein Team. Prüfe, ob der Builder gegebenenfalls eine weitere Einladung
-  angenommen hat und den gewünschten Zugriff hat. Gib ihm die Repository-URL,
-  damit er das vorhandene Repository mit Replit verbindet, statt ein neues
-  anzulegen. Mach den Builder nicht zum **Owner**, nur damit er Code pushen kann.
+1. Erlaube Mitgliedern unter **Organization settings → Member privileges**,
+   **private** Repositorys anzulegen. **⚠️ Prüfen:** Welche Optionen dein
+   GitHub-Tarif bietet, steht in der
+   [GitHub-Anleitung zum Anlegen von Repositorys](https://docs.github.com/de/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization).
+2. Lass den Builder mit seinem eigenen Konto prüfen, dass er beim Anlegen
+   eines Repositorys die Organisation als **Owner** und **Private** wählen kann.
+3. Installiere die Coolify GitHub App in [Schritt 3](03-github-app.md) für
+   **All repositories** in dieser eigenen Organisation. So sind auch neue
+   private Repositorys ohne einzelne Admin-Freigabe pro App verfügbar.
+
+<details>
+<summary>Alternative: Der Admin legt private Repositorys an</summary>
+
+Erlaubt die Organisationsrichtlinie Mitgliedern nicht, private Repositorys
+anzulegen, erstelle pro App eines. Gib dem Builder **Write**-Zugriff, direkt
+oder über ein Team. Prüfe, dass er eine eventuelle weitere Einladung angenommen
+hat, und schick ihm die URL zum Verbinden in Replit. Mach ihn nicht zum **Owner**,
+nur damit er pushen kann. Bei dieser Alternative braucht jedes neue Repository
+den Admin.
+
+</details>
 
 ## Angaben an den Builder weitergeben
 
 Nenne dem Builder den genauen Namen der Organisation, die er als **Owner**
-auswählen soll (zum Beispiel `family-apps`), wer die privaten Repositorys anlegt
-und die URL jedes bereits angelegten Repositorys. Zum Beispiel: „Wähle
-`family-apps` als Eigentümer. Ich lege die privaten Repositorys an. Verbinde
-deine erste App mit `https://github.com/family-apps/recipes`.“
+auswählen soll. Zum Beispiel: „Wähle `family-apps` als Eigentümer und lege
+für deine erste App das private Repository `recipes` an.“ Wenn stattdessen
+du die Repositorys anlegst, schick ihm die URL des zugewiesenen Repositorys.
 
 In diesem Schritt prüfst du nur die GitHub-Mitgliedschaft und die
 Repository-Berechtigungen. Wenn der Builder

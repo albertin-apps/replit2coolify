@@ -2,10 +2,9 @@
 
 [English](../../admin/06-api-automation.md) · [Admin-Checkliste](README.md)
 
-> **Optional.** Überspringe diese Seite, solange das manuelle Anlegen von Apps
-> keinen großen Aufwand macht. Mit der [gemeinsamen Organisation](00-github-organization.md),
-> die du in [Schritt 3](03-github-app.md) verbindest, dauert es von Hand etwa
-> zwei Minuten pro App.
+> **Optionale Admin-Automatisierung.** Beim empfohlenen [Builder-Zugriff](04-builder-access.md)
+> nutzt der Builder das Dashboard und braucht keinen API-Token. API-Aufrufe
+> brauchen zusätzlich Token-Rechte und umgehen die Rechte des Kontos nicht.
 > Die Beispiele sind **Vorlagen zum Anpassen, keine fertig getestete Lösung**.
 > Gleiche jede Anfrage zuerst mit dem API-Abschnitt der offiziellen
 > Dokumentation ab (<https://coolify.io/docs>).
@@ -30,9 +29,11 @@ Offizielle Dokumentation zum Endpunkt zum Anlegen einer Anwendung:
    (in manchen Versionen gibt es dafür einen Schalter auf Instanzebene).
    ⚠️ Prüfe, wo er in deiner Version zu finden ist.
 2. Öffne **Keys & Tokens → API tokens** und erstelle einen Token.
-   - Das Anlegen von Anwendungen erfordert **Team-Admin-Rechte**. Erstelle den
-     Token als **Admin** oder **Owner** des Teams und gib ihm die Berechtigung
-     **write** (zusätzlich **deploy**, wenn das Skript auch Deployments auslöst).
+   - **⚠️ Prüfen (Quellcode v4.7.13):** Der Endpunkt für private GitHub-App-Repos
+     braucht einen Token mit **write** (für Deployments auch **deploy**).
+     Das Konto hinter dem Token braucht weiterhin Write in der Umgebung,
+     das Platzierungsrecht auf dem Server und teamweites Write für die
+     GitHub-Quelle. Für `localhost` gilt weiterhin das Admin-Platzierungsrecht.
    - Verwende **root** nicht für Automatisierungen. Vergib nur die nötigen Rechte.
    - Beschränke den Token auf das Team, dem das Projekt gehört.
 3. Speichere den Token ausschließlich in einem Secret-Speicher (zum Beispiel als

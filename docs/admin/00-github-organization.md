@@ -23,27 +23,34 @@ avoids approving each new repository for Coolify later.
 3. Ask the builder to accept while signed in to that account. In **People**,
    verify that the builder is an active **Member**, not just a pending invite.
 
-## Decide who creates the private repositories
+## Enable private repository creation (recommended)
 
-- **Builder creates them:** In **Organization settings → Member privileges**,
-  check whether members can create **private** repositories. Confirm with the
-  builder, signed in as themselves, that the organization is available as
-  **Owner** when creating a private repo on GitHub.
-- **Admin creates them:** If organization policy doesn't allow members to create
-  private repositories, provision a private repository for each app and give
-  the builder **Write** access to that repository, directly or through a team.
-  Confirm the builder has accepted any additional invitation and has that
-  access. Give them the repository URL so they can connect the existing repo
-  rather than trying to create it from Replit. Don't make the builder an
-  **Owner** just to let them push code.
+1. In **Organization settings → Member privileges**, allow members to create
+   **private** repositories. **⚠️ Verify** the options for your GitHub plan in the
+   [repository creation settings guide](https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization).
+2. Have the builder confirm from their own account that the organization is
+   available as **Owner** and **Private** is available when creating a repository.
+3. In [step 3](03-github-app.md), install the Coolify GitHub App for
+   **All repositories** in this dedicated organization. This includes new
+   private repositories without a separate admin approval for each app.
+
+<details>
+<summary>Alternative: the admin creates private repositories</summary>
+
+If organization policy doesn't let members create private repositories,
+provision one per app. Give the builder **Write** access directly or through a
+team, confirm they've accepted any additional invitation, and send them the
+repository URL to connect in Replit. Don't make them an **Owner** just to let
+them push. This alternative requires admin work for each new repository.
+
+</details>
 
 ## Share the handoff
 
-Tell the builder the exact organization name to look for as **Owner** (for
-example `family-apps`), who creates each private repository, and the URL of any
-repo you've already created. For example: “Use `family-apps` as the owner. I'll
-create the private repos; connect to `https://github.com/family-apps/recipes`
-for your first app.”
+Tell the builder the exact organization name to look for as **Owner**. For
+example: “Use `family-apps` as the owner and create a private `recipes`
+repository for your first app.” If you're creating repositories for the
+builder instead, send the URL of the assigned repository.
 
 This step checks GitHub membership and repository permissions only. When the
 builder [later authorizes Replit](../builder/02-connect-replit-to-github.md),
