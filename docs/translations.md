@@ -23,6 +23,9 @@ paths and service UI labels aligned. Both languages use the same
 [Replit skill](../replit-skill/coolify-ready/SKILL.md). When it changes, check both
 setup pages in the same PR. Keep both coach instruction files under 5,000 characters
 (count with `wc -m`), because they must fit ChatGPT's project **Instructions** field.
+When the coach instructions or reference change, update the **Kit version** date at
+the top of both reference files, so builders can tell whether their uploaded copy is
+current.
 
 ## Übersetzungspflege
 
@@ -38,3 +41,6 @@ und Menübezeichnungen müssen übereinstimmen. Beide Fassungen verwenden densel
 beide Einrichtungsseiten im selben PR. Beide Coach-Anweisungen bleiben unter 5.000
 Zeichen (mit `wc -m` zählen), damit sie in das Feld **Instructions** des
 ChatGPT-Projekts passen.
+Ändern sich die Coach-Anweisungen oder die Referenz, aktualisiere das Datum
+**Kit-Stand** oben in beiden Referenzdateien, damit Builder erkennen, ob ihre
+hochgeladene Kopie aktuell ist.

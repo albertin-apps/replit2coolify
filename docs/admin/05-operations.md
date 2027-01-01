@@ -71,6 +71,21 @@ Keep the old environment intact until the replacement is verified.
   ⚠️ Verify available channels.
 - Optionally enable server metrics (Sentinel) to see CPU/RAM per server.
 
+## AI usage: who pays, and per-app keys
+
+Replit's built-in AI ("Replit managed") is billed to the Replit account and
+doesn't work on Coolify. Apps with AI features need their own provider key
+([builder guide](../builder/ai-providers.md)).
+
+- Agree who pays for each app's AI usage: the builder's own API account, or a
+  shared one you manage. A ChatGPT, Claude or Grok chat subscription doesn't
+  cover API usage.
+- Use one key per app, with a spending limit or budget at the provider, so you
+  can see each app's costs and revoke one key without affecting others.
+- Keys live only in Coolify's environment variables and Replit Secrets. If you
+  hold the provider account, enter the key in Coolify yourself rather than
+  receiving it in chat.
+
 ## Security basics
 
 - Use SSH keys, disable password SSH login, and keep a firewall that only allows 22/80/443.

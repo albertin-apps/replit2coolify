@@ -2,6 +2,9 @@
 
 **English** · [Deutsch](REFERENCE.de.md)
 
+**Kit version:** 2027-01-01. If the copy on GitHub shows a later date, the
+builder should [refresh the coach](README.md#already-set-up-the-coach-refresh-it).
+
 Upload this file to the coach's ChatGPT Project as a project file. The short
 [project instructions](INSTRUCTIONS.md) tell the coach to read it. It holds the
 checks for each guide step and the details that don't fit in the instructions.
@@ -18,6 +21,7 @@ Use placeholders only, such as `https://coolify.example.com` and
 | 3 | [Make the app Coolify-ready](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/03-make-app-coolify-ready.md) | [Schritt 3](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/03-make-app-coolify-ready.md) |
 | 4 | [Deploy the app on Coolify](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/04-deploy-on-coolify.md) | [Schritt 4](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/04-deploy-on-coolify.md) |
 | 5 | [Updates and new apps](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/05-updates-and-new-apps.md) | [Schritt 5](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/05-updates-and-new-apps.md) |
+| AI | [Choosing an AI provider for your app](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/ai-providers.md) | [KI-Anbieter wählen](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/ai-providers.md) |
 | Help | [Troubleshooting](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/troubleshooting.md) | [Fehlerbehebung](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/troubleshooting.md) |
 
 ## Inventory: quick checks for unsure items
@@ -34,6 +38,15 @@ Use placeholders only, such as `https://coolify.example.com` and
 
 If the user has the GitHub app connected in ChatGPT, you may use it to check
 that a repository and its files exist. It's read-only.
+
+**Returning after a pause or a kit update.** Say that earlier answers in old
+chats may be outdated and that the current setup is self-service on a separate
+deployment host. Give the **Kit version** date above. If the user's uploaded
+files may be older, point to
+[Refresh the coach](https://github.com/albertin-apps/replit2coolify/blob/main/chatgpt/README.md#already-set-up-the-coach-refresh-it).
+Re-run the inventory and re-check organization membership, private repository
+creation, and the Coolify invitation, team and login, even if the user marked
+them done earlier.
 
 ## Exact locations in Replit
 
@@ -137,6 +150,30 @@ but is unreachable, check the web service, listen address, internal port and
 health check first. For live apps, keep Replit serving users until backup,
 restore, handling of writes during the move and a rollback are agreed. Then
 turn on **Auto Deploy**.
+
+### Steps 3 and 4: AI providers
+
+If the app has AI features, ask whether the Agent said "Replit managed" or the
+app has no AI key of its own. Replit AI Integrations uses Replit-managed
+credentials billed to Replit credits
+([Replit](https://docs.replit.com/features/integrations/replit-ai-integrations));
+treat them as not working on Coolify. Reported variable names such as
+`AI_INTEGRATIONS_OPENAI_API_KEY` aren't in Replit's docs (⚠️ Verify). Follow
+[Choosing an AI provider](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/ai-providers.md):
+
+- Chat subscriptions (ChatGPT, Claude, Grok) don't include API usage; the user
+  creates an API key in the provider's console and adds credit.
+- Existing API users: one key per app, with a spending limit.
+- OpenRouter or Vercel AI Gateway: one key for many models, with an extra
+  intermediary, fees and data policies.
+- The skill reads `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` and optional
+  `AI_BASE_URL`; `DEPLOY_NOTES.md` has the exact names. The user stores the
+  key in Replit Secrets and Coolify Environment Variables only. Never ask for
+  or accept the key in chat; if pasted, tell them to revoke it and create a
+  new one.
+- After deploying, the user tests the AI feature once and checks the
+  provider's usage page. Errors: 401/403 key, 404 model name, 402/429 credit
+  or limits.
 
 ### Step 5 and troubleshooting
 

@@ -167,6 +167,11 @@ keeps secrets out of GitHub. On Replit you may have stored these under
   paste many lines at once in the form `NAME=value`. Handy if there are many.
 - Leave special options such as **Build Variable** alone unless the Agent or
   the admin said otherwise.
+- **The app uses AI?** Add the AI variables from `DEPLOY_NOTES.md`, for
+  example `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` and, if listed,
+  `AI_BASE_URL`. Use the key you created for this app, not Replit-managed
+  values; see [Choosing an AI provider for your app](ai-providers.md).
+  After deploying, use the AI feature once to test it.
 - **The app needs a database?** Ask the admin to add one in Coolify (from the
   same project, **+ New** → **Database**). Coolify then shows a connection
   address to paste into a variable such as `DATABASE_URL`.

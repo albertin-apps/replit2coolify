@@ -17,11 +17,20 @@ the one-time technical setup and helps with anything server-related.
 Replit's built-in AI assistant. You describe what you want in plain words and
 it writes or changes the app's code.
 
+### AI gateway
+
+A service that forwards your app's AI requests to many models from different
+companies with one key, for example OpenRouter or Vercel AI Gateway. It adds
+another company, with its own fees and data rules, between your app and the
+model. See [Choosing an AI provider for your app](ai-providers.md).
+
 ### API key
 
 A secret password that lets your app use another company's service (for
 example an AI or payments service). Treat it like a bank PIN: never put it in
-code or share it publicly.
+code or share it publicly. For AI, create one key per app in the provider's
+console; a ChatGPT, Claude or Grok chat subscription doesn't include one. See
+[Choosing an AI provider for your app](ai-providers.md).
 
 ### Auto deploy
 

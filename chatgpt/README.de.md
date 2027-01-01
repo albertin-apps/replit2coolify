@@ -42,8 +42,41 @@ Minuten und erfordert ein ChatGPT-Konto.
    überspringt sie. Öffne für jede App einen eigenen Chat. Du kannst
    `DEPLOY_NOTES.md` teilen, nachdem du private Angaben entfernt hast.
 
+## Coach schon eingerichtet? So aktualisierst du ihn
+
+Projektdateien und Anweisungen aktualisieren sich nicht von selbst, und alte
+Chats behalten den alten Stand. Wenn du den Coach schon eingerichtet hast und
+besonders wenn du pausiert hast, während sich die Coolify-Einrichtung geändert
+hat, aktualisiere ihn, bevor du weitermachst. Vergleiche die Zeile
+**Kit-Stand** oben in [REFERENCE.de.md](REFERENCE.de.md) auf GitHub: Zeigt
+deine hochgeladene Kopie ein älteres Datum, aktualisiere.
+
+1. Öffne in ChatGPT dein bestehendes Projekt `Replit to Coolify coach`.
+2. Öffne **⋯ → Project settings → Instructions**, lösche den gesamten alten
+   Text und füge die aktuelle [INSTRUCTIONS.de.md](INSTRUCTIONS.de.md)
+   (Englisch: [INSTRUCTIONS.md](INSTRUCTIONS.md)) ein. Speichere.
+3. Lösche in den Projektdateien die alte `REFERENCE.de.md` und alle früher
+   hochgeladenen Anleitungsseiten. Lade dann die aktuelle
+   [REFERENCE.de.md](REFERENCE.de.md) (Englisch: [REFERENCE.md](REFERENCE.md))
+   hoch und, falls du sie nutzt, die aktuellen
+   [Seiten der Builder-Anleitung](../docs/de/builder/README.md). Behalte keine
+   alten und neuen Kopien nebeneinander; sonst liest der Coach womöglich die
+   veraltete.
+4. Starte im Projekt einen **neuen Chat**, zum Beispiel mit: **„Das Kit wurde
+   aktualisiert. Ich habe bei Schritt [Nummer] aufgehört. Prüfe, was ich schon
+   erledigt habe, und mach dort weiter.“** Der Coach geht seine Checkliste der
+   erledigten Schritte neu durch und sagt dir, welche früheren Hinweise
+   veraltet sein können.
+5. Nach einer Pause? Prüfe die Teile der Einrichtung, die sich geändert haben:
+   dass du noch Mitglied der GitHub-Organisation des Admins bist, dass du dort
+   private Repositorys anlegen kannst
+   ([Schritt 1](../docs/de/builder/01-create-github-account.md)) und dass du
+   dich bei Coolify anmelden und in dein Team wechseln kannst
+   ([Schritt 4](../docs/de/builder/04-deploy-on-coolify.md#1-bei-coolify-anmelden)).
+   Wenn etwas nicht klappt, frag den Admin, statt es zu umgehen.
+
 <details>
-<summary>Warum die Anweisungen aufgeteilt sind und wie du die Dateien aktuell hältst</summary>
+<summary>Warum die Anweisungen aufgeteilt sind</summary>
 
 Die frühere einzelne Anweisungsdatei hatte rund 10.000 Zeichen und passte
 laut Rückmeldung von Buildern nicht in das Feld **Instructions**. OpenAI
@@ -53,10 +86,8 @@ die ausführliche Referenz liegt in einer Projektdatei. Projekte erlauben
 5 Dateien bei Free, 25 bei Go und Plus und 40 bei Pro und Business-Tarifen
 ([OpenAI-Dateilimits](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)).
 
-Projektdateien aktualisieren sich nicht von selbst. Wenn sich dieses Kit
-ändert, ersetze die Anweisungen und lade `REFERENCE.de.md` neu hoch. Der
-Coach kann auch Links zur Anleitung auf GitHub folgen, das klappt aber nicht
-immer zuverlässig.
+Der Coach kann auch Links zur Anleitung auf GitHub folgen. Das klappt aber
+nicht immer zuverlässig und ersetzt nicht das Aktualisieren der Dateien.
 
 </details>
 

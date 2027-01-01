@@ -104,6 +104,30 @@ Das ist das häufigste Problem. Meist liegt es an einem dieser Punkte:
 Zeige dem Agent das Ende des Coolify-Protokolls (siehe unten) und bitte ihn,
 diese drei Möglichkeiten zu prüfen.
 
+### KI-Funktionen gehen nach dem Umzug nicht mehr
+
+Die KI-Funktionen der App liefen auf Replit, scheitern aber auf Coolify oder
+nach einem Schlüsselwechsel.
+
+1. **Nutzt die App noch Replits eingebaute KI?** Von Replit verwalteter
+   KI-Zugang funktioniert außerhalb von Replit nicht. Stelle auf deinen
+   eigenen Schlüssel um:
+   [Einen KI-Anbieter für deine App wählen](ai-providers.md).
+2. **Fehlen Variablen oder sind sie falsch geschrieben?** Vergleiche Coolifys
+   **Environment Variables** mit den KI-Namen in `DEPLOY_NOTES.md` (etwa
+   `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL`) und stelle neu
+   bereit.
+3. **Prüfe das Anwendungsprotokoll** auf den Fehlertext:
+   - „unauthorized“, „invalid API key“ oder Status 401/403: falscher oder
+     gelöschter Schlüssel oder ein Schlüssel eines anderen Anbieters als in
+     `AI_PROVIDER`.
+   - „model not found“ oder 404: `AI_MODEL` gibt es bei diesem Anbieter oder
+     Gateway nicht; kopiere den genauen Namen aus dessen Modellliste.
+   - „insufficient credit“, „quota“ oder Status 402/429: Guthaben aufladen
+     oder das Ausgabenlimit in der Konsole des Anbieters erhöhen.
+4. Kommst du nicht weiter? Füge den bereinigten Fehler (ohne Schlüssel) in den
+   Replit Agent ein.
+
 ---
 
 ## Bereitstellung auf Coolify

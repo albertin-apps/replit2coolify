@@ -9,6 +9,10 @@ After the skill runs, use `DEPLOY_NOTES.md` to
 separate deployment host. On the single-host alternative, send the repository,
 branch and notes to the admin instead.
 
+If the app uses Replit's built-in AI ("Replit managed"), the skill switches it
+to your own provider key and asks which provider to use. Choose one first with
+[Choosing an AI provider for your app](../docs/builder/ai-providers.md).
+
 If you're following the kit's recommended automated workflow for the first time, finish
 the [GitHub handoff](../README.md#start-here-get-github-ready-first) before starting in Replit.
 

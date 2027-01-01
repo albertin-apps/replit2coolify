@@ -21,7 +21,10 @@ möchtest, und er schreibt oder ändert den Code.
 
 Ein geheimes Passwort, mit dem deine App einen anderen Dienst nutzen kann,
 etwa einen KI- oder Zahlungsdienst. Behandle es wie deine Bank-PIN: Schreibe
-es nie in den Code und teile es nicht öffentlich.
+es nie in den Code und teile es nicht öffentlich. Für KI legst du in der
+Konsole des Anbieters einen Schlüssel pro App an; ein Chat-Abo für ChatGPT,
+Claude oder Grok enthält keinen. Siehe
+[Einen KI-Anbieter für deine App wählen](ai-providers.md).
 
 ### Auto Deploy
 
@@ -107,6 +110,14 @@ von Replits Schreibberechtigung auf GitHub getrennt.
 Das Schloss in der Browser-Adressleiste zeigt an, dass die Verbindung
 verschlüsselt ist. Wenn eine Domain auf den Server zeigt, holt Coolify das
 Zertifikat automatisch.
+
+### KI-Gateway
+
+Ein Dienst, der die KI-Anfragen deiner App mit einem Schlüssel an viele
+Modelle verschiedener Unternehmen weiterleitet, etwa OpenRouter oder Vercel
+AI Gateway. Damit steht ein weiteres Unternehmen mit eigenen Gebühren und
+Datenregeln zwischen deiner App und dem Modell. Siehe
+[Einen KI-Anbieter für deine App wählen](ai-providers.md).
 
 ### Log
 

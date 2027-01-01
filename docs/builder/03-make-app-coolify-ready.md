@@ -35,7 +35,9 @@ build and run your app, the app needs a few small changes, for example:
   written into the code, and
 - **Replit-only features** (such as Replit's built-in database, file storage or
   login) may need swapping for standard alternatives, because they only work
-  while the app runs on Replit.
+  while the app runs on Replit. The same goes for Replit's built-in AI
+  ("Replit managed"): see
+  [Choosing an AI provider for your app](ai-providers.md).
 
 You don't have to make these changes yourself. The skill explains them to the
 Agent, so the Agent can do the work and tell you what it changed. Its exact
@@ -148,6 +150,10 @@ admin) will need these details in step 4:
       into a chat or note that others can see.)
 - [ ] **Database or file storage:** does the app need one? If so, the admin
       may need to help set it up in Coolify.
+- [ ] **AI features:** if the app uses AI, which provider and model, and the
+      AI variable names (for example `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`).
+      If the Agent mentions "Replit managed" AI, follow
+      [Choosing an AI provider for your app](ai-providers.md) before pushing.
 
 ### Check the app still works on Replit
 
