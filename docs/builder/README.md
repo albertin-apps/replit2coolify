@@ -112,6 +112,8 @@ Help pages:
 
 - [Troubleshooting](troubleshooting.md): what to do when something goes wrong.
 - [Glossary](glossary.md): plain-language meanings of the technical words.
+- [Choosing an AI provider for your app](ai-providers.md): for apps with AI
+  features, because Replit's built-in AI doesn't work on Coolify.
 - [ChatGPT coach](../../chatgpt/README.md): optional, set up alongside step 1,
   then used throughout the guide.
 - [Optional helpers](optional-helpers.md): checking repositories with `gh` in
@@ -137,6 +139,11 @@ need it, but it helps if you're new to GitHub.
   reference file, and start a new chat for each app.
 - **Picks up where you left off:** at the start of each chat, the coach asks
   which steps you've already done and skips them.
+- **Returning after a pause?** If you set up the coach earlier, first
+  [refresh it](../../chatgpt/README.md#already-set-up-the-coach-refresh-it):
+  replace its instructions and files with the current ones and start a new
+  chat. The setup has changed, so re-check your organization membership,
+  private repository creation and Coolify team login too.
 - **Where it helps:** look for **💬 Ask your ChatGPT coach** boxes on each
   step. Each one has an example message you can copy and adapt.
 - **What it can't do:** it can't click, sign in, or change settings in GitHub

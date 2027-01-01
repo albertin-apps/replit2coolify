@@ -13,6 +13,11 @@ Nutze danach `DEPLOY_NOTES.md`, um
 auf dem separaten Deployment-Host deines Teams. Bei der Alternative mit
 einem Host schickst du Repository, Branch und Notizen stattdessen an den Admin.
 
+Nutzt die App Replits eingebaute KI („Replit managed“), stellt der Skill sie
+auf deinen eigenen Anbieter-Schlüssel um und fragt, welchen Anbieter du nutzen
+willst. Wähle ihn vorher mit
+[Einen KI-Anbieter für deine App wählen](../docs/de/builder/ai-providers.md).
+
 Wenn du dem empfohlenen automatisierten Ablauf zum ersten Mal folgst, schließe
 die [GitHub-Einrichtung](../README.de.md#hier-starten-zuerst-github-einrichten) ab,
 bevor du in Replit loslegst.

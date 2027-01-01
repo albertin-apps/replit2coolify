@@ -84,6 +84,22 @@ Lass die alte Umgebung bestehen, bis die neue geprüft ist.
 - Optional: Aktiviere Servermetriken (Sentinel), um CPU- und RAM-Nutzung pro
   Server zu sehen.
 
+## KI-Nutzung: Wer zahlt, und Schlüssel pro App
+
+Replits eingebaute KI („Replit managed“) wird über das Replit-Konto abgerechnet
+und funktioniert auf Coolify nicht. Apps mit KI-Funktionen brauchen einen
+eigenen Anbieter-Schlüssel ([Builder-Anleitung](../builder/ai-providers.md)).
+
+- Vereinbart, wer die KI-Nutzung jeder App bezahlt: das eigene API-Konto des
+  Builders oder ein gemeinsames Konto, das du verwaltest. Ein Chat-Abo für
+  ChatGPT, Claude oder Grok deckt keine API-Nutzung ab.
+- Nutze einen Schlüssel pro App mit Ausgabenlimit oder Budget beim Anbieter.
+  So siehst du die Kosten jeder App und kannst einen Schlüssel widerrufen,
+  ohne andere zu stören.
+- Schlüssel liegen nur in Coolifys Umgebungsvariablen und in Replit Secrets.
+  Gehört dir das Anbieterkonto, trage den Schlüssel selbst in Coolify ein,
+  statt ihn per Chat zu erhalten.
+
 ## Grundlegende Sicherheitsmaßnahmen
 
 - Verwende SSH-Schlüssel, deaktiviere die SSH-Anmeldung per Passwort und

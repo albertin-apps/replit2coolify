@@ -214,6 +214,28 @@ least-privilege token, and the cloud browser for Coolify forms under supervision
 
 ---
 
+## 8. AI features: Replit-managed AI or your own provider
+
+Apps with AI features built on a paid Replit plan often use **Replit AI
+Integrations**: Replit holds the provider credentials and bills usage to Replit
+credits ([Replit](https://docs.replit.com/features/integrations/replit-ai-integrations)).
+That access doesn't come along to Coolify. Replit's docs don't say how the app
+receives those credentials or that they work elsewhere (⚠️ Verify), so the kit
+treats them as Replit-only.
+
+| Option | Good for | Trade-offs |
+|---|---|---|
+| **Direct provider API** (OpenAI, Anthropic, xAI) | Most apps; one provider the builder already knows | Separate API account and billing from chat subscriptions; one key per app with a spending limit |
+| **AI gateway** (OpenRouter, Vercel AI Gateway) | Trying or switching models, several providers behind one key | Extra intermediary with its own account, fees and data policies |
+| **Keep Replit AI Integrations** | Apps that stay hosted on Replit | Not usable on Coolify |
+
+The [coolify-ready skill](../replit-skill/coolify-ready/SKILL.md) replaces
+Replit-managed AI with provider settings read from environment variables,
+keeping Replit **Run** working with a key in Replit Secrets. Builder guidance:
+[Choosing an AI provider for your app](builder/ai-providers.md).
+
+---
+
 ## Quick comparison
 
 | Approach | Who does the work | Builder skill needed | Admin effort | Recommended? |

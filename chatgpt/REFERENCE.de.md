@@ -2,6 +2,9 @@
 
 [English](REFERENCE.md) · **Deutsch**
 
+**Kit-Stand:** 2027-01-01. Zeigt die Kopie auf GitHub ein neueres Datum,
+sollte der Builder [den Coach aktualisieren](README.de.md#coach-schon-eingerichtet-so-aktualisierst-du-ihn).
+
 Lade diese Datei als Projektdatei in das ChatGPT-Projekt des Coaches hoch. Die
 kurzen [Projektanweisungen](INSTRUCTIONS.de.md) sagen dem Coach, dass er sie
 lesen soll. Sie enthält die Prüfpunkte für jeden Schritt der Anleitung und
@@ -18,6 +21,7 @@ die Details, die nicht in die Anweisungen passen. Verwende nur Platzhalter wie
 | 3 | [Die App für Coolify vorbereiten](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/03-make-app-coolify-ready.md) | [Step 3](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/03-make-app-coolify-ready.md) |
 | 4 | [Die App auf Coolify bereitstellen](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/04-deploy-on-coolify.md) | [Step 4](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/04-deploy-on-coolify.md) |
 | 5 | [Updates und neue Apps](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/05-updates-and-new-apps.md) | [Step 5](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/05-updates-and-new-apps.md) |
+| KI | [KI-Anbieter wählen](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/ai-providers.md) | [Choosing an AI provider for your app](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/ai-providers.md) |
 | Hilfe | [Fehlerbehebung](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/troubleshooting.md) | [Troubleshooting](https://github.com/albertin-apps/replit2coolify/blob/main/docs/builder/troubleshooting.md) |
 
 ## Stand erfassen: Schnelltests für unsichere Punkte
@@ -34,6 +38,15 @@ die Details, die nicht in die Anweisungen passen. Verwende nur Platzhalter wie
 
 Hat die Person die GitHub-App in ChatGPT verbunden, kannst du damit prüfen, ob
 ein Repository und seine Dateien vorhanden sind. Sie kann nur lesen.
+
+**Rückkehr nach einer Pause oder einem Kit-Update.** Sag, dass frühere
+Antworten in alten Chats veraltet sein können und die aktuelle Einrichtung
+Selbstbedienung auf einem separaten Deployment-Host ist. Nenne das Datum
+**Kit-Stand** oben. Können die hochgeladenen Dateien älter sein, verweise auf
+[Coach aktualisieren](https://github.com/albertin-apps/replit2coolify/blob/main/chatgpt/README.de.md#coach-schon-eingerichtet-so-aktualisierst-du-ihn).
+Erfasse den Stand neu und prüfe Mitgliedschaft in der Organisation, das
+Anlegen privater Repositorys sowie Coolify-Einladung, Team und Login erneut,
+auch wenn die Person sie früher als erledigt markiert hat.
 
 ## Genaue Orte in Replit
 
@@ -140,6 +153,31 @@ Webdienst, Listen-Adresse, internen Port und Health Check prüfen. Bei Apps im
 Betrieb bedient Replit weiter die Nutzer, bis Backup, Wiederherstellung,
 Umgang mit Schreibzugriffen während des Umzugs und ein Rückweg vereinbart sind.
 Dann **Auto Deploy** einschalten.
+
+### Schritte 3 und 4: KI-Anbieter
+
+Hat die App KI-Funktionen, frag, ob der Agent „Replit managed“ geschrieben hat
+oder die App keinen eigenen KI-Schlüssel hat. Replit AI Integrations nutzt von
+Replit verwaltete Zugangsdaten, abgerechnet über Replit-Credits
+([Replit](https://docs.replit.com/features/integrations/replit-ai-integrations));
+behandle sie als auf Coolify nicht funktionsfähig. Berichtete Variablennamen wie
+`AI_INTEGRATIONS_OPENAI_API_KEY` stehen nicht in Replits Dokumentation
+(⚠️ Prüfen). Folge
+[KI-Anbieter wählen](https://github.com/albertin-apps/replit2coolify/blob/main/docs/de/builder/ai-providers.md):
+
+- Chat-Abos (ChatGPT, Claude, Grok) enthalten keine API-Nutzung; die Person
+  legt in der Konsole des Anbieters einen API-Schlüssel an und lädt Guthaben auf.
+- Bestehende API-Konten: ein Schlüssel pro App, mit Ausgabenlimit.
+- OpenRouter oder Vercel AI Gateway: ein Schlüssel für viele Modelle, mit
+  zusätzlichem Vermittler, Gebühren und Datenregeln.
+- Der Skill liest `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` und optional
+  `AI_BASE_URL`; die genauen Namen stehen in `DEPLOY_NOTES.md`. Die Person
+  speichert den Schlüssel nur in Replit Secrets und Coolifys Environment
+  Variables. Frag nie nach dem Schlüssel und nimm ihn nicht im Chat an; wurde
+  er eingefügt, soll sie ihn widerrufen und einen neuen anlegen.
+- Nach dem Deployment testet die Person die KI-Funktion einmal und prüft die
+  Nutzungsseite des Anbieters. Fehler: 401/403 Schlüssel, 404 Modellname,
+  402/429 Guthaben oder Limits.
 
 ### Schritt 5 und Fehlerbehebung
 

@@ -36,7 +36,9 @@ ausführen kann, braucht sie ein paar Anpassungen:
   Einstellungen kommen, nicht im Code stehen.
 - **Replit-exklusive Funktionen** (zum Beispiel integrierte Datenbank,
   Dateispeicher oder Anmeldung) müssen eventuell durch Standardlösungen
-  ersetzt werden, weil sie nur auf Replit funktionieren.
+  ersetzt werden, weil sie nur auf Replit funktionieren. Das gilt auch für
+  Replits eingebaute KI („Replit managed“): siehe
+  [Einen KI-Anbieter für deine App wählen](ai-providers.md).
 
 Du musst den Code nicht selbst ändern. Der Skill erklärt dem Agent die
 Anpassungen, damit er sie vornimmt und dir sagt, was er geändert hat. Seine
@@ -154,6 +156,10 @@ Schritt 4 brauchst du oder der Admin:
       in einen Chat oder eine Notiz ein, die andere sehen können.)
 - [ ] **Datenbank oder Dateispeicher:** Braucht die App etwas davon?
       Falls ja, kann der Admin bei der Einrichtung in Coolify helfen.
+- [ ] **KI-Funktionen:** Wenn die App KI nutzt: welcher Anbieter und welches
+      Modell, und die Namen der KI-Variablen (etwa `AI_PROVIDER`,
+      `AI_API_KEY`, `AI_MODEL`). Erwähnt der Agent „Replit managed“, folge vor
+      dem Push [Einen KI-Anbieter für deine App wählen](ai-providers.md).
 
 ### Prüfen, ob die App auf Replit noch funktioniert
 

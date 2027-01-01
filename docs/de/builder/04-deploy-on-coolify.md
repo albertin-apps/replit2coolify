@@ -178,6 +178,12 @@ Code bleiben Geheimnisse aus GitHub heraus. In Replit stehen sie oft unter
   Zeilen im Format `NAME=value` auf einmal einfügen.
 - Lasse Sonderoptionen wie **Build Variable** unverändert, sofern der
   Agent oder der Admin nichts anderes sagt.
+- **Nutzt die App KI?** Trage die KI-Variablen aus `DEPLOY_NOTES.md` ein,
+  etwa `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` und, falls aufgeführt,
+  `AI_BASE_URL`. Nimm den Schlüssel, den du für diese App angelegt hast,
+  keine von Replit verwalteten Werte; siehe
+  [Einen KI-Anbieter für deine App wählen](ai-providers.md). Teste die
+  KI-Funktion nach dem Deployment einmal.
 - **Braucht die App eine Datenbank?** Bitte den Admin, im selben Coolify-
   Projekt über **+ New** → **Database** eine hinzuzufügen. Coolify zeigt
   die Verbindungsadresse, die du zum Beispiel in `DATABASE_URL` einträgst.

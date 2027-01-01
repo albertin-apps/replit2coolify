@@ -213,6 +213,27 @@ Aufsicht.
 | **Playwright oder Chrome-Remote-Debugging** | Ein Programm steuert einen echten Browser. | Braucht eine lokale Einrichtung, die Nicht-Entwickler nicht betreiben sollten. Ein Programm mit Zugriff auf einen angemeldeten Browser kann alles, was das Konto kann, und gespeicherter Browserzustand kann zum Nachahmen des Kontos genutzt werden ([Playwright](https://playwright.dev/docs/auth)). Nicht empfohlen. |
 | **Replit-MCP-Server** ([Replit](https://docs.replit.com/platforms/mcp-server)) | In MCP-Clients wie Codex oder Claude Code Replit-Apps finden, ansehen, ändern und veröffentlichen, die du bearbeiten darfst; die Änderungen macht der Replit Agent. | Berührt weder GitHub noch Coolify. „Publish“ bedeutet Hosting bei Replit, nicht Coolify. Die Replit-App in ChatGPT ist auf Apps aus demselben Chat beschränkt ([Replit in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)). Eigene MCP-Server in ChatGPT sind für Business, Enterprise und Edu dokumentiert ([OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)); ⚠️ Prüfe das für deinen Tarif. |
 
+## 8. KI-Funktionen: von Replit verwaltete KI oder eigener Anbieter
+
+Apps mit KI-Funktionen aus einem bezahlten Replit-Tarif nutzen oft **Replit AI
+Integrations**: Replit verwaltet die Zugangsdaten des Anbieters und rechnet die
+Nutzung über Replit-Credits ab
+([Replit](https://docs.replit.com/features/integrations/replit-ai-integrations)).
+Dieser Zugang kommt nicht mit zu Coolify. Replits Dokumentation sagt weder, wie
+die App diese Zugangsdaten erhält, noch dass sie anderswo funktionieren
+(⚠️ Prüfen). Das Kit behandelt sie daher als Replit-exklusiv.
+
+| Option | Geeignet für | Nachteile |
+|---|---|---|
+| **API des Anbieters direkt** (OpenAI, Anthropic, xAI) | Die meisten Apps; ein Anbieter, den der Builder schon kennt | API-Konto und Abrechnung getrennt vom Chat-Abo; ein Schlüssel pro App mit Ausgabenlimit |
+| **KI-Gateway** (OpenRouter, Vercel AI Gateway) | Modelle ausprobieren oder wechseln, mehrere Anbieter mit einem Schlüssel | Zusätzlicher Vermittler mit eigenem Konto, Gebühren und Datenregeln |
+| **Replit AI Integrations behalten** | Apps, die auf Replit gehostet bleiben | Auf Coolify nicht nutzbar |
+
+Der [Skill coolify-ready](../../replit-skill/coolify-ready/SKILL.md) ersetzt von
+Replit verwaltete KI durch Anbieter-Einstellungen aus Umgebungsvariablen. Replits
+**Run** funktioniert weiter mit einem Schlüssel in Replit Secrets. Anleitung für
+Builder: [Einen KI-Anbieter für deine App wählen](builder/ai-providers.md).
+
 ## Vergleich auf einen Blick
 
 | Ansatz | Wer übernimmt es? | Aufwand für den Builder | Aufwand für den Admin | Empfehlung |

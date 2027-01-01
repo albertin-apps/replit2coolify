@@ -100,6 +100,26 @@ This is the most common problem, and usually one of these:
 Copy the end of the Coolify log (see below) into the Agent and ask it to
 check these three things.
 
+### AI features stopped working after moving
+
+The app's AI features worked on Replit but fail on Coolify, or stopped after
+you switched keys.
+
+1. **Still using Replit's built-in AI?** Replit-managed AI access doesn't work
+   outside Replit. Switch to your own key:
+   [Choosing an AI provider for your app](ai-providers.md).
+2. **Variables missing or misspelled?** Compare Coolify's **Environment
+   Variables** with the AI names in `DEPLOY_NOTES.md` (for example
+   `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL`), then redeploy.
+3. **Check the application log** for the error text:
+   - "unauthorized", "invalid API key" or status 401/403: wrong or deleted
+     key, or a key from a different provider than `AI_PROVIDER`.
+   - "model not found" or 404: `AI_MODEL` isn't available from that provider
+     or gateway; copy the exact name from its model list.
+   - "insufficient credit", "quota" or status 402/429: add credit or raise the
+     spending limit in the provider's console.
+4. Still stuck? Paste the cleaned-up error (no keys) into the Replit Agent.
+
 ---
 
 ## Deploying on Coolify

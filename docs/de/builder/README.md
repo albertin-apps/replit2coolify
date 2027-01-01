@@ -114,6 +114,8 @@ Hilfeseiten:
 
 - [Fehlerbehebung](troubleshooting.md): Was tun, wenn etwas schiefläuft?
 - [Glossar](glossary.md): Technische Begriffe einfach erklärt.
+- [Einen KI-Anbieter für deine App wählen](ai-providers.md): für Apps mit
+  KI-Funktionen, weil Replits eingebaute KI auf Coolify nicht funktioniert.
 - [ChatGPT-Coach](../../../chatgpt/README.de.md): Optional, parallel zu
   Schritt 1 einrichten und dann in der ganzen Anleitung nutzen.
 - [Optionale Helfer](optional-helpers.md): Repositorys mit `gh` in Replit
@@ -141,6 +143,12 @@ dich ist.
   Coach-Referenz als Datei hochladen und für jede App einen neuen Chat starten.
 - **Macht dort weiter, wo du warst:** Zu Beginn jedes Chats fragt der Coach,
   welche Schritte du schon erledigt hast, und überspringt sie.
+- **Nach einer Pause zurück?** Hast du den Coach schon früher eingerichtet,
+  [aktualisiere ihn](../../../chatgpt/README.de.md#coach-schon-eingerichtet-so-aktualisierst-du-ihn)
+  zuerst: Ersetze Anweisungen und Dateien durch die aktuellen und starte einen
+  neuen Chat. Die Einrichtung hat sich geändert, prüfe daher auch deine
+  Mitgliedschaft in der Organisation, das Anlegen privater Repositorys und den
+  Login in dein Coolify-Team.
 - **Wo er hilft:** Achte auf die Kästen **💬 Frag deinen ChatGPT-Coach** in
   den einzelnen Schritten. Jeder enthält eine Beispielnachricht zum Kopieren
   und Anpassen.
