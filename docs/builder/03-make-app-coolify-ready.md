@@ -8,7 +8,7 @@ the very start (see the end of this page).
 
 ---
 
-> **Replit labels last checked:** 2026-12-27, against
+> **Replit labels last checked:** 2026-12-31, against
 > [Replit's Agent Skills docs](https://docs.replit.com/features/agent/skills).
 > If your screen differs, send your
 > [ChatGPT coach](README.md#your-chatgpt-coach-optional-recommended) a

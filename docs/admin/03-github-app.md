@@ -20,7 +20,7 @@ That determines where you install the GitHub App.
 
 | Option | How it works | GitHub App access for each new repo | Good for |
 |---|---|---|---|
-| **1. Shared GitHub organization (recommended)** | Install the GitHub App on the dedicated organization (for example `family-apps`) with **All repositories**. | **None.** New repos appear in Coolify's repository picker automatically. | Builders who will keep making new apps |
+| **1. Shared GitHub organization (recommended)** | Install the GitHub App on the dedicated organization (for example `family-apps`) with **All repositories**. | **No per-repo approval.** New repos may require refreshing the picker (⚠️ Verify). | Builders who will keep making new apps |
 | 2. Builder's personal account, all repos | The builder installs the GitHub App on their own account with **All repositories**. | None, but Coolify can read *every* repo they own, including unrelated ones | Builders with no other GitHub use |
 | 3. Builder's personal account, selected repos | Install with **Only select repositories** and add each new repo by hand. | The builder must tick each new repo in their GitHub settings | Tight least-privilege setups |
 
@@ -35,9 +35,9 @@ auto-deploy is enabled, and GitHub's webhook reaches Coolify.
 
 ## Create the GitHub App from Coolify
 
-Use the default team for admin-managed `localhost` apps and the dedicated
-builder team for self-service. Register the source in that team; a new team
-doesn't inherit another team's GitHub App or SSH credentials.
+Use the dedicated builder team for self-service, or the default team for
+the admin-managed `localhost` alternative. Register the source there; a new
+team doesn't inherit another team's GitHub App or SSH credentials.
 **⚠️ Verify:** In v4.7.13 a Member needs team-wide **Write** to select a team
 GitHub App for a new resource. Updating an existing app with its source
 unchanged is different. See [Builder access](04-builder-access.md).
@@ -142,7 +142,8 @@ installed on several accounts or orgs; Coolify adds a source per installation.
 ## Test it
 
 1. In Coolify create a **Project** (for example `Family apps`).
-2. **+ New → Private Repository (with GitHub App)**, pick a test repo, deploy.
+2. **⚠️ Verify:** select **+ New → Git Repository (with GitHub App)** in v4.7.13,
+   then pick a test repo and deploy.
 3. Confirm **Auto deploy** is enabled. Push a small change to the configured branch
    and confirm Coolify starts a new deployment by itself.
 

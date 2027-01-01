@@ -6,11 +6,11 @@ Hier vergleichen wir verschiedene Wege, Apps von Replit auf einen eigenen
 Coolify-Server zu bringen. Der Vergleich richtet sich an **Builder ohne
 Programmiererfahrung**. Du kannst mehrere Ansätze kombinieren.
 
-**Empfohlene Kombination:** Der Replit Agent passt die App mithilfe des Skills an.
-Eine gemeinsame GitHub-Organisation erspart wiederholte Zugriffsfreigaben, und
-Coolify kann nach einem Push automatisch neu bereitstellen. Der Admin oder der
-Builder legt jede App einmalig in Coolify an. ChatGPT kann euch zusätzlich als
-Coach begleiten.
+**Empfohlene Kombination:** Der Replit Agent bereitet die App vor. Der Builder
+legt ein privates Repository in einer eigenen GitHub-Organisation an und
+erstellt die App in Coolify auf einem separaten Deployment-Host. Coolifys
+GitHub App deckt **All repositories** in der Organisation ab. Für neue Apps
+braucht es keine einzelne Admin-Freigabe. ChatGPT ist ein optionaler Coach.
 
 Die Angaben wurden im Dezember 2026 mit der offiziellen Replit- und
 Coolify-Dokumentation abgeglichen. Beide Produkte ändern sich schnell. Prüfe
@@ -60,7 +60,7 @@ und prüfen**, auf die es Zugriff hat. Siehe
   erklären, was du tun kannst.
 - **Apps, die du direkt in Replit gebaut hast, kann es nicht öffnen**, ebenso
   wenig Apps aus anderen ChatGPT-Gesprächen (Replits „Current limitations“, geprüft
-  am 27.12.2026). Eine darüber erstellte App wird außerdem auf Replit veröffentlicht.
+  am 31.12.2026). Eine darüber erstellte App wird außerdem auf Replit veröffentlicht.
   Für bestehende Apps hilft es daher nicht: Öffne sie in Replit und nutze dort den Skill.
 
 | Vorteile | Nachteile |
@@ -137,10 +137,10 @@ das Repository, den Branch und die Änderungen vor dem Push.
 Siehe [GitHub App und Repository-Zugriff](admin/03-github-app.md) und die
 [Coolify-Anleitung zu Deploy-Keys](https://coolify.io/docs/applications/sources/deploy-keys).
 
-## 4. Der Admin übernimmt Coolify
+## 4. Alternative: Der Admin legt Apps auf einem Host an
 
 Der Builder arbeitet nur in Replit und GitHub. Sobald ein Repository fertig
-ist, schickt er dem Admin den Namen. Der Admin legt die App in Coolify an,
+ist, schickt er dem Admin den Namen. Der Admin legt die App auf `localhost` an,
 trägt Domain und geheime Werte ein und schickt den Link zurück. Siehe
 [Admin-Schritt 4](admin/04-builder-access.md).
 
@@ -150,8 +150,10 @@ trägt Domain und geheime Werte ein und schickt den Link zurück. Siehe
 | Weniger Konten und Berechtigungen. | Geheime Werte müssen sicher an den Admin übergeben werden. |
 | Der Admin kann Fehler in der Konfiguration früh erkennen. | Bei vielen neuen Apps entsteht wiederkehrender Aufwand. |
 
-**Fazit:** Gut für den Einstieg. Wenn der Builder später selbst Apps anlegen
-möchte, könnt ihr ihm gezielt Coolify-Zugriff geben.
+**Fazit:** Wählt diesen Weg nur, wenn es in Ordnung ist, bei jeder neuen App
+auf den Admin zu warten. Eine Einladung macht `localhost` nicht für reguläre
+Mitglieder verfügbar. Soll der Builder Apps selbst anlegen, wählt vor der
+Installation [getrennte Hosts](admin/01-server-and-coolify.md).
 
 ## 5. Automatisierung über die Coolify-API
 
@@ -218,8 +220,8 @@ Aufsicht.
 | Replit-Agent-Skill | Replit Agent | Gering (Agent fragen) | Keiner | Fester Bestandteil |
 | ChatGPT mit Replit-Integration | Builder mit Coach | Gering | Keiner | Optional |
 | GitHub-Organisation und Auto-Deploy | Coolify (automatisch) | Sehr gering (Push) | Einmalig | Empfohlen |
-| Admin legt Apps in Coolify an | Admin | Keiner | Pro App | Für den Einstieg |
-| Builder legt Apps in Coolify an | Builder | Mittel | Einmalige Einladung | Später möglich |
+| Builder legt Apps auf separatem Host an | Builder | Mittel | Team, Server und Quelle einmalig einrichten | Empfohlen |
+| Admin legt Apps auf einem Host an | Admin | Keiner | Pro App | Alternative |
 | Coolify-API | Skript oder Action | Sehr gering | Einrichtung und Wartung | Für Fortgeschrittene |
 | GitHub weglassen | Builder oder Admin von Hand | Hoch | Hoch | Nicht empfohlen |
 | Optionale Hilfswerkzeuge (Abschnitt 7) | Builder, der ein Werkzeug beaufsichtigt | Mittel bis hoch | Entscheidung und Einrichtung | Vorher entscheiden |

@@ -133,8 +133,10 @@ If the server still doesn't appear, ask the admin to check these in order:
 
 ### My repository isn't listed in Coolify
 
-Check the active team and ask the admin to confirm you can select that
-team's GitHub App and that its installation can read the repository.
+**⚠️ Verify:** for a newly created repo, click **Refresh** in the picker
+if available, or reload the page and reopen the GitHub App wizard.
+If it's still missing, check the active team and that you can select its
+GitHub App. Ask the admin to verify installation access if needed.
 
 - If your apps live in the **admin's organization**: check the repository
   was created in the organization, not in your personal account (the

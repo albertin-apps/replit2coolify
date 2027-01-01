@@ -4,31 +4,18 @@
 
 Does the builder need to create new apps, or only update existing ones?
 Choose the [server setup](01-server-and-coolify.md) before inviting them.
-In either path, pushes to the configured branch redeploy an existing app
-when **Auto deploy** is enabled.
+Separate hosts are recommended for self-service. A single host is an
+admin-managed alternative. In either path, pushes to the configured branch
+redeploy an existing app when **Auto deploy** is enabled.
 
-## Option A: admin adds each app (simplest for the builder)
-
-On one host, the builder sends you the repository (`<org>/recipes`), branch
-and deploy notes. As the default-team admin:
-
-1. **Project → + New → Private Repository (with GitHub App)** → pick the repo
-   and the validated `localhost` target.
-2. Check the build settings (see the checklist below) and set the domain.
-3. Add any environment variables / secrets the builder sends you **through a private
-   channel**, never in a chat that gets shared publicly.
-4. Run the deployment checks below, then send the builder the link.
-
-The builder doesn't need Coolify access. Every new app waits for you.
-If this becomes a chore, see [API automation](06-api-automation.md).
-
-## Option B: builder self-service on a separate deployment host
+## Recommended: builder self-service on a separate deployment host
 
 1. Create a dedicated team and switch to it. A team owns its own resources;
    it does not inherit the default team's server or Git credentials. Confirm the
    team owns the [validated deployment server](01-server-and-coolify.md) and
    configure its SSH credentials, [GitHub App source](03-github-app.md),
-   project and environment in that team.
+   project and environment in that team. Use the dedicated organization's
+   installation with **All repositories** so new private repos need no per-app approval.
 2. Invite the builder as a **Member** under **Teams → Members → Invite**.
    **⚠️ Verify:** your release may send email (requires SMTP) or show an invite
    link. Member access is read-only by default. For private GitHub App
@@ -47,7 +34,7 @@ If this becomes a chore, see [API automation](06-api-automation.md).
 <details>
 <summary>⚠️ Verify: placement, first app and narrower access</summary>
 
-Tested on Coolify v4.7.13, 2026-12-28 (source review). Live builder UAT is pending.
+Permissions checked in the Coolify v4.7.13 source on 2026-12-31.
 Recheck [placement](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ServerPolicy.php)
 and [credential use](https://github.com/coollabsio/coolify/blob/v4.7.13/app/Policies/ResourceCreatePolicy.php)
 against your version.
@@ -70,6 +57,21 @@ against your version.
   an empty list. See [builder troubleshooting](../builder/troubleshooting.md).
 
 </details>
+
+## Alternative: the admin adds each app on one host
+
+The builder sends the repository (`<org>/recipes`), branch and deploy notes.
+As the default-team admin:
+
+1. **⚠️ Verify:** in the project, select **+ New → Git Repository (with GitHub App)**,
+   then the validated `localhost` target and the repository.
+2. Check the build settings below and set the domain.
+3. Add any environment variables and secrets the builder shares **through a
+   private channel**, never in a publicly shared chat.
+4. Run the deployment checks below and send the builder the link.
+
+The builder doesn't need Coolify access. Every new app waits for the admin.
+[API automation](06-api-automation.md) is optional and does not grant self-service access.
 
 ## Build settings checklist (for whoever adds the app)
 
@@ -100,5 +102,18 @@ where these defaults work. Check that:
    deployment host and HTTPS is valid.
 3. Push a visible change to the configured branch. Confirm a new entry under
    **Deployments** and the updated page at the same URL.
+
+<details>
+<summary>Live builder UAT: Coolify v4.7.13, 2026-12-31</summary>
+
+The builder created a private repository in the organization. It appeared
+after refreshing the GitHub App wizard. A disposable app deployed to a
+separate workload host, HTTPS worked, and a GitHub push triggered redeployment.
+The tested instance-settings and server-administration actions were denied.
+
+**Still pending for the first real app:** first push from the Replit Git pane,
+skill-driven preparation, Docker build and first deployment.
+
+</details>
 
 Next: [Operations](05-operations.md)

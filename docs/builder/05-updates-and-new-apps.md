@@ -68,9 +68,8 @@ fails").
 ## Starting a brand-new app
 
 Each new app needs its own setup, but it gets quicker each time. Yes, that
-includes **one new private repository per app**. It's a single form in
-Replit's Git pane ([step 2, section 3](02-connect-replit-to-github.md#3-create-or-connect-the-repository-on-github)),
-done once per app.
+includes **one new private repository per app**. On the recommended path,
+you create it and add the Coolify app yourself.
 
 <details>
 <summary>Why a new repository every time, and can it be automated?</summary>
@@ -79,36 +78,33 @@ Coolify deploys one repository and branch per app, and a Replit project
 connects to one repository. Keeping one app per repository means one app's
 mistakes or history can't affect another.
 
-- **No new permissions each time:** if the admin installed Coolify's GitHub
-  App for **All repositories** in the organization, new repositories don't
-  need another permission step (⚠️ Verify with the admin).
-- **The admin can create it for you** and send you the URL; you then connect
-  it in step 2 instead of creating it.
+- **No per-app Coolify approval:** the GitHub App installation covers
+  **All repositories** in the dedicated organization.
+- **Alternative:** if the admin creates the repository, connect the URL they
+  send you in step 2 instead of creating another.
 - **Automation** (an admin script, templates, several apps in one
   repository) is possible but adds work elsewhere. ChatGPT and Replit's MCP
-  server can't create the GitHub repository for you. If your admin agrees,
-  you can create it with one `gh` command in Replit's Shell; see
-  [Optional helpers](optional-helpers.md#a4-create-a-new-repository-only-if-your-admin-agrees).
+  server can't create the GitHub repository for you. As an alternative to the Git
+  pane, you can use `gh` in Replit's Shell; see
+  [Optional helpers](optional-helpers.md#a4-create-a-private-repository).
   See also [Alternatives](../alternatives.md#one-repository-per-app).
 
 </details>
 
 
-1. **Before opening Replit**, confirm you're using the intended GitHub account
-   and organization. Agree with the admin on the exact `owner/repo`, branch,
-   and who creates the private repository, with creation or write access as
-   appropriate ([step 1](01-create-github-account.md)).
+1. **Before opening Replit**, use your verified GitHub account, the agreed
+   organization and branch. Use the private repository creation access
+   confirmed in [step 1](01-create-github-account.md).
 2. **Build on Replit** and tell the Agent from the very first message that the
    app will be hosted on Coolify
    ([step 3, "New apps"](03-make-app-coolify-ready.md#new-apps-starting-from-scratch)).
-3. **Connect to GitHub** and create or connect the agreed **private**
-   repository ([step 2](02-connect-replit-to-github.md)). Confirm Replit's
-   authorization and check the owner and branch before pushing.
-4. **Confirm Coolify is ready** with the admin, including the separate
-   Coolify GitHub App's access to the new repository. On one host, send
-   the details to the admin to add the app. If the admin set up self-service
-   on a separate deployment host, [add it in your team](04-deploy-on-coolify.md).
-   Pushing doesn't add the app in Coolify.
+3. **Connect to GitHub** and create a **private** repository in the
+   organization, or connect a repo if the admin assigned one
+   ([step 2](02-connect-replit-to-github.md)). Confirm Replit's authorization
+   and check the owner and branch before pushing.
+4. **Add the app in Coolify** in your team on the separate deployment host
+   ([step 4](04-deploy-on-coolify.md)). Pushing doesn't add it. If you chose the
+   single-host alternative, send the repository, branch and deploy notes to the admin.
 
 That's it. From then on, it's the update routine above.
 

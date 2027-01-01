@@ -20,7 +20,7 @@ vereinbart hast. Davon hängt ab, wo du die GitHub App installierst.
 
 | Option | So funktioniert es | GitHub-App-Zugriff pro neuem Repository | Geeignet für |
 |---|---|---|---|
-| **1. Gemeinsame GitHub-Organisation (empfohlen)** | Installiere die GitHub App in der eigenen Organisation (zum Beispiel `family-apps`) mit **All repositories**. | **Kein Aufwand.** Neue Repositorys erscheinen automatisch in der Repository-Auswahl von Coolify. | Builder, die regelmäßig neue Apps erstellen |
+| **1. Gemeinsame GitHub-Organisation (empfohlen)** | Installiere die GitHub App in der eigenen Organisation (zum Beispiel `family-apps`) mit **All repositories**. | **Keine einzelne Freigabe.** Bei neuen Repositorys musst du die Auswahl eventuell aktualisieren (⚠️ Prüfen). | Builder, die regelmäßig neue Apps erstellen |
 | 2. Persönliches Konto des Builders, alle Repositorys | Der Builder installiert die GitHub App in seinem Konto mit **All repositories**. | Kein Aufwand, aber Coolify kann *alle* Repositorys des Kontos lesen, auch solche, die nichts mit den Apps zu tun haben. | Builder, die GitHub nicht anderweitig nutzen |
 | 3. Persönliches Konto des Builders, ausgewählte Repositorys | Installiere die GitHub App mit **Only select repositories** und füge jedes neue Repository manuell hinzu. | Der Builder muss jedes neue Repository in seinen GitHub-Einstellungen auswählen. | Konfigurationen, bei denen nur die nötigsten Berechtigungen vergeben werden |
 
@@ -37,9 +37,9 @@ aktiviert ist und der GitHub-Webhook Coolify erreicht.
 
 ## GitHub App in Coolify erstellen
 
-Nutze für vom Admin angelegte `localhost`-Apps das Standardteam, für
-selbstständige Builder das eigene Builder-Team. Registriere die Quelle dort:
-Ein neues Team erbt weder GitHub Apps noch SSH-Zugangsdaten eines anderen Teams.
+Nutze für selbstständige Builder das eigene Builder-Team, bei der Alternative
+mit vom Admin angelegten `localhost`-Apps das Standardteam. Registriere dort
+die Quelle. Neue Teams erben keine GitHub Apps oder SSH-Zugangsdaten anderer Teams.
 **⚠️ Prüfen:** In v4.7.13 braucht ein Member teamweites **Write**, um für eine
 neue Ressource eine GitHub App des Teams zu wählen. Eine vorhandene App mit
 unveränderter Quelle zu aktualisieren ist etwas anderes. Siehe [Builder-Zugriff](04-builder-access.md).
@@ -159,8 +159,8 @@ sein; Coolify legt pro Installation eine Quelle an.
 ## Verbindung testen
 
 1. Lege in Coolify ein **Project** an (zum Beispiel `Family apps`).
-2. Wähle **+ New → Private Repository (with GitHub App)**, wähle ein
-   Test-Repository aus und starte das Deployment.
+2. **⚠️ Prüfen:** Wähle in v4.7.13 **+ New → Git Repository (with GitHub App)**,
+   dann ein Test-Repository, und starte das Deployment.
 3. Prüfe, ob **Auto deploy** aktiviert ist. Pushe eine kleine Änderung in den
    konfigurierten Branch und prüfe, ob Coolify von selbst ein neues Deployment
    startet.

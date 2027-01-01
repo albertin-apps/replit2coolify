@@ -56,9 +56,8 @@ flowchart LR
 <details>
 <summary>Why not just host on Replit?</summary>
 
-With everything on one server, there's one place to look after, costs are
-predictable, and your apps aren't tied to a single platform. Replit stays the
-place where you build.
+With your apps on a host you control, hosting costs are easier to plan and
+your apps aren't tied to a single platform. Replit stays the place where you build.
 
 </details>
 
@@ -71,17 +70,19 @@ place where you build.
 | Set up and own the GitHub organization, invite you as a member and confirm repository access | **Admin** | Before Coolify setup |
 | Verify your GitHub account, join the organization and confirm access | **You** | Before opening Replit |
 | Set up your ChatGPT coach (optional, recommended) | **You** | Once, alongside step 1 |
-| Set up the Coolify server, its web address, HTTPS and the link to GitHub | **Admin** | Once, after the GitHub stage |
-| Connect a Replit app to GitHub | **You** | Once per app |
+| Set up Coolify, the separate deployment host, your team, domains, HTTPS and the GitHub App | **Admin** | Once, after the GitHub stage |
+| Create a private repository and connect the Replit app to it | **You** | Once per app |
 | Make the app "Coolify-ready" with the Replit Agent | **You** | Once per app |
-| Add the app in Coolify | **You** *or* the **admin** | Once per app |
+| Add the app in Coolify | **You** on the recommended path | Once per app |
 | Make changes and send them to GitHub | **You** | Whenever you like |
 | Redeploy after changes | **Automatic** | After the app is added and Auto Deploy is enabled |
 
-On one host, the admin adds every app. Send them the repository name
-(`owner/repo`) and branch. You add apps yourself only if the admin set up
-your team and a separate deployment host. A push to GitHub doesn't create
-a Coolify resource.
+**Recommended: self-service.** After the one-time setup, you create private
+repositories and add apps in your Coolify team on the separate deployment host.
+A push to GitHub doesn't create a Coolify resource.
+
+**Single-host alternative:** the admin adds every app. Send them the
+repository name (`owner/repo`) and branch.
 
 ---
 
@@ -103,8 +104,7 @@ minutes.
    app.
 3. [Make the app Coolify-ready](03-make-app-coolify-ready.md). Once per app,
    using the instruction file in this project.
-4. [Deploy the app on Coolify](04-deploy-on-coolify.md). Once per app (you or
-   the admin).
+4. [Deploy the app on Coolify](04-deploy-on-coolify.md). Once per app.
 5. [Updates and new apps](05-updates-and-new-apps.md). Your everyday routine
    from then on.
 
@@ -159,14 +159,14 @@ need it, but it helps if you're new to GitHub.
 - [ ] *(Optional, recommended)* You can sign in to **ChatGPT**, so you can set
       up the [coach](#your-chatgpt-coach-optional-recommended) alongside step 1.
 - [ ] Before opening Replit, confirm the GitHub account and organization
-      membership, and agree on the exact owner and who creates the repository
+      membership, and confirm you can create private repos under the agreed owner
       ([step 1](01-create-github-account.md)).
 - [ ] You can log in to your **Replit** account for step 2.
-- [ ] Before step 4, confirm that Coolify is ready. The admin will give you:
+- [ ] Before step 4, confirm the one-time self-service setup is ready. The admin will give you:
   - the **Coolify address**, which looks something like
     `https://coolify.example.com` (yours will be different),
-  - a **Coolify login**, if you'll be adding apps yourself, and
-  - confirmation that Coolify's GitHub App can read your repository.
+  - a **Coolify invitation**, your team, project, environment and deployment host, and
+  - confirmation that Coolify's GitHub App covers **All repositories** in your organization.
 
 > **Keep addresses and passwords private.** This guide uses made-up examples
 > such as `coolify.example.com` and `myapp.example.com`. Never post your real

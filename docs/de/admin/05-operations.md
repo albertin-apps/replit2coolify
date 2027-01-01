@@ -24,29 +24,39 @@ auf Probleme stoßen. Ein paar einfache Vorkehrungen halten den Server stabil.
 
 ## Backups
 
-Was du sichern solltest, in absteigender Reihenfolge:
+1. **Sichere Coolifys Instanzdatenbank** (Projekte, Einstellungen, Quellen).
+   **⚠️ Prüfen:** Wo die Backup-Option in deiner Version steht.
+2. **Sichere App-Datenbanken und persistente Volumes separat.** Das
+   Instanzbackup enthält sie nicht.
+3. **Bewahre verschlüsselte Kopien außerhalb des Hosts auf.** Halte den
+   passenden `APP_KEY` aus `/data/coolify/source/.env` und die Zugangsdaten
+   für die Wiederherstellung sicher und getrennt vom Backup-Archiv.
+   Secrets und Datenbank-Dumps gehören nie in Git.
+4. **Teste die Wiederherstellung aus dem externen Speicher** auf einem
+   separaten Host. Nutze den passenden Schlüssel und prüfe, dass Coolify
+   wiederhergestellte Werte entschlüsseln kann und dass sich App-Datenbanken
+   und Volume-Inhalte separat wiederherstellen lassen.
 
-1. **`/data/coolify/source/.env`**: vertrauliche Werte zur Wiederherstellung
-   von Coolify (siehe Installationsanleitung).
-2. **Anwendungsdatenbanken**, die in Coolify angelegt wurden: Jede Datenbank
-   hat den Tab **Backups** für zeitgesteuerte Backups, optional in einem
-   S3-kompatiblen Speicher. Richte unter **S3 storages** im Team ein Ziel
-   außerhalb des Servers ein (ein beliebiger S3-kompatibler Anbieter genügt).
-3. **Coolifys eigene Datenbank** (Projekte, Einstellungen, Quellen): In den
-   Instanzeinstellungen gibt es dafür eine Backup-Option. ⚠️ Prüfe in deiner
-   Version, wo sie steht und wie sie heißt.
-4. **Persistente Volumes** der Apps (Uploads usw.): Datenbank-Backups decken
-   sie nicht ab. Verwende Snapshots deines Serveranbieters oder ein Werkzeug
-   zum Sichern von Volumes.
+<details>
+<summary>Backup-Speicher und Zugangsdaten zur Wiederherstellung</summary>
 
-Der **Code selbst** liegt sicher auf GitHub. Das ist einer der Hauptgründe,
-weshalb dieses Kit GitHub als Zwischenschritt nutzt.
+**⚠️ Prüfen:** Von Coolify verwaltete Datenbanken bieten unter **Backups**
+zeitgesteuerte Sicherungen. Ein externes S3-kompatibles Ziel richtest du
+unter **S3 storages** im Team ein. Nutze für persistente Volumes (etwa
+Uploads) ein Sicherungswerkzeug oder exportiere Anbieter-Snapshots in
+einen verschlüsselten externen Speicher.
 
-Teste die Wiederherstellung mindestens einmal. Erst dann weißt du, ob das
-Backup funktioniert.
+Bewahre eine verschlüsselte Kopie von `.env` in einem externen Speicher
+für Secrets mit beschränktem Zugriff auf. Hinterlege dort auch Zugänge zum
+Backup-Speicher, Entschlüsselungsschlüssel und nötige SSH-Zugangsdaten.
+Prüfe, dass berechtigte Admins darauf zugreifen können, wenn der alte Host
+ausfällt. Siehe [Coolifys Anleitung zur Wiederherstellung](https://coolify.io/docs/core/backup-and-recovery/instance-restore).
 
-Das Coolify-Instanzbackup enthält keine App-Datenbanken oder persistenten
-Volumes. Sichere sie separat und teste ihre Wiederherstellung.
+Ein Infrastruktur- oder Konfigurations-Repository und der App-Code auf
+GitHub helfen beim Neuaufbau, ersetzen aber kein Backup der Coolify-Datenbank
+oder der App-Daten.
+
+</details>
 
 ## Eine bestehende Installation umziehen
 

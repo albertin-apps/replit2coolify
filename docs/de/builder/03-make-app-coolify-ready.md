@@ -8,7 +8,7 @@ Coolify vorbereiten (siehe unten).
 
 ---
 
-> **Replit-Bezeichnungen zuletzt geprüft:** 27.12.2026, anhand von
+> **Replit-Bezeichnungen zuletzt geprüft:** 31.12.2026, anhand von
 > [Replits Dokumentation zu Agent Skills](https://docs.replit.com/features/agent/skills).
 > Sieht dein Bildschirm anders aus, schicke deinem
 > [ChatGPT-Coach](README.md#dein-chatgpt-coach-optional-empfohlen) einen

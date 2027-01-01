@@ -104,13 +104,14 @@ below, a short expiry, and delete it when you no longer need it.
 4. You can paste the **output** to your coach. Check first that it contains
    no token, password or private data.
 
-### A4. Create a new repository (only if your admin agrees)
+### A4. Create a private repository
 
-Creating repositories needs a **separate**, more powerful token, so keep it
-short-lived. Your admin may prefer to create the repository for you instead.
+Use `gh` only if you prefer it to making the repo in the browser or Git pane.
+It needs a **separate**, more powerful token, so keep it short-lived.
 
-1. Ask your admin whether members may create repositories in the
-   organization and whether the new repository should be private.
+1. Use the dedicated organization where you confirmed private repository
+   creation in [step 1](01-create-github-account.md). If the organization
+   restricts token access, use GitHub's website instead; `gh` doesn't bypass policy.
 2. Create a second fine-grained token as in A1, with these changes:
 
    | Field | Value |

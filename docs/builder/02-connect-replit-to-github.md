@@ -9,9 +9,9 @@ After that, sending changes takes a couple of clicks (see
 **Before opening Replit:** finish [step 1](01-create-github-account.md). Have
 the agreed **owner** (organization), **repository name** and **branch** at hand.
 
-> **Replit labels last checked:** 2026-12-27, against
+> **Replit labels last checked:** 2026-12-31, against
 > [Replit's Git pane docs](https://docs.replit.com/features/workspace-tools/git-interface).
-> Labels marked **⚠️ Verify** aren't in Replit's docs. If your screen differs,
+> **⚠️ Verify** prompts and labels that vary. If your screen differs,
 > send your [ChatGPT coach](README.md#your-chatgpt-coach-optional-recommended)
 > a screenshot (hide private details) instead of guessing.
 
@@ -63,8 +63,8 @@ not see the button.
 
 ## 2. Sign in to GitHub from Replit (first time only)
 
-1. In the Git pane, click the button to connect GitHub, for example
-   **Connect to GitHub** *(⚠️ Verify)*.
+1. In the Git pane, select **Connect**, then choose GitHub
+   *(⚠️ Verify the provider prompt)*.
 2. A GitHub window opens. Check that it shows the account from step 1. Sign in
    and complete 2FA if asked. If it's the wrong account, switch before
    authorizing.
@@ -106,16 +106,15 @@ doesn't grant Coolify access or add an app in Coolify.
 
 ## 3. Create or connect the repository on GitHub
 
-**If the admin assigned an existing repository:** in the Git pane, choose the
-option to connect an existing repository *(⚠️ Verify)* and use its agreed URL,
-such as `https://github.com/example-org/recipe-finder`. Don't create a
-duplicate. If the Git pane already shows a repository link, check it first;
-ask the admin if it points elsewhere.
+If the Git pane already shows a repository link, check it first. If you or
+the admin already created the intended repository, select **Connect Existing**
+and use its URL, such as `https://github.com/example-org/recipe-finder`.
+Don't create a duplicate or push to an unexpected remote.
 
-**If you're creating the repository:**
+**Recommended: create a private repository for your app.**
 
-1. In the Git pane, click the button to create a repository on GitHub, for
-   example **Create Repository on GitHub** *(⚠️ Verify)*.
+1. In the Git pane, select **Create Remote**. Choose GitHub if prompted
+   *(⚠️ Verify the provider prompt)*.
 2. Fill in:
    - **Owner:** the exact organization agreed with the admin. If it isn't
      listed, stop and check membership, permission and Replit's
@@ -123,7 +122,9 @@ ask the admin if it points elsewhere.
    - **Repository name:** short, lowercase, no spaces, such as
      `recipe-finder`. Using the same name as the Replit project helps.
    - **Description:** optional.
-   - **Private:** **choose Private.**
+   - **Visibility:** **choose Private.** If Replit can't create it under
+     the agreed organization, create the private repo on GitHub with your
+     own account and use **Connect Existing** in Replit.
 3. Confirm with the create button.
 
 **What you'll see:** the Git pane shows a link to your new repository, such as
@@ -137,12 +138,10 @@ one repository (and branch) per app, and Replit's Git pane connects one
 project to one repository. After that, every update is just Commit and Push
 ([step 5](05-updates-and-new-apps.md)).
 
-You don't need to ask for permissions every time if the admin installed
-Coolify's GitHub App for **All repositories** in the organization. Then new
-repositories should appear in Coolify without another permission step
-(⚠️ Verify with the admin; they may have chosen selected repositories on
-purpose). Adding the app in Coolify ([step 4](04-deploy-on-coolify.md)) is
-still a separate once-per-app step.
+With Coolify's GitHub App installed for **All repositories** in the dedicated
+organization, new repositories need no separate Coolify approval. Adding the
+app yourself in Coolify ([step 4](04-deploy-on-coolify.md)) is still a separate
+once-per-app step.
 
 Other options, such as putting several apps in one repository or having the
 admin create repositories with a script, exist but make things harder for
@@ -157,12 +156,12 @@ read it as *GitHub*.
 
 "Push" means **send a copy of your latest code to GitHub**.
 
-1. In the Git pane, review the changed files and select only the files you
-   intend to send. Leave out passwords, API keys, `.env` files with secrets
-   and private data.
-2. In the **message** box, write a short note, for example `First version`.
-3. Click **Commit** *(⚠️ Verify)*. Only use **Stage and commit all changes**
-   *(⚠️ Verify)* if you reviewed every changed file.
+1. In **Review Changes**, review the changed files. Stage only the files you
+   intend to send with **+**. Leave out passwords, API keys, `.env` files with
+   secrets and private data.
+2. In **Message**, write a short note, for example `First version`.
+3. Click **Commit N staged changes**, where `N` is your staged file count.
+   Only use **Stage and commit all changes** if you reviewed every changed file.
 4. **Before clicking Push**, check that the repository link names the agreed
    `owner/repo`, the repository is **Private**, and the branch is the agreed
    one. Replit may say **Push branch as origin/main** *(⚠️ Verify)*; proceed

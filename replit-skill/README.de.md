@@ -8,9 +8,10 @@ funktionieren. Der Skill veröffentlicht nichts auf GitHub, überträgt keine
 Produktivdaten und stellt die App nicht bereit. Probiere ihn zuerst mit einer
 einzigen App aus.
 
-Schicke dem Admin danach Repository, Branch und `DEPLOY_NOTES.md`. Du legst
-die App nur selbst an, wenn der Admin dafür
-[einen separaten Deployment-Host eingerichtet hat](../docs/de/admin/04-builder-access.md).
+Nutze danach `DEPLOY_NOTES.md`, um
+[die App in Coolify anzulegen](../docs/de/builder/04-deploy-on-coolify.md),
+auf dem separaten Deployment-Host deines Teams. Bei der Alternative mit
+einem Host schickst du Repository, Branch und Notizen stattdessen an den Admin.
 
 Wenn du dem empfohlenen automatisierten Ablauf zum ersten Mal folgst, schließe
 die [GitHub-Einrichtung](../README.de.md#hier-starten-zuerst-github-einrichten) ab,

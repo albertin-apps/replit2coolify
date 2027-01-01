@@ -27,7 +27,7 @@ Use placeholders only, such as `https://coolify.example.com` and
 | GitHub account and 2FA | Signed in at `https://github.com`; profile picture → **Settings** → **Password and authentication** shows two-factor authentication as enabled. |
 | Organization | Profile picture → **Your organizations** lists the agreed organization. |
 | Project name in Replit | On `https://replit.com`, **Library** in the left sidebar → **Projects** tab shows the project card. Use that exact name from now on. |
-| Repository and first push | `https://github.com/<org>/<repo>` opens, shows **Private**, and lists the app's files on the agreed branch. |
+| Repository and first push | `https://github.com/<org>/<repo>` shows **Private** and the expected commit on the agreed branch. Files alone don't prove a first push from Replit's Git pane. |
 | Skill run | The repository on GitHub contains `Dockerfile` or `docker-compose.yaml` and `DEPLOY_NOTES.md`. |
 | App in Coolify | In Coolify, **Projects** → the project → environment shows a resource for the repository. |
 | Deployed | The resource shows **Running**, the latest entry under **Deployments** is finished, the address opens, and **Auto Deploy** is on. |
@@ -37,7 +37,7 @@ that a repository and its files exist. It's read-only.
 
 ## Exact locations in Replit
 
-Last checked against Replit's documentation on 2026-12-27. Replit changes its
+Last checked against Replit's documentation on 2026-12-31. Replit changes its
 interface often. If the user's screen differs, trust the screen, ask for a
 screenshot with private details hidden, and check
 [Replit's docs index](https://docs.replit.com/llms.txt).
@@ -46,7 +46,7 @@ screenshot with private details hidden, and check
 |---|---|
 | Find a project | `https://replit.com` → **Library** (left sidebar) → **Projects** tab → click the project card ([Projects](https://docs.replit.com/home/projects)). This opens the Project Editor. |
 | Git pane | In the Project Editor: **Tools** → **Git** under **Setup**. If shown, **Initialize Git Repository** ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). |
-| Connect GitHub, create the repository | In the Git pane. Labels for connecting GitHub and creating a repository aren't in Replit's current docs: ⚠️ Verify with a screenshot. |
+| Connect GitHub, create the repository | Git pane → **Connect**, then **Create Remote** or **Connect Existing** ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). ⚠️ Verify the provider and repository prompts. |
 | Review and commit | Git pane → **Review Changes**, select files, write a message, commit, then push. |
 | Shell | **+** in the editor's tab bar → **Tools & files** → search `Shell` → **Shell** ([Shell](https://docs.replit.com/features/workspace-tools/shell)). Not needed in the recommended path. |
 | Secrets | **Secrets** tool (lock icon) → **+ New secret**. |
@@ -63,10 +63,11 @@ copy its data. Have the user verify their email, sign in to the intended
 account, turn on [two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa)
 and store recovery codes safely. The admin invites them to a dedicated
 organization. Before Replit or Coolify, confirm the invitation is accepted, the
-organization is listed under **Your organizations**, and the exact owner,
-repository name, branch and who creates the repository are agreed. Membership
-doesn't always grant write access. A personal repository is a supported
-alternative; agree on its owner and how Coolify gets access.
+organization is listed under **Your organizations**, and the builder can
+create private repositories there. Confirm the owner, repository and branch.
+If the admin creates the repository instead, check write access to it.
+A personal repository is another alternative; confirm its owner and how
+Coolify gets access.
 
 ### Step 2: Connect Replit to GitHub
 
@@ -75,14 +76,14 @@ pane, initialize Git only if needed, authorize the intended GitHub account,
 and check for an existing remote before creating or connecting one. Choose the
 agreed organization as owner; if it isn't listed, stop and have the admin
 check Replit's authorization and permissions. Don't silently use a personal
-owner. Prefer a private repository. Before the first push, review what would
+owner. Keep the repository private. Before the first push, review what would
 be sent, including history. Don't push secrets, backups or user data; pause
 and rotate any exposed credentials.
 
-Each app gets its own repository, created once in this step. If the admin
-installed Coolify's GitHub App for all repositories in the organization, no
-extra permission step is needed for new repositories (⚠️ Verify with the
-admin). See the guide's step 5 for the reasons.
+On the recommended path, the builder creates one private repo for each app.
+If Replit can't create it under the organization, create it on GitHub and use
+**Connect Existing**. Coolify's GitHub App is installed for **All repositories**
+in the dedicated organization, so new repos need no per-app Coolify approval.
 
 ### Step 3: Run the skill
 
@@ -101,9 +102,10 @@ check the files on GitHub.
 
 ### Step 4: Coolify resource
 
-On one host, the admin adds every app on `localhost`; the builder sends the
-repo, branch and deploy notes. For self-service, the builder accepts the invite,
-switches to the named team and uses the separately registered deployment host.
+For the recommended self-service path, the builder accepts the Coolify invite,
+switches to the named team and adds apps on the separate deployment host.
+On the single-host alternative, the admin adds apps on `localhost`; the
+builder sends the repo, branch and deploy notes.
 ⚠️ Verify: for a new private app on v4.7.13, team-wide Write as a Member in the
 dedicated team covers environment Write, ordinary-server placement and use of
 the team GitHub App. It includes Deploy; no default-team Admin/Owner role is
@@ -116,7 +118,9 @@ Coolify's permission to read the
 repository is separate from Replit's: the admin uses a
 [GitHub App](https://coolify.io/docs/applications/sources/github/app) or a
 [deploy key](https://coolify.io/docs/applications/sources/deploy-keys).
-Select the repository and branch, follow `DEPLOY_NOTES.md` for the base
+Select the repository and branch. **⚠️ Verify:** if a new repo is missing,
+use **Refresh** if available or reload and reopen the GitHub App wizard.
+Follow `DEPLOY_NOTES.md` for the base
 directory and build file, choose
 [Dockerfile](https://coolify.io/docs/applications/builds/dockerfile) or Docker
 Compose as noted, and match the internal port to `PORT`. For Compose, route
@@ -153,5 +157,5 @@ every change.
 |---|---|---|
 | [GitHub app in ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) | Read authorized repositories to confirm files exist. | Read-only. ChatGPT can't run `gh` or other commands. Grant access to selected repositories only. |
 | [Cloud browser in ChatGPT](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) | Operate websites in its own remote browser, for example filling in a Coolify form while the user watches. | Paid plans only. It doesn't control the user's own browser window. Sign-in sessions persist; OpenAI says prompt-injection safeguards "do not eliminate every risk". Never use it for passwords, 2FA, secrets, GitHub permissions or DNS. Some sites may block it. **Recommended for Coolify forms only, supervised**: the user signs in personally and confirms each change ([how-to](../docs/builder/optional-helpers.md#b-chatgpts-cloud-browser-for-coolify-forms)). |
-| `gh` in the Replit Shell | Replit's docs say `gh` can be used in the Shell ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | **Optional, recommended** for checking a repository and the latest push, and for creating a repository if the admin agrees. ⚠️ Verify it's installed (`gh --version`). Uses a fine-grained token stored in Replit **Secrets** as `GH_TOKEN`, never pasted in chat: **Contents: Read-only** on one repository for checks; a separate 7-day token with **Administration: Read and write** only for `gh repo create`. Collaborators can see secret values; delete the token when done. You give the commands; the user runs them and pastes the output, with no token in it ([how-to](../docs/builder/optional-helpers.md#a-github-cli-gh-in-the-replit-shell)). |
+| `gh` in the Replit Shell | Replit's docs say `gh` can be used in the Shell ([Git pane](https://docs.replit.com/features/workspace-tools/git-interface)). | **Optional** for checking a repo and push, or creating a private repo where the builder has creation rights. ⚠️ Verify it's installed (`gh --version`). Use a fine-grained token in Replit **Secrets** as `GH_TOKEN`, never in chat: **Contents: Read-only** on one repo for checks; a separate 7-day token with **Administration: Read and write** only for `gh repo create`. Collaborators can see secret values; delete the token when done. The user runs the commands and shares only sanitized output ([how-to](../docs/builder/optional-helpers.md#a-github-cli-gh-in-the-replit-shell)). |
 | [Replit MCP server](https://docs.replit.com/platforms/mcp-server) | In MCP clients such as Codex or Claude Code, find, inspect and update Replit apps the user can edit; Replit Agent makes the changes. | Doesn't do GitHub or Coolify steps. Its "publish" is Replit hosting, not Coolify. The Replit app in ChatGPT currently works only on apps created in that chat ([Replit in ChatGPT](https://docs.replit.com/features/platforms/chatgpt)); custom MCP servers in ChatGPT are documented for Business, Enterprise and Edu ([OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). ⚠️ Verify for the user's plan. |

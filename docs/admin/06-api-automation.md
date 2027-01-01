@@ -2,9 +2,9 @@
 
 [Deutsch](../de/admin/06-api-automation.md) · [Admin checklist](README.md)
 
-> **Optional.** Skip this page unless adding apps by hand has become a chore. With the
-> [shared organization](00-github-organization.md) connected in
-> [step 3](03-github-app.md), adding an app by hand takes about two minutes.
+> **Optional admin automation.** The recommended [builder self-service](04-builder-access.md)
+> uses the dashboard and needs no API token. API calls also require token
+> permissions; they don't bypass the user's access.
 > Everything below is an **outline to adapt, not a tested product**.
 > Check each request against the API section of the official docs
 > (<https://coolify.io/docs>) first.
@@ -28,9 +28,11 @@ Official endpoint page for app creation:
 1. Make sure API access is enabled in Coolify's instance settings (it's an instance-level
    toggle in some versions). ⚠️ Verify the location for your version.
 2. Open **Keys & Tokens → API tokens** and create a token.
-   - Creating applications requires **team admin** rights, so create the token as a team
-     Admin/Owner and give it the **write** permission (plus **deploy** if the script also
-     triggers deployments).
+   - **⚠️ Verify (v4.7.13 source):** the private GitHub App endpoint needs a
+     token with **write** (and **deploy** if deploying). The user behind the
+     token still needs environment Write, permission to place the app on the
+     server, and team-wide Write to use the GitHub source. `localhost` still
+     requires admin placement permission.
    - Don't use **root** for automation. Grant the least permission that works.
    - Scope it to the team that owns the project.
 3. Store it only in a secret store (for example GitHub Actions secrets). Never commit it.
