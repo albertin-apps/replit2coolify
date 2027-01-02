@@ -37,9 +37,9 @@ Quelle: <https://docs.replit.com/features/agent/skills>.
 | Du arbeitest weiter in Replit und musst kein neues Werkzeug lernen. | Der Agent kann Fehler machen. Prüfe Änderungen in einem Test-Deployment. |
 | Dieselbe Anleitung gilt für bestehende und neue Apps. | Die Agent-Nutzung kostet Replit-Credits. |
 | Du kannst den Skill einmalig von einer öffentlichen GitHub-URL in den Workspace importieren. | Funktionen und Menüs können sich je nach Replit-Tarif unterscheiden. |
-| Änderungen bleiben im Replit-Projekt und lassen sich wie gewohnt an GitHub senden. | Der Agent kann sich nicht für dich bei GitHub oder Coolify anmelden. |
+| Änderungen bleiben im Replit-Projekt und lassen sich wie gewohnt an GitHub senden. | Der Agent meldet sich nie als du an. Er braucht die optionalen Tokens, die du in den Replit-Secrets hinterlegst: ein kurzlebiges GitHub-Token, um das private Repository anzulegen und zu pushen, und ein auf dein Team begrenztes Coolify-Token für die [API-Bereitstellung](builder/04-deploy-on-coolify.md). Ohne sie bleiben diese Schritte manuell. |
 
-**Fazit:** Nutze den Skill für die Änderungen am App-Code.
+**Fazit:** Nutze den Skill für die Änderungen am App-Code. Mit den optionalen Tokens ist er auch der empfohlene Weg zum Pushen und Bereitstellen. Du bestätigst jede Änderung; die manuellen Schritte bleiben der Ausweichweg.
 
 ## 2. ChatGPT mit Replit-Integration als Coach
 
@@ -82,7 +82,10 @@ Builder-Seite zeigt dann, wann du ihn fragen kannst
 GitHub-**Organisation**. Schließt zuerst gemeinsam die
 [GitHub-Einrichtung](admin/00-github-organization.md) ab. Neue Repositorys
 in der Organisation stehen Coolify ohne eigene Freigabe zur Verfügung.
-Jede App muss einmal in Coolify angelegt werden. Wenn die automatische
+Jede App muss trotzdem einmal in Coolify angelegt werden: durch den Replit Agent
+über die API, durch freigeschaltete
+[GitHub-Actions-Bereitstellung](admin/06-api-automation.md) oder von Hand im
+Dashboard. Wenn die automatische
 Bereitstellung aktiviert ist, führt ein Push auf den gewählten Branch zu
 einem neuen Deployment. Siehe [Admin-Schritt 3](admin/03-github-app.md).
 
@@ -97,12 +100,15 @@ einem neuen Deployment. Siehe [Admin-Schritt 3](admin/03-github-app.md).
 ### Ein Repository pro App
 
 Builder fragen, ob wirklich jede App ein eigenes Repository braucht. In diesem Kit
-ja: **ein privates Repository pro App, einmal** im Git-Bereich von Replit angelegt
+ja: **ein privates Repository pro App, einmal** angelegt, entweder durch den Replit Agent mit `gh`
+([Schnellweg](builder/02-connect-replit-to-github.md#schnellweg-replit-agent-verbindet-und-pusht))
+oder im Git-Bereich von Replit
 ([Builder-Schritt 2](builder/02-connect-replit-to-github.md#3-repository-auf-github-erstellen-oder-verbinden)).
 Mit der GitHub App auf **All repositories** gibt es keinen Berechtigungsschritt pro
 neuem Repository. Coolifys [Doku zur GitHub App](https://coolify.io/docs/applications/sources/github/app)
 beschreibt die Auswahl **All repositories**; ob neue Repositories ohne Aktualisieren
-erscheinen, ist ⚠️ zu prüfen. Die App in Coolify anzulegen bleibt ein eigener Schritt.
+erscheinen, ist ⚠️ zu prüfen. Die App in Coolify anzulegen ist ein eigener Schritt, den der
+API-Weg des Agenten oder die Actions-Bereitstellung automatisieren kann.
 
 | Option | Spart | Kostet |
 |---|---|---|
@@ -112,9 +118,10 @@ erscheinen, ist ⚠️ zu prüfen. Die App in Coolify anzulegen bleibt ein eigen
 | [GitHub-Vorlagen-Repository](https://docs.github.com/de/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) | Neue Apps starten mit denselben Dateien | Weiterhin ein Repository pro App; passt nicht zu bestehenden Replit-Apps |
 | Mehrere Apps in einem Repository (Monorepo) | Weniger Repositories | Coolify braucht pro App ein anderes **Base Directory** ([Coolify GitHub App](https://coolify.io/docs/applications/sources/github/app)), und Replit-Projekte müssten sich ein Repository teilen. Zu umständlich für Nicht-Entwickler |
 
-Weder Replits MCP-Server noch ChatGPT nehmen diesen Schritt ab: Replit dokumentiert
+Weder Replits MCP-Server noch ChatGPT legen das Repository an: Replit dokumentiert
 MCP-Werkzeuge für Replit-Apps, nicht für das Anlegen von GitHub-Repositories
-([Replit MCP](https://docs.replit.com/platforms/mcp-server)).
+([Replit MCP](https://docs.replit.com/platforms/mcp-server)). Der Replit Agent kann es mit
+`gh` in der Shell und deinem kurzlebigen Token.
 
 ### Optionen für persönliche Repositorys
 

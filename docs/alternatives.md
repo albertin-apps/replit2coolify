@@ -36,9 +36,9 @@ Source: <https://docs.replit.com/features/agent/skills>.
 | Works inside the tool the builder already uses; no new app to learn | The Agent is an AI and can still make mistakes; changes should be checked by deploying |
 | The same instructions apply to every app, current and future | Agent usage costs Replit credits |
 | Can be imported once from a public GitHub URL and saved to the workspace | Skill support and menus may differ by Replit plan; check the builder's plan |
-| Code changes stay in the Replit project and are pushed to GitHub normally | The Agent can't log in to Coolify or GitHub on the builder's behalf; those steps stay manual |
+| Code changes stay in the Replit project and are pushed to GitHub normally | The Agent never signs in as the builder. It needs the optional tokens the builder creates in Replit Secrets: a short-lived GitHub token to create and push the private repo, and a team-scoped Coolify token for the [API deploy](builder/04-deploy-on-coolify.md). Without them, those steps stay manual |
 
-**Verdict:** best place for the *code* side of the migration.
+**Verdict:** best place for the *code* side of the migration and, with the optional tokens, the recommended way to push and deploy. The builder approves each change and the manual steps remain the fallback.
 
 ---
 
@@ -80,8 +80,10 @@ to ask it for help ([builder guide](builder/README.md#your-chatgpt-coach-optiona
 **What it is:** the admin installs Coolify's GitHub App on a free GitHub **organization**
 dedicated to these apps, with **All repositories**. First the admin and builder complete
 the [GitHub setup handoff](admin/00-github-organization.md). New repos under that owner
-become available to Coolify without granting access to each one. Someone still adds each
-app in Coolify once; pushes to the configured branch redeploy it when auto-deploy is enabled.
+become available to Coolify without granting access to each one. Each app is still added in
+Coolify once, by Replit Agent through the API, by opted-in
+[GitHub Actions provisioning](admin/06-api-automation.md), or by hand in the dashboard.
+Pushes to the configured branch redeploy it when auto-deploy is enabled.
 Details: [admin step 3](admin/03-github-app.md).
 
 | Pros | Cons |
@@ -95,12 +97,14 @@ Details: [admin step 3](admin/03-github-app.md).
 ### One repository per app
 
 Builders ask whether creating a repository for every app is necessary. In this kit,
-yes: **one private repository per app, created once** from Replit's Git pane
+yes: **one private repository per app, created once**, either by Replit Agent with `gh`
+([fast path](builder/02-connect-replit-to-github.md#fast-path-let-replit-agent-connect-and-push)) or from Replit's Git pane
 ([builder step 2](builder/02-connect-replit-to-github.md#3-create-or-connect-the-repository-on-github)).
 With the GitHub App on **All repositories**, there's no permission step per new
 repository. Coolify's [GitHub App docs](https://coolify.io/docs/applications/sources/github/app)
 describe the **All repositories** choice; whether new repositories show up without
-refreshing is ⚠️ Verify. Adding the app in Coolify stays a separate step.
+refreshing is ⚠️ Verify. Adding the app in Coolify is a separate step, which the Agent's
+API path or Actions provisioning can automate.
 
 | Option | Saves | Costs |
 |---|---|---|
@@ -110,9 +114,10 @@ refreshing is ⚠️ Verify. Adding the app in Coolify stays a separate step.
 | [GitHub template repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) | Starts new apps with the same files | Still one repository per app; existing Replit apps don't fit it |
 | Several apps in one repository (monorepo) | Fewer repositories | Coolify needs a different **Base Directory** per app ([Coolify GitHub App](https://coolify.io/docs/applications/sources/github/app)), and Replit projects would have to share one repository. Too fiddly for a non-engineer |
 
-Neither Replit's MCP server nor ChatGPT removes this step: Replit documents MCP tools for
+Neither Replit's MCP server nor ChatGPT creates the repository: Replit documents MCP tools for
 Replit apps, not for creating GitHub repositories
-([Replit MCP](https://docs.replit.com/platforms/mcp-server)).
+([Replit MCP](https://docs.replit.com/platforms/mcp-server)). Replit Agent can, using `gh`
+in the Shell with the builder's short-lived token.
 
 ### Personal repository options
 

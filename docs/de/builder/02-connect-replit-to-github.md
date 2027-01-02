@@ -167,7 +167,8 @@ jedes Update nur noch Commit und Push ([Schritt 5](05-updates-and-new-apps.md)).
 Ist die Coolify GitHub App für **All repositories** in der eigenen
 Organisation installiert, brauchen neue Repositorys keine separate
 Coolify-Freigabe. Die App in Coolify selbst anzulegen
-([Schritt 4](04-deploy-on-coolify.md)) bleibt ein eigener Schritt pro App.
+([Schritt 4](04-deploy-on-coolify.md)) bleibt ein eigener Schritt pro App,
+den der Replit Agent über die Coolify-API für dich erledigen kann.
 
 Andere Wege, etwa mehrere Apps in einem Repository oder vom Admin per Skript
 angelegte Repositories, gibt es, sie machen es für dich aber komplizierter.

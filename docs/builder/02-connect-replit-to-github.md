@@ -155,7 +155,7 @@ project to one repository. After that, every update is just Commit and Push
 With Coolify's GitHub App installed for **All repositories** in the dedicated
 organization, new repositories need no separate Coolify approval. Adding the
 app yourself in Coolify ([step 4](04-deploy-on-coolify.md)) is still a separate
-once-per-app step.
+once-per-app step, which Replit Agent can do for you through the Coolify API.
 
 Other options, such as putting several apps in one repository or having the
 admin create repositories with a script, exist but make things harder for
