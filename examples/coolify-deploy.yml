@@ -1,0 +1,119 @@
+name: Deploy an opted-in app to Coolify
+
+on:
+  workflow_call:
+    secrets:
+      COOLIFY_API_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: coolify-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Find or create app and queue deployment
+        shell: bash
+        env:
+          COOLIFY_URL: https://coolify.example.com
+          COOLIFY_APPS_DOMAIN: apps.example.com
+          COOLIFY_GITHUB_ORG: example-org
+          COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+          PROJECT_UUID: ${{ vars.COOLIFY_PROJECT_UUID }}
+          ENVIRONMENT_UUID: ${{ vars.COOLIFY_ENVIRONMENT_UUID }}
+          SERVER_UUID: ${{ vars.COOLIFY_SERVER_UUID }}
+          GITHUB_APP_UUID: ${{ vars.COOLIFY_GITHUB_APP_UUID }}
+          DESTINATION_UUID: ${{ vars.COOLIFY_DESTINATION_UUID }}
+        run: |
+          set -euo pipefail
+          fail() { printf '%s\n' "$*" >&2; exit 1; }
+          api() {
+            local method=$1 path=$2
+            shift 2
+            curl --disable --fail --silent --show-error --max-time 60 --proto '=https' \
+              --header @<(printf 'Authorization: Bearer %s\n' "$COOLIFY_API_TOKEN") \
+              --header 'Accept: application/json' --header 'Content-Type: application/json' \
+              --request "$method" "$COOLIFY_URL/api/v1$path" "$@" ||
+              fail "Coolify $method $path failed; check access and configuration before rerunning."
+          }
+
+          if [[ ! -e coolify.json ]]; then
+            echo 'No coolify.json; nothing to deploy.'
+            exit 0
+          fi
+          [[ -f coolify.json && ! -L coolify.json && -f Dockerfile && ! -L Dockerfile ]] ||
+            fail 'Expected regular coolify.json and Dockerfile files at the repository root.'
+          port=$(jq -ers 'select(length == 1) | first | select(keys == ["port"]) | .port |
+            select(type == "number" and . == floor and . >= 1 and . <= 65535)' coolify.json) ||
+            fail 'coolify.json must contain one integer port from 1 to 65535.'
+          [[ -n $COOLIFY_API_TOKEN && $COOLIFY_API_TOKEN != *[[:space:]]* ]] ||
+            fail 'Missing or invalid COOLIFY_API_TOKEN.'
+          for id in "$PROJECT_UUID" "$ENVIRONMENT_UUID" "$SERVER_UUID" "$GITHUB_APP_UUID" "$DESTINATION_UUID"; do
+            [[ $id =~ ^[a-zA-Z0-9-]+$ ]] || fail 'Missing or invalid Coolify target UUID.'
+          done
+          repo=$(jq -nr --arg repo "$GITHUB_REPOSITORY" '$repo | ascii_downcase')
+          name=${repo#*/}
+          [[ ${repo%%/*} == "$COOLIFY_GITHUB_ORG" ]] || fail 'Repository is outside the configured organization.'
+          [[ $name =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$ ]] ||
+            fail 'Repository name must be a DNS label for the default app domain.'
+
+          apps=$(api GET /applications | jq -ec --arg repo "$repo" '
+            if type != "array" then error("Unexpected Coolify application list") else . end |
+            [ .[] | select((.git_repository // "" | ascii_downcase |
+              sub("^(https?://github\\.com/|ssh://git@github\\.com/|git@github\\.com:)"; "") |
+              sub("/$"; "") | sub("\\.git$"; "")) == $repo) |
+              {uuid, git_branch, build_pack} ]')
+          count=$(jq -r length <<< "$apps")
+          case "$count" in
+            0)
+              api GET "/servers/$SERVER_UUID/destinations" | jq -e --arg uuid "$DESTINATION_UUID" \
+                'any(.[]; .uuid == $uuid)' > /dev/null ||
+                fail 'The configured destination is not on the configured server.'
+              payload=$(jq -nc --arg project "$PROJECT_UUID" --arg environment "$ENVIRONMENT_UUID" \
+                --arg server "$SERVER_UUID" --arg source "$GITHUB_APP_UUID" \
+                --arg destination "$DESTINATION_UUID" --arg repo "$GITHUB_REPOSITORY" \
+                --arg branch "$GITHUB_REF_NAME" --arg name "$name" \
+                --arg port "$port" --arg domain "https://$name.$COOLIFY_APPS_DOMAIN" \
+                '{project_uuid:$project, environment_uuid:$environment, server_uuid:$server,
+                  github_app_uuid:$source, destination_uuid:$destination, git_repository:$repo,
+                  git_branch:$branch, name:$name, build_pack:"dockerfile", ports_exposes:$port,
+                  domains:$domain, instant_deploy:false, is_auto_deploy_enabled:false}')
+              uuid=$(api POST /applications/private-github-app --data-binary "$payload" |
+                jq -er '.uuid | strings | select(test("^[a-zA-Z0-9-]+$"))') ||
+                fail 'No new app UUID returned; check Coolify before rerunning.'
+              ;;
+            1)
+              uuid=$(jq -er --arg branch "$GITHUB_REF_NAME" '
+                .[0] | select(.git_branch == $branch and .build_pack == "dockerfile") |
+                .uuid | strings | select(test("^[a-zA-Z0-9-]+$"))' <<< "$apps") ||
+                fail 'Existing app differs in branch or build pack; review it in Coolify.'
+              api GET "/projects/$PROJECT_UUID/$ENVIRONMENT_UUID" |
+                jq -e --arg uuid "$uuid" 'any(.applications[]; .uuid == $uuid)' > /dev/null ||
+                fail 'Existing app is not in the configured environment.'
+              api GET "/applications/$uuid/destinations" |
+                jq -e --arg server "$SERVER_UUID" --arg destination "$DESTINATION_UUID" \
+                  'length == 1 and .[0].is_primary and .[0].server_uuid == $server and .[0].uuid == $destination' > /dev/null ||
+                fail 'Existing app does not have exactly the configured server and destination.'
+              api GET "/applications/$uuid" | jq -e --arg port "$port" \
+                '(.ports_exposes | tostring) == $port and .settings.is_auto_deploy_enabled == false' > /dev/null ||
+                fail 'Set the documented port and disable Coolify Auto Deploy before enabling Actions.'
+              ;;
+            *) fail 'Multiple apps match this repository; resolve the ambiguity in Coolify.' ;;
+          esac
+          payload=$(jq -nc --arg uuid "$uuid" '{uuid:$uuid}')
+          deployment=$(api POST /deploy --data-binary "$payload" |
+            jq -er --arg uuid "$uuid" '.deployments[] |
+              select(.resource_uuid == $uuid) | .deployment_uuid | strings |
+              select(test("^[a-zA-Z0-9-]+$"))') ||
+            fail 'Coolify did not return a deployment UUID; check the app in Coolify.'
+          printf 'Coolify deployment requested: %s. Check its outcome in Coolify.\n' "$deployment"

@@ -80,7 +80,9 @@ bleibt deine Werkstatt.
 
 **Empfohlen: Apps selbst anlegen.** Nach der einmaligen Einrichtung legst du
 private Repositorys und Apps in deinem Coolify-Team auf dem separaten
-Deployment-Host an. Ein Push zu GitHub legt keine Coolify-Ressource an.
+Deployment-Host an. Der Replit Agent kann beides mit deiner Freigabe erledigen.
+Ein Push allein legt keine App an, außer der Admin hat den optionalen
+Actions-Workflow aktiviert.
 
 **Alternative mit einem Host:** Der Admin legt jede App an. Nenne ihm
 Repository (`owner/repo`) und Branch.

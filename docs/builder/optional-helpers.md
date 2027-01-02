@@ -106,7 +106,7 @@ below, a short expiry, and delete it when you no longer need it.
 
 ### A4. Create a private repository
 
-Use `gh` only if you prefer it to making the repo in the browser or Git pane.
+Use `gh` yourself or let Replit Agent run it in [step 2](02-connect-replit-to-github.md).
 It needs a **separate**, more powerful token, so keep it short-lived.
 
 1. Use the dedicated organization where you confirmed private repository
@@ -120,9 +120,10 @@ It needs a **separate**, more powerful token, so keep it short-lived.
    | **Expiration** | 7 days |
    | **Repository access** | **All repositories** (a new repository doesn't exist yet, so you can't select it) ⚠️ Verify |
    | **Repository permissions** | **Administration**: **Read and write** ([GitHub: permissions for creating repositories](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens)) |
+   | **For Agent to also push** | **Contents**: **Read and write**. Do not add extra permissions for workflow files; use the manual path if a push needs them. |
 
 3. Put it in **Secrets** as `GH_TOKEN`, replacing the read-only one.
-4. In the **Shell**:
+4. Ask Agent as described in step 2, or create only the repo yourself in the **Shell**:
 
    ```sh
    gh repo create example-org/example-app --private
@@ -130,7 +131,7 @@ It needs a **separate**, more powerful token, so keep it short-lived.
 
    ([`gh repo create`](https://cli.github.com/manual/gh_repo_create)). Then
    connect it in Replit's Git pane as in [step 2](02-connect-replit-to-github.md).
-5. **Right away:** delete this token on GitHub (see A5) and put the
+5. **After creation (and any approved push):** delete this token on GitHub (see A5) and put the
    read-only token back if you still need it.
 
 ### A5. Revoke the token

@@ -25,7 +25,7 @@ Replit and GitHub are separate websites. In this step you:
    organization (its folder in the filing cabinet), and
 3. **push** your app's code from Replit into that repository.
 
-You'll do all of it with buttons in Replit's **Git** pane. **You never need to
+The manual path uses buttons in Replit's **Git** pane. **You never need to
 type commands** in the Shell or Console. If any guide (or the Replit Agent)
 suggests typing `git ...` commands, you can ignore that and use the buttons
 below instead.
@@ -38,6 +38,20 @@ the repository assigned by the admin. Personal repositories are a separate
 </details>
 
 ---
+
+## Fast path: Let Replit Agent connect and push
+
+1. Install the [skill](../../replit-skill/README.md). Set up `gh` and the
+   short-lived GitHub token in [Optional helpers](optional-helpers.md#a4-create-a-private-repository).
+2. In Replit **Agent**: **“Use `coolify-ready` to connect this project to
+   `example-org/example-app` on `main`. Keep the repo private and ask before
+   creating it or pushing.”** Replace the example repository and branch.
+3. Check the repo, branch and commits before approving. After Agent confirms
+   the private repo and latest commit on GitHub, [revoke the token](optional-helpers.md#a5-revoke-the-token)
+   if you no longer need it. If `gh`, token approval or access fails, use the
+   Git pane below. Don't make the repo public or force a push.
+
+## Manual fallback: Use Replit's Git pane
 
 ## 1. Open the Git pane of your project
 

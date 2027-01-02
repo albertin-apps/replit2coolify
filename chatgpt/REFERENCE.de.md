@@ -2,7 +2,7 @@
 
 [English](REFERENCE.md) · **Deutsch**
 
-**Kit-Stand:** 2027-01-01. Zeigt die Kopie auf GitHub ein neueres Datum,
+**Kit-Stand:** 2027-01-02. Zeigt die Kopie auf GitHub ein neueres Datum,
 sollte der Builder [den Coach aktualisieren](README.de.md#coach-schon-eingerichtet-so-aktualisierst-du-ihn).
 
 Lade diese Datei als Projektdatei in das ChatGPT-Projekt des Coaches hoch. Die
@@ -68,6 +68,29 @@ einen Screenshot ohne private Angaben und prüfe
 | Projekt herunterladen | Drei-Punkte-Menü oben im Dateibaum → **Download as zip**. |
 
 ## Prüfpunkte je Schritt
+
+### Abkürzungen mit dem Agent (in Replit, nicht in ChatGPT)
+
+1. **Schritt 2:** Biete `coolify-ready` an, um mit `gh` ein privates
+   Repository anzulegen und zu pushen. Verweise auf Token-Einrichtung und
+   Widerruf unter „Optionale Helfer“. Prüfe Owner, Repo, Branch und Commit.
+   Bei Problemen nutze den Git-Bereich.
+2. **Schritt 4:** Bei `Dockerfile` im Hauptordner und gepushtem `coolify.json`:
+   „Stelle diese App mit `coolify-ready` auf Coolify bereit.“ Der Builder
+   erstellt unter **Keys & Tokens → API Tokens** ein Team-Token mit
+   `read`/`write`/`deploy`, nie root. In Replit Secrets gehören `COOLIFY_URL`
+   und `COOLIFY_API_TOKEN`. Agent prüft das Ziel und fragt vor jeder Änderung.
+   Fehlen Werkzeuge, Rechte oder Voraussetzungen, nutze das Dashboard.
+   Keine Umleitung der laufenden App.
+3. **Schritt 5:** „Bring diese App zu Coolify“ prüft den Stand und fragt vor
+   Vorbereitung, GitHub-Verbindung/Push und Bereitstellung. Bei Fehlern stoppt Agent.
+4. **Fehlerbehebung:** Bitte Agent um Diagnose ohne Änderungen. Bevorzuge
+   `COOLIFY_DIAGNOSTICS_TOKEN` nur für die App mit `read`. Build-Protokolle
+   erfordern optional `read:sensitive` (kann Secrets zeigen; vor Ort prüfen).
+   Bitte nur um eine bereinigte Zusammenfassung. Nicht mehr benötigte Tokens widerrufen.
+
+Der optionale Actions-Trigger wird vom Admin gepflegt. Nutze nicht beide
+Wege zum Anlegen gleichzeitig; schalte Coolify Auto Deploy neben Actions aus.
 
 ### Schritt 1: GitHub-Konto und Organisation
 

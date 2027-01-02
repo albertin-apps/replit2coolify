@@ -124,6 +124,20 @@ you switched keys.
 
 ## Deploying on Coolify
 
+### Let Replit Agent diagnose (read-only)
+
+1. In your Coolify team, create a short-lived token as in [step 4](04-deploy-on-coolify.md#fast-path-let-replit-agent-deploy-it),
+   scoped to this app, with **read** only. Add **read:sensitive** only if
+   you need build logs and accept that it can also expose app secrets.
+   ⚠️ Verify on your instance: v4.7.13 source uses these abilities and
+   omits build logs without sensitive-read access.
+2. Save it in Replit **Secrets** as `COOLIFY_DIAGNOSTICS_TOKEN` with the
+   `COOLIFY_URL` from step 4. In **Agent**: **“Use `coolify-ready` to diagnose
+   this app's latest Coolify deployment. Make no changes and show no raw logs.”**
+3. Use the plain-language findings to decide what to fix. If logs are hidden,
+   read them in Coolify as below. Revoke the diagnostic token in Coolify and
+   remove it from Replit Secrets when finished.
+
 ### How to read the logs
 
 There are two kinds of log in Coolify:

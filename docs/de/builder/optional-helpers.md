@@ -112,9 +112,9 @@ eine kurze Laufzeit, und lösche es, sobald du es nicht mehr brauchst.
 
 ### A4. Ein privates Repository anlegen
 
-Nutze `gh` nur, wenn du das Repository lieber so statt im Browser oder im
-Git-Bereich anlegst. Dafür brauchst du ein **eigenes**, mächtigeres Token
-mit kurzer Laufzeit.
+Nutze `gh` selbst oder lass es den Replit Agent in
+[Schritt 2](02-connect-replit-to-github.md) ausführen. Dafür brauchst du ein
+**eigenes**, mächtigeres Token mit kurzer Laufzeit.
 
 1. Nutze die Organisation, in der du das Anlegen privater Repositorys in
    [Schritt 1](01-create-github-account.md) bestätigt hast. Schränkt sie den
@@ -127,10 +127,11 @@ mit kurzer Laufzeit.
    | **Expiration** | 7 Tage |
    | **Repository access** | **All repositories** (ein neues Repository gibt es noch nicht, du kannst es also nicht auswählen) ⚠️ Prüfen |
    | **Repository permissions** | **Administration**: **Read and write** ([GitHub: Berechtigungen zum Anlegen von Repositorys](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens)) |
+   | **Wenn der Agent auch pusht** | **Contents**: **Read and write**. Vergib für Workflow-Dateien keine zusätzlichen Berechtigungen; nutze bei Bedarf den manuellen Weg. |
 
 3. Speichere es in **Secrets** als `GH_TOKEN` und ersetze damit das
    Nur-Lese-Token.
-4. In der **Shell**:
+4. Nutze den Agent wie in Schritt 2 oder lege nur das Repo selbst in der **Shell** an:
 
    ```sh
    gh repo create example-org/example-app --private
@@ -139,7 +140,7 @@ mit kurzer Laufzeit.
    ([`gh repo create`](https://cli.github.com/manual/gh_repo_create)). Verbinde
    es danach im Git-Bereich von Replit wie in
    [Schritt 2](02-connect-replit-to-github.md).
-5. **Sofort danach:** Lösche dieses Token auf GitHub (siehe A5) und setze bei
+5. **Nach dem Anlegen (und einem freigegebenen Push):** Lösche dieses Token auf GitHub (siehe A5) und setze bei
    Bedarf wieder das Nur-Lese-Token ein.
 
 ### A5. Das Token widerrufen

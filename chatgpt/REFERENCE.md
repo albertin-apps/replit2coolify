@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](REFERENCE.de.md)
 
-**Kit version:** 2027-01-01. If the copy on GitHub shows a later date, the
+**Kit version:** 2027-01-02. If the copy on GitHub shows a later date, the
 builder should [refresh the coach](README.md#already-set-up-the-coach-refresh-it).
 
 Upload this file to the coach's ChatGPT Project as a project file. The short
@@ -68,6 +68,27 @@ screenshot with private details hidden, and check
 | Download project | Three-dot menu at the top of the file tree → **Download as zip**. |
 
 ## Step checks
+
+### Agent shortcuts (run inside Replit, not ChatGPT)
+
+1. **Step 2:** Offer `coolify-ready` for private repo creation and push via
+   `gh`. Link the GitHub token setup and revocation in Optional helpers.
+   Confirm owner, repo, branch and commit; fall back to the Git pane.
+2. **Step 4:** For a root Dockerfile and pushed `coolify.json`, recommend
+   “Use `coolify-ready` to deploy this app to Coolify.” The builder creates
+   a team `read`/`write`/`deploy` token under **Keys & Tokens → API Tokens**,
+   never root, and sets `COOLIFY_URL` and `COOLIFY_API_TOKEN` in Replit Secrets.
+   Agent checks the target and asks for a yes before every change. If tools,
+   permissions or prerequisites fail, use the dashboard. No live cutover.
+3. **Step 5:** “Move this app to Coolify” checks what's complete, then asks
+   before preparing, connecting/pushing and deploying. It stops on errors.
+4. **Troubleshooting:** Ask Agent for read-only diagnosis. Prefer an
+   app-scoped `COOLIFY_DIAGNOSTICS_TOKEN` with `read`; build logs need
+   optional `read:sensitive` (may expose secrets; verify on the instance).
+   Request only a sanitized summary. Revoke unused tokens in Coolify.
+
+The optional admin-maintained Actions trigger is separate; don't run both
+provisioning paths at once or enable Coolify Auto Deploy alongside it.
 
 ### Step 1: GitHub account and organization
 

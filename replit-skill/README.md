@@ -2,10 +2,10 @@
 
 **English** · [Deutsch](README.de.md)
 
-This skill tells Replit Agent how to prepare your app for another host without breaking the **Run** button you already use. It does not publish to GitHub, move your live data, or deploy the app. Try it on one app first.
+This skill tells Replit Agent how to prepare your app without breaking **Run**. Preparation does not push, deploy or move live data. Separate commands can connect to GitHub, deploy to Coolify or diagnose a deployment. Try it on one app first.
 
 After the skill runs, use `DEPLOY_NOTES.md` to
-[add the app in Coolify](../docs/builder/04-deploy-on-coolify.md) on your team's
+[let Agent deploy it to Coolify](../docs/builder/04-deploy-on-coolify.md) on your team's
 separate deployment host. On the single-host alternative, send the repository,
 branch and notes to the admin instead.
 

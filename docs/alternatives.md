@@ -157,19 +157,15 @@ before installing.
 
 ## 5. Coolify API automation
 
-**What it is:** a script or GitHub Action calls Coolify's API to create the application
-for a repo (and optionally deploy it). Details and an outline:
-[admin step 6](admin/06-api-automation.md).
+**Recommended for eligible apps:** [Replit Agent calls the API](builder/04-deploy-on-coolify.md)
+from the Repl with the builder's token and asks before every change. The
+dashboard remains the fallback. **Optional:** the admin can opt repositories
+into [GitHub Actions provisioning](admin/06-api-automation.md), taking on
+workflow and token maintenance.
 
-| Pros | Cons |
-|---|---|
-| "Add new app" becomes one button (or fully automatic) | Requires someone comfortable with APIs, tokens and YAML |
-| Consistent settings (domain pattern, limits) for every app | API fields change between Coolify releases, so it needs maintenance |
-| | Tokens with write access are sensitive; a leak is serious |
-| | Coolify must be reachable from GitHub's runners |
-
-**Verdict:** optional and advanced. Only worth it once manual adding becomes a real
-bottleneck.
+ChatGPT coaches rather than calling Coolify. The kit doesn't use custom MCP
+connectors; [OpenAI documents full custom MCP support, including writes](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt)
+for Business and Enterprise/Edu workspaces, not Pro.
 
 ---
 

@@ -79,7 +79,8 @@ your apps aren't tied to a single platform. Replit stays the place where you bui
 
 **Recommended: self-service.** After the one-time setup, you create private
 repositories and add apps in your Coolify team on the separate deployment host.
-A push to GitHub doesn't create a Coolify resource.
+Replit Agent can do both with your approval. A push alone doesn't create an app
+unless the admin has enabled the optional Actions workflow.
 
 **Single-host alternative:** the admin adds every app. Send them the
 repository name (`owner/repo`) and branch.

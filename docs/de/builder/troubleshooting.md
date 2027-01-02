@@ -132,6 +132,22 @@ nach einem Schlüsselwechsel.
 
 ## Bereitstellung auf Coolify
 
+### Replit Agent diagnostiziert ohne Änderungen
+
+1. Erstelle in deinem Coolify-Team wie in [Schritt 4](04-deploy-on-coolify.md#schnellweg-replit-agent-stellt-die-app-bereit)
+   ein kurzlebiges Token nur für diese App mit **read**. Ergänze
+   **read:sensitive** nur, wenn du Build-Protokolle brauchst und akzeptierst,
+   dass damit auch App-Secrets sichtbar sein können. ⚠️ Prüfen: Der Quellcode
+   von v4.7.13 nutzt diese Berechtigungen und blendet Build-Protokolle ohne
+   Zugriff auf vertrauliche Daten aus.
+2. Speichere das Token unter `COOLIFY_DIAGNOSTICS_TOKEN` in Replit **Secrets**,
+   neben `COOLIFY_URL` aus Schritt 4. Im **Agent**: **„Diagnostiziere das
+   letzte Coolify-Deployment dieser App mit `coolify-ready`. Ändere nichts
+   und zeige keine Rohprotokolle.“**
+3. Entscheide anhand der Zusammenfassung, was zu beheben ist. Fehlen die
+   Protokolle, lies sie wie unten beschrieben in Coolify. Widerrufe danach
+   das Diagnose-Token in Coolify und lösche es aus Replit Secrets.
+
 ### Protokolle lesen
 
 In Coolify gibt es zwei Arten von Protokollen:

@@ -157,19 +157,16 @@ Installation [getrennte Hosts](admin/01-server-and-coolify.md).
 
 ## 5. Automatisierung über die Coolify-API
 
-Ein Skript oder eine GitHub Action legt die Anwendung über die Coolify-API
-für ein Repository an und kann sie auch direkt bereitstellen. Siehe
-[Admin-Schritt 6](admin/06-api-automation.md).
+**Empfohlen für geeignete Apps:** Der [Replit Agent ruft die API](builder/04-deploy-on-coolify.md)
+aus Replit mit dem Token des Builders auf und fragt vor jeder Änderung.
+Das Dashboard bleibt der Ausweichweg. **Optional:** Der Admin kann
+Repositorys für [GitHub-Actions-Bereitstellung](admin/06-api-automation.md)
+freischalten und pflegt Workflow und Token.
 
-| Vorteile | Nachteile |
-|---|---|
-| Eine neue App kann auf Knopfdruck oder automatisch angelegt werden. | Jemand muss sich mit APIs, Token und YAML auskennen. |
-| Einheitliche Einstellungen für Domains und Ressourcenlimits. | API-Felder können sich zwischen Coolify-Versionen ändern. |
-| | Schreibberechtigte Token sind sensibel. |
-| | Coolify muss von GitHub-Runnern aus erreichbar sein. |
-
-**Fazit:** Optional und für Fortgeschrittene. Es lohnt sich vor allem, wenn das
-manuelle Anlegen vieler neuer Apps zu viel Zeit kostet.
+ChatGPT leitet an, ruft Coolify aber nicht auf. Das Kit nutzt keine eigenen
+MCP-Connectoren. [Laut OpenAI](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt)
+gibt es volle Unterstützung für eigenes MCP mit Schreibzugriff in Business-
+und Enterprise/Edu-Workspaces, nicht in Pro.
 
 ## 6. Warum das Kit GitHub nutzt
 

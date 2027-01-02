@@ -4,8 +4,9 @@
 
 **Zeitaufwand:** etwa 15–30 Minuten pro App, einschließlich Wartezeit
 beim ersten Build.
-**Empfohlener Weg:** Folge den Schritten selbst in deinem Coolify-Team auf
-dem separaten Deployment-Host, den der Admin eingerichtet hat.
+**Empfohlener Weg:** Lass den Replit Agent auf dem separaten Deployment-Host
+deines Teams bereitstellen. Falls der API-Weg nicht passt, nutze die manuellen
+Schritte unten.
 
 <details>
 <summary>Alternative: Der Admin legt die App auf einem Host an</summary>
@@ -41,7 +42,9 @@ Dein Code liegt auf GitHub. Jetzt sagst du Coolify:
 5. **welche Webadresse** Besucher verwenden sollen.
 
 Du oder der Admin musst jede App in Coolify hinzufügen und konfigurieren.
-Ein Push zu GitHub legt keine Coolify-Ressource an. Nach der Einrichtung
+Normalerweise legt ein Push zu GitHub keine Coolify-Ressource an. Der Admin
+kann ein Repository für [GitHub-Actions-Bereitstellung](../admin/06-api-automation.md)
+freischalten. Ansonsten gilt: Nach der Einrichtung
 lösen Pushes auf den konfigurierten Branch automatisch Deployments aus,
 wenn **Auto Deploy** aktiviert ist.
 
@@ -67,8 +70,47 @@ wenn **Auto Deploy** aktiviert ist.
       Replits GitHub-Freigabe gibt Coolify keinen Zugriff. Für persönliche
       Repositories siehe [Alternativen](../alternatives.md).
 
-> **💬 Frag deinen ChatGPT-Coach** *(optional)*. Lass dich Bildschirm für
-> Bildschirm durch Coolify führen:
+## Schnellweg: Replit Agent stellt die App bereit
+
+1. Prüfe, ob der Agent `Dockerfile`, `DEPLOY_NOTES.md` und `coolify.json` im
+   Hauptordner vorbereitet und gepusht hat. Nutze bei Compose oder noch
+   fehlender Datenbank, Volume-Einrichtung oder Datenmigration den manuellen Weg.
+2. **Einmalig:** Melde dich mit deinem Coolify-Konto an und wechsle in dein
+   Team. Öffne **Keys & Tokens → API Tokens → New token**. Wähle **read**,
+   **write** und **deploy** nur für dieses Team, mit kurzer Laufzeit.
+   Wähle nie **root**. Lass dir vom Admin bestätigen, dass die REST-API aktiv ist.
+3. Hinterlege in Replit **Secrets** die HTTPS-Adresse vom Admin unter
+   `COOLIFY_URL` und das Token unter `COOLIFY_API_TOKEN`. Hinterlege dort
+   auch freigegebene, übertragbare App-Werte. Füge keine Werte im Agent-Chat ein.
+4. Im **Agent**-Chat: **„Stelle diese App mit dem Skill `coolify-ready` auf
+   Coolify bereit. Zeig mir das Ziel und frage vor jeder Änderung. Gib keine
+   geheimen Werte aus.“** Bestätige Team, Repository, Branch und Domain.
+   Öffne danach die App über HTTPS und prüfe ihre Hauptfunktion.
+
+<details>
+<summary>Berechtigungen, manueller Ausweichweg und Widerruf</summary>
+
+⚠️ Prüfen: Laut Quellcode von v4.7.13 kann ein Member mit teamweitem
+Write/Deploy das Token erstellen und Apps auf dem Deployment-Host des Teams
+anlegen, konfigurieren und bereitstellen, sofern Ressource und GitHub App es
+zulassen. Projektbezogene Tokens können keine teamweiten Ziele oder privaten
+GitHub-Quellen nutzen. Erhöhe bei Zugriffsfehlern nicht deine Rolle. Der Agent
+prüft `curl` und `jq` in der Replit-Shell; ihre Verfügbarkeit und der API-Weg
+müssen noch praktisch getestet werden. Nutze einen freien, vom Admin
+freigegebenen Hostnamen mit eingerichtetem DNS; Coolifys automatisches DNS
+muss für diese Domain aus sein. Nutze bei Fehlern den manuellen Weg.
+Starte diesen Weg nicht gleichzeitig mit der GitHub-Actions-Bereitstellung.
+
+Wenn du fertig bist oder das Token offengelegt wurde: Wähle unter
+**Keys & Tokens → API Tokens** beim Token **Revoke**, bestätige und lösche
+danach `COOLIFY_API_TOKEN` aus Replit Secrets. Für Status und Protokolle genügt
+der [Diagnoseweg ohne Änderungen](troubleshooting.md#replit-agent-diagnostiziert-ohne-änderungen).
+
+</details>
+
+## Manueller Ausweichweg: Das Coolify-Dashboard
+
+> **💬 Frag deinen ChatGPT-Coach** *(optional)* nach Hilfe Bildschirm für Bildschirm:
 >
 > *„Ich bin bei Schritt 4 der Builder-Anleitung und stelle meine App in
 > Coolify bereit. Mein Repository ist `example-org/example-app` auf dem

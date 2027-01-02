@@ -58,6 +58,25 @@ oder der App-Daten.
 
 </details>
 
+### Optional: Backup-Übersicht per API
+
+1. Erstelle im zu prüfenden Team unter **Keys & Tokens → API Tokens** ein
+   kurzlebiges Token nur mit **read**. Wiederhole das bei Bedarf pro Team.
+   ⚠️ Prüfen: Der Quellcode von v4.7.13 stellt `GET /api/v1/databases` und
+   `GET /api/v1/databases/{uuid}/backups` mit dieser Berechtigung und
+   Datenbankzugriff bereit; das Skript wurde nicht an einer laufenden Instanz getestet.
+2. Setze `COOLIFY_URL` auf die vertrauenswürdige HTTPS-Adresse (z. B.
+   `https://coolify.example.com`) und lade `COOLIFY_BACKUP_TOKEN` aus deinem
+   Secret-Speicher in die Shell-Umgebung. Führe mit Bash, curl und jq im
+   Kit-Hauptordner `bash examples/coolify-backup-report.sh` aus
+   ([Skript](../../../examples/coolify-backup-report.sh)).
+3. Prüfe die `schedules`-Listen: Leer heißt kein Zeitplan, `enabled: false`
+   heißt deaktiviert. `last_started_at` und `last_status` zeigen den letzten
+   erfassten Versuch (`null` heißt unbekannt). Erfasst werden eigenständige
+   Coolify-Datenbanken im Team, keine Volume- oder Instanz-Backups. Ob sich
+   ein Backup wiederherstellen lässt, prüfst du weiterhin manuell auf einem
+   Wegwerfziel. Widerrufe das Token danach unter **API Tokens**.
+
 ## Eine bestehende Installation umziehen
 
 Nutze die Schritte für eine Neuinstallation nicht auf einem Host mit laufenden
