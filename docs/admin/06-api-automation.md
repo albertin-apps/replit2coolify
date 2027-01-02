@@ -1,133 +1,131 @@
-# 6. (Optional, advanced) Automating "add new app" with the Coolify API
+# 6. (Optional) Provision apps on push with GitHub Actions
 
 [Deutsch](../de/admin/06-api-automation.md) · [Admin checklist](README.md)
 
-> **Optional admin automation.** The recommended [builder self-service](04-builder-access.md)
-> uses the dashboard and needs no API token. API calls also require token
-> permissions; they don't bypass the user's access.
-> Everything below is an **outline to adapt, not a tested product**.
-> Check each request against the API section of the official docs
-> (<https://coolify.io/docs>) first.
+**Optional and admin-maintained.** The recommended builder path is still
+[Replit Agent](../builder/04-deploy-on-coolify.md#fast-path-let-replit-agent-deploy-it).
+Choose this workflow only for repositories you want GitHub Actions to deploy.
+API calls do not bypass Coolify's access policies.
 
-## What can be automated
+## 1. Set up API access and credentials
 
-Coolify has a REST API (`https://coolify.example.com/api/v1/...`, bearer-token auth).
-Among other things it can:
+1. On the management host, check **Instance Settings → Advanced → API and MCP →
+   API access**. ⚠️ Verify the labels and IP allowlist for your version. The
+   runner and (for the builder path) Replit Shell must reach the API over trusted
+   HTTPS; don't disable TLS checks or open an internal host to make this work.
+2. In the target team, use a dedicated automation identity with team-wide
+   Write/Deploy (not an instance admin). Create a short-expiry token with
+   **read**, **write** and **deploy**. Don't select **root**. Use a separate
+   credential per team and restrict the corresponding **organization Actions
+   secret** to selected repositories only. Keep it out of Git and logs.
+3. In that team's Coolify instance, identify the project, environment,
+   deployment server, Docker destination and GitHub App source. In each
+   approved repository set Actions variables `COOLIFY_PROJECT_UUID`,
+   `COOLIFY_ENVIRONMENT_UUID`, `COOLIFY_SERVER_UUID`, `COOLIFY_DESTINATION_UUID`
+   and `COOLIFY_GITHUB_APP_UUID`. Use the configured deployment host, not
+   `localhost`.
 
-- list servers, projects and GitHub App sources,
-- **create an application from a private repo via a GitHub App**
-  (`POST /api/v1/applications/private-github-app`),
-- set environment variables on an application,
-- trigger a deployment (`GET`/`POST /api/v1/deploy?uuid=...`).
+<details>
+<summary>Access and credential trade-offs</summary>
 
-Official endpoint page for app creation:
-<https://coolify.io/docs/api/endpoints/applications/create-private-github-app-application>
+⚠️ Verify on your instance. The [Coolify API docs](https://coolify.io/docs/api/endpoints/applications/create-private-github-app-application)
+and [v4.7.13 source](https://github.com/coollabsio/coolify/tree/v4.7.13) confirm
+the routes and payloads. A Member with team-wide Write can mint `read`,
+`write`, `deploy`, and optionally `read:sensitive`; Write includes the
+underlying resource grants but the token needs the explicit route abilities.
+Create additionally checks environment Write, permission to place on the
+server, and team-wide Write for the GitHub App source. Team admin is still
+required for options like `include_coolify_default_variables` and
+`redact_all_env_values_in_logs`; the example does not set them.
 
-## 1. Enable the API and create a token
+Anyone who can change a workflow in an allowed repo can use the team token
+outside the template. Write/deploy access can expose secrets through a
+modified app even without `read:sensitive`. Use a dedicated team for the
+approved apps, protect the default branch and workflow files, restrict who
+can push and edit Actions settings, and do not give the token to repositories
+whose maintainers you don't trust with that team's resources. The source
+GitHub App's organization-wide repo access is another reason to restrict
+which repos get the token. Rotate regularly: replace the Actions secret,
+verify the new token, and revoke the old one in **Keys & Tokens → API Tokens**.
+If exposed, revoke immediately and remove the organization secret.
 
-1. Make sure API access is enabled in Coolify's instance settings (it's an instance-level
-   toggle in some versions). ⚠️ Verify the location for your version.
-2. Open **Keys & Tokens → API tokens** and create a token.
-   - **⚠️ Verify (v4.7.13 source):** the private GitHub App endpoint needs a
-     token with **write** (and **deploy** if deploying). The user behind the
-     token still needs environment Write, permission to place the app on the
-     server, and team-wide Write to use the GitHub source. `localhost` still
-     requires admin placement permission.
-   - Don't use **root** for automation. Grant the least permission that works.
-   - Scope it to the team that owns the project.
-3. Store it only in a secret store (for example GitHub Actions secrets). Never commit it.
+</details>
 
-## 2. Collect the IDs once
+## 2. Copy the workflow and opt in a repository
 
-```bash
-export COOLIFY_URL="https://coolify.example.com"
-export COOLIFY_TOKEN="<paste token; do not commit>"
+1. Copy the [reusable workflow](../../examples/coolify-deploy.yml) to
+   `.github/workflows/coolify-deploy.yml` in a private, admin-maintained
+   `deployment-workflows` repo under your organization. Replace the example
+   Coolify HTTPS origin, apps domain suffix and GitHub organization in the
+   file; use an unused hostname per app under an existing DNS/proxy setup.
+   Keep Coolify automatic DNS off for this suffix so assigning a domain does
+   not change provider DNS records.
+   Enable Actions access for the organization's callers in that repo's settings.
+   An org ruleset alone does not install this push trigger in repos.
+2. In each approved private app repository, add the caller below as
+   `.github/workflows/deploy.yml`. Replace `<org>` and `<reviewed-commit-sha>`
+   with your organization and the full reviewed commit SHA from the workflow
+   repo. This example uses `main`; use the app repo's default branch.
+   Map `COOLIFY_API_TOKEN` to that team's selected-repository org secret
+   (name it per team if needed). Don't use `secrets: inherit`.
 
-curl -s -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_URL/api/v1/servers"     | jq '.[] | {uuid, name}'
-curl -s -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_URL/api/v1/projects"    | jq '.[] | {uuid, name}'
-curl -s -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_URL/api/v1/github-apps" | jq '.[] | {uuid, name}'
-```
+   ```yaml
+   name: Deploy to Coolify
+   on:
+     push:
+       branches: [main]
+   permissions:
+     contents: read
+   jobs:
+     deploy:
+       uses: <org>/deployment-workflows/.github/workflows/coolify-deploy.yml@<reviewed-commit-sha>
+       secrets:
+         COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+   ```
 
-⚠️ Verify that `/api/v1/github-apps` exists in your version. If it doesn't, the GitHub App's
-UUID is shown in its URL in the dashboard (**Sources → your app**).
+3. Push the root `Dockerfile` and `coolify.json` generated by the
+   [Replit skill](../../replit-skill/README.md). `coolify.json` contains only
+   the integer internal HTTP port, e.g. `{"port":8080}`. A push without it
+   skips provisioning. The workflow creates a missing app, reuses a matching
+   one, and reports the queued deployment ID, not a successful rollout.
+   Check the result in Coolify.
 
-## 3. Create an app for a repo (outline)
+<details>
+<summary>Before enabling the caller on apps with settings or secrets</summary>
 
-```bash
-REPO="family-apps/recipes"          # owner/name on GitHub
-NAME="${REPO#*/}"                   # "recipes"
+The workflow doesn't copy app variables or update settings on an existing
+app. If the first deploy needs secrets, volumes or other setup, create and
+configure the app using the builder Agent or Coolify UI **before** opting
+in. For later port or domain changes, configure the app with Agent or in
+Coolify before pushing. Never put app secrets in Git, `coolify.json` or
+workflow inputs. The workflow disables Coolify's **Auto Deploy** on apps
+it creates; turn it off manually for existing apps opting in, so there is
+only one push trigger. Do not create the same app from Actions and Agent
+or the dashboard concurrently. A Dockerfile in a subfolder or Compose
+needs a separate setup.
 
-curl -s -X POST "$COOLIFY_URL/api/v1/applications/private-github-app" \
-  -H "Authorization: Bearer $COOLIFY_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d @- <<JSON
-{
-  "project_uuid":     "$PROJECT_UUID",
-  "server_uuid":      "$SERVER_UUID",
-  "environment_name": "production",
-  "github_app_uuid":  "$GITHUB_APP_UUID",
-  "git_repository":   "$REPO",
-  "git_branch":       "main",
-  "build_pack":       "nixpacks",
-  "ports_exposes":    "3000",
-  "name":             "$NAME",
-  "domains":          "https://$NAME.apps.example.com",
-  "instant_deploy":   true
-}
-JSON
-```
+</details>
 
-⚠️ Verify every field name and allowed value (especially `build_pack`, `domains` and
-`environment_name` vs `environment_uuid`) against the endpoint page. They have changed
-across Coolify 4.x releases.
+## 3. Live checks still needed
 
-Things a real script must handle:
+These API paths are **source/docs-verified only**, not live-tested in this
+revision. Use a disposable private app and team on v4.7.13:
 
-- **Idempotency:** list existing applications first (`GET /api/v1/applications`) and skip
-  repos that already have one, or you'll create duplicates.
-- **Port:** read it from a file the [Replit skill](../../replit-skill/README.md) leaves in
-  the repo, if it does, rather than hard-coding `3000`.
-- **Secrets:** the API can set environment variables, but the *values* still have to come
-  from the builder. Don't put them in the repo or in workflow inputs that get logged.
-
-## 4. Wiring it up (pick one)
-
-**a) Manual button: GitHub Actions `workflow_dispatch` (recommended if you automate).**
-Create a private `ops` repo in the organization containing a workflow with one input
-(`repo`). The builder (or you) clicks **Run workflow**, types `family-apps/recipes`, and the
-job runs the script above using `COOLIFY_URL`, `COOLIFY_TOKEN`, `PROJECT_UUID`,
-`SERVER_UUID` and `GITHUB_APP_UUID` stored as **organization or repo secrets**.
-
-```yaml
-# .github/workflows/add-app.yml (outline)
-on:
-  workflow_dispatch:
-    inputs:
-      repo: { description: "owner/name of the repo to deploy", required: true }
-jobs:
-  add:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: ./scripts/add-app.sh "${{ inputs.repo }}"
-        env:
-          COOLIFY_URL:     ${{ secrets.COOLIFY_URL }}
-          COOLIFY_TOKEN:   ${{ secrets.COOLIFY_TOKEN }}
-          PROJECT_UUID:    ${{ secrets.PROJECT_UUID }}
-          SERVER_UUID:     ${{ secrets.SERVER_UUID }}
-          GITHUB_APP_UUID: ${{ secrets.GITHUB_APP_UUID }}
-```
-
-Requirement: GitHub-hosted runners must be able to reach your Coolify URL over HTTPS. A home
-server behind NAT needs a tunnel or a self-hosted runner.
-
-**b) Fully automatic: react to "repository created".** An organization webhook (or a
-scheduled workflow that lists org repos) can call the same script for every new repo.
-This is more moving parts and creates apps for repos that aren't ready yet, so it isn't
-recommended for a non-engineer's workflow.
-
-## Is this worth it?
-
-For one builder making a few apps a month: probably not. Option A or B in
-[Builder access](04-builder-access.md) is simpler and easier to debug. Automate when the
-manual step is clearly the bottleneck.
+1. In Replit Shell, check `gh`, `git`, `curl` and `jq`. Use a builder's
+   org-approved GitHub token to create and push a private repo; confirm the
+   commit, a second run reuses it, and revocation blocks further access.
+2. As a Member, mint the team token and verify discovery, private app creation,
+   port/domain and approved variable writes, deploy and polling. Verify HTTPS,
+   the app's main action, no duplicate on rerun, and no mutation after refusal
+   or a failed request. Verify token revocation and the manual fallback.
+3. Check diagnosis with an app-scoped `read` token, then with optional
+   `read:sensitive`; compare output to Coolify without logging sensitive data.
+   Confirm both tokens reject writes. Test the chained request resuming after
+   an already completed or failed stage.
+4. Try the workflow in an approved repo with and without the manifest. On
+   creation and a second push, check one app and one push trigger, and confirm
+   an unapproved repo cannot use the token. Check runner reachability and
+   actual deploy outcome in Coolify.
+5. Run the [backup report](05-operations.md#optional-report-backup-coverage-via-the-api)
+   for a team with no schedule, a disabled schedule, and successful and
+   failed backup attempts; compare to the UI. Keep restores manual.

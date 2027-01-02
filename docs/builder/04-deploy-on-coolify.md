@@ -3,8 +3,8 @@
 [Deutsch](../de/builder/04-deploy-on-coolify.md) · [← Back to the overview](README.md)
 
 **Time needed:** about 15–30 minutes per app, including the first build.
-**Recommended path:** follow these steps yourself in your Coolify team on the
-separate deployment host the admin set up.
+**Recommended path:** let Replit Agent deploy to your team's separate
+deployment host. Use the manual steps below if the API path doesn't fit.
 
 <details>
 <summary>Alternative: the admin adds the app on a single host</summary>
@@ -38,9 +38,10 @@ So far your code is in GitHub. Now you tell Coolify:
 4. **which secrets** it needs, and
 5. **which web address** visitors should use.
 
-You or the admin must add and configure each app in Coolify. A GitHub push
-doesn't create a Coolify resource. After setup, with **Auto Deploy** enabled,
-pushes to the configured branch trigger new deployments automatically.
+By default a GitHub push doesn't create a Coolify resource. The admin can
+opt a repo into [GitHub Actions provisioning](../admin/06-api-automation.md).
+Otherwise, once the app exists, Coolify's **Auto Deploy** can deploy pushes
+to its configured branch.
 
 > **About button names.** Coolify is updated often. The labels below come
 > from Coolify's documentation and v4.7.13 source; if yours differ slightly,
@@ -63,8 +64,47 @@ pushes to the configured branch trigger new deployments automatically.
       Replit's GitHub authorization doesn't provide this access. For personal
       repositories, see [Alternatives](../alternatives.md).
 
-> **💬 Ask your ChatGPT coach** *(optional)*. Have it walk you through
-> Coolify one screen at a time:
+## Fast path: Let Replit Agent deploy it
+
+1. Confirm the Agent prepared and pushed a root `Dockerfile`, `DEPLOY_NOTES.md`
+   and `coolify.json`. Use the manual path for Compose or if the app still
+   needs a database, volume, data move or other setup the Agent can't perform.
+2. **One time:** sign in to Coolify with your account, select your assigned team,
+   then go to **Keys & Tokens → API Tokens → New token**. Grant **read**,
+   **write** and **deploy** for the current team only, with a short expiry.
+   Never select **root**. Ask the admin to confirm REST API access is enabled.
+3. In Replit **Secrets**, set `COOLIFY_URL` to the admin's HTTPS Coolify address
+   and paste the token into `COOLIFY_API_TOKEN`. Have any approved portable
+   app values ready in Replit Secrets. Never paste them into Agent chat.
+4. In **Agent** chat: **“Use the `coolify-ready` skill to deploy this app to
+   Coolify. Show me the target and ask before each change. Don't print secrets.”**
+   Confirm the team, repository, branch and domain. After Agent reports the
+   outcome, open the app over HTTPS and try its main action.
+
+<details>
+<summary>Permissions, fallback and revocation</summary>
+
+⚠️ Verify on your instance: v4.7.13 source permits a Member with team-wide
+Write/Deploy to create the token and create, configure and deploy on the
+team's deployment host, subject to the resource and GitHub App permissions.
+Project-only tokens cannot use team-wide discovery or the private GitHub
+source. Don't raise your role if access fails. Agent checks `curl` and `jq`
+in Replit Shell; their availability and this API flow still need live testing.
+Use an unused hostname the admin approves, with DNS already set up and
+Coolify automatic DNS off for that domain.
+Use the manual path if any check fails. Don't run this and GitHub Actions
+provisioning at the same time.
+
+When finished or if the token is exposed, use **Keys & Tokens → API Tokens →
+Revoke** on that token, confirm, then remove `COOLIFY_API_TOKEN` from Replit
+Secrets. Use the [read-only diagnostic path](troubleshooting.md#let-replit-agent-diagnose-read-only)
+if you only need deployment status or logs.
+
+</details>
+
+## Manual fallback: Use the Coolify dashboard
+
+> **💬 Ask your ChatGPT coach** *(optional)* to guide you one screen at a time:
 >
 > *"I'm on step 4 of the builder guide, deploying in Coolify. My repository is
 > `example-org/example-app` on branch `main`. The Agent's summary says build

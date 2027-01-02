@@ -41,6 +41,23 @@ Repositories sind eine eigene [Alternative](../alternatives.md).
 
 ---
 
+## Schnellweg: Replit Agent verbindet und pusht
+
+1. Installiere den [Skill](../../../replit-skill/README.de.md). Richte `gh`
+   und das kurzlebige GitHub-Token nach den
+   [optionalen Helfern](optional-helpers.md#a4-ein-privates-repository-anlegen) ein.
+2. Im Replit-**Agent**: **„Verbinde dieses Projekt mit `coolify-ready` mit
+   `example-org/example-app` auf `main`. Lass das Repository privat und
+   frage vor dem Anlegen und dem Push.“** Ersetze Repository und Branch.
+3. Prüfe Repository, Branch und Commits vor der Freigabe. Sobald der Agent
+   das private Repository und den letzten Commit auf GitHub bestätigt,
+   [widerrufe das Token](optional-helpers.md#a5-das-token-widerrufen), wenn du es
+   nicht mehr brauchst. Falls `gh`, die Freigabe oder der Zugriff nicht
+   klappt, nutze den Git-Bereich unten. Mache das Repository nicht öffentlich
+   und erzwinge keinen Push.
+
+## Manueller Ausweichweg: Replits Git-Bereich
+
 ## 1. Den Git-Bereich deines Projekts öffnen
 
 1. Öffne <https://replit.com> und melde dich an.
@@ -150,7 +167,8 @@ jedes Update nur noch Commit und Push ([Schritt 5](05-updates-and-new-apps.md)).
 Ist die Coolify GitHub App für **All repositories** in der eigenen
 Organisation installiert, brauchen neue Repositorys keine separate
 Coolify-Freigabe. Die App in Coolify selbst anzulegen
-([Schritt 4](04-deploy-on-coolify.md)) bleibt ein eigener Schritt pro App.
+([Schritt 4](04-deploy-on-coolify.md)) bleibt ein eigener Schritt pro App,
+den der Replit Agent über die Coolify-API für dich erledigen kann.
 
 Andere Wege, etwa mehrere Apps in einem Repository oder vom Admin per Skript
 angelegte Repositories, gibt es, sie machen es für dich aber komplizierter.

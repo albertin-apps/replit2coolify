@@ -67,9 +67,20 @@ fails").
 
 ## Starting a brand-new app
 
+1. For an app in Replit, install or refresh the [skill](../../replit-skill/README.md).
+   Set up the [GitHub token](optional-helpers.md#a4-create-a-private-repository)
+   and [Coolify token](04-deploy-on-coolify.md#fast-path-let-replit-agent-deploy-it)
+   only for the stages you need.
+2. In Replit **Agent**, say **“Move this app to Coolify.”** Agent checks what's
+   already done and asks before it prepares the app (step 3), creates/connects
+   and pushes the private repo (step 2), and configures/deploys it (step 4).
+3. If a stage fails, Agent stops and tells you where to resume. Use the
+   individual guides below if a stage doesn't fit. Verify the app before
+   moving any traffic or retiring the old version.
+
 Each new app needs its own setup, but it gets quicker each time. Yes, that
 includes **one new private repository per app**. On the recommended path,
-you create it and add the Coolify app yourself.
+you or Replit Agent create it and add the Coolify app.
 
 <details>
 <summary>Why a new repository every time, and can it be automated?</summary>
@@ -103,8 +114,8 @@ mistakes or history can't affect another.
    ([step 2](02-connect-replit-to-github.md)). Confirm Replit's authorization
    and check the owner and branch before pushing.
 4. **Add the app in Coolify** in your team on the separate deployment host
-   ([step 4](04-deploy-on-coolify.md)). Pushing doesn't add it. If you chose the
-   single-host alternative, send the repository, branch and deploy notes to the admin.
+   ([step 4](04-deploy-on-coolify.md)). If you chose the single-host alternative,
+   send the repository, branch and deploy notes to the admin.
 
 That's it. From then on, it's the update routine above.
 

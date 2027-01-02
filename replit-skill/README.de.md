@@ -4,12 +4,13 @@
 
 Dieser Skill erklärt dem Replit Agent, wie er deine App für einen anderen
 Server vorbereitet, ohne dass der vertraute **Run**-Button aufhört zu
-funktionieren. Der Skill veröffentlicht nichts auf GitHub, überträgt keine
-Produktivdaten und stellt die App nicht bereit. Probiere ihn zuerst mit einer
-einzigen App aus.
+funktionieren. Bei der Vorbereitung pusht und deployt er nichts und überträgt
+keine Produktivdaten. Mit separaten Anfragen kann der Agent GitHub verbinden,
+auf Coolify bereitstellen oder ein Deployment diagnostizieren. Probiere ihn
+zuerst mit einer einzigen App aus.
 
 Nutze danach `DEPLOY_NOTES.md`, um
-[die App in Coolify anzulegen](../docs/de/builder/04-deploy-on-coolify.md),
+[die App vom Agent auf Coolify bereitstellen zu lassen](../docs/de/builder/04-deploy-on-coolify.md),
 auf dem separaten Deployment-Host deines Teams. Bei der Alternative mit
 einem Host schickst du Repository, Branch und Notizen stattdessen an den Admin.
 

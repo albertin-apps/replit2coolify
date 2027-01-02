@@ -49,6 +49,25 @@ help you rebuild, but neither backs up the Coolify database or app state.
 
 </details>
 
+### Optional: report backup coverage via the API
+
+1. In **Keys & Tokens → API Tokens** of the team to audit, create a
+   short-lived **read** token only. Repeat per team if needed. ⚠️ Verify:
+   v4.7.13 source exposes `GET /api/v1/databases` and
+   `GET /api/v1/databases/{uuid}/backups` with that ability and database
+   access; the script has not been run against a live instance.
+2. Set `COOLIFY_URL` to the trusted HTTPS origin (e.g.
+   `https://coolify.example.com`) and load `COOLIFY_BACKUP_TOKEN` from your
+   secret store into the shell environment. With Bash, curl and jq, run
+   `bash examples/coolify-backup-report.sh` from the kit root
+   ([script](../../examples/coolify-backup-report.sh)).
+3. Check each `schedules` list: empty means no schedules, `enabled: false`
+   means disabled, and `last_started_at` / `last_status` show the last
+   recorded attempt (null means unknown). This covers standalone Coolify
+   databases in the token's team, not volume or instance backups, and
+   doesn't prove a backup can be restored. Keep restore tests manual on a
+   disposable target. Revoke the token in **API Tokens** when finished.
+
 ## Migrate an existing setup
 
 Don't run the fresh-install steps on a host with workloads. Before changing

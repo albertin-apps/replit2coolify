@@ -68,9 +68,21 @@ sollte deine Commit-Nachricht und einen Status wie **Finished** zeigen. Bei
 
 ## Eine ganz neue App starten
 
+1. Installiere oder aktualisiere den [Skill](../../../replit-skill/README.de.md).
+   Richte das [GitHub-Token](optional-helpers.md#a4-ein-privates-repository-anlegen)
+   und das [Coolify-Token](04-deploy-on-coolify.md#schnellweg-replit-agent-stellt-die-app-bereit)
+   nur für die noch offenen Schritte ein.
+2. Sage im Replit-**Agent**: **„Bring diese App zu Coolify.“** Der Agent
+   prüft den Stand und fragt, bevor er die App vorbereitet (Schritt 3),
+   das private Repository verbindet und pusht (Schritt 2) und die App
+   konfiguriert und bereitstellt (Schritt 4).
+3. Bei einem Fehler hält der Agent an und erklärt, wo du weitermachst.
+   Passt eine Etappe nicht, nutze die einzelnen Anleitungen unten. Prüfe die
+   App, bevor du den Besucherverkehr umleitest oder die alte Version abschaltest.
+
 Jede neue App braucht ihre eigene Einrichtung, aber mit der Zeit geht es
 schneller. Dazu gehört **ein neues privates Repository pro App**. Beim
-empfohlenen Weg legst du das Repository und die Coolify-App selbst an.
+empfohlenen Weg legst du oder der Replit Agent Repository und Coolify-App an.
 
 <details>
 <summary>Warum jedes Mal ein neues Repository, und lässt sich das automatisieren?</summary>
@@ -104,8 +116,8 @@ sorgt dafür, dass Fehler oder Verlauf einer App keine andere betreffen.
    ([Schritt 2](02-connect-replit-to-github.md)). Prüfe Replits Berechtigung
    und kontrolliere Owner und Branch vor dem Push.
 4. **Lege die App in Coolify an**: in deinem Team auf dem separaten
-   Deployment-Host ([Schritt 4](04-deploy-on-coolify.md)). Ein Push fügt sie
-   nicht hinzu. Bei der Alternative mit einem Host schickst du Repository,
+   Deployment-Host ([Schritt 4](04-deploy-on-coolify.md)). Bei der Alternative
+   mit einem Host schickst du Repository,
    Branch und Deployment-Notizen an den Admin.
 
 Danach gilt die Update-Routine von oben.
